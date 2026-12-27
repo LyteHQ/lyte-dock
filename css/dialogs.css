@@ -21,7 +21,7 @@ body.ModalDialogBody {
 
 .steam-AppProperties .steam-ResponsivePageList--PagedSettingsDialog_PageListColumn {
   flex: none;
-  width: 196px;
+  width: 208px;
 }
 
 .steam-AppProperties .DialogBody {
@@ -75,8 +75,10 @@ body.ModalDialogBody {
   color: var(--tt-text);
 }
 
-.steam-AppProperties.steam-AppProperties button.DialogButton.steam-SecondaryText--SettingsDialogButton:enabled:hover {
+.steam-AppProperties.steam-AppProperties button.DialogButton.steam-SecondaryText--SettingsDialogButton:enabled:hover,
+.steam-AppProperties.steam-AppProperties.steam-AppProperties .DialogDropDown._DialogInputContainer:hover {
   background: var(--tt-hover);
+  color: var(--tt-text);
 }
 
 .steam-AppProperties .DialogBody .steam-SecondaryText--BetaAccessCodeRow button.steam-SecondaryText--CheckButton {
@@ -114,7 +116,7 @@ body.ModalDialogBody {
 
 .steam-AppProperties .steam-AssetWrapper--Artwork {
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--radius, 6px);
 }
 
 /* The table scrolls: its gutter is kept so the header columns sit over the row columns. */
@@ -169,6 +171,197 @@ body.ModalDialogBody {
   color: var(--tt-text-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Two lines in a field: neither runs past the control. */
+.steam-DropDownLabelContainer,
+.steam-DropDownLabelTextColumn {
+  min-width: 0;
+}
+
+:is(.steam-DropDownLabelTitle, .steam-DropDownLabelDescription) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.DialogDropDown_CurrentDisplay .steam-DropDownLabelTitle.steam-DropDownLabelTitle {
+  color: var(--tt-text);
+}
+
+.steam-DropDownLabelDescription.steam-DropDownLabelDescription {
+  color: var(--tt-text-muted);
+}
+
+.steam-AppProperties .DialogBody .steam-FieldChildrenInner:has(> .steam-BottomGapSmall) {
+  flex-wrap: wrap;
+}
+
+.steam-AppProperties .DialogBody .steam-FieldChildrenInner > .steam-BottomGapSmall {
+  flex: 0 0 100%;
+  margin: 0 0 8px;
+}
+
+.steam-AppProperties .DialogBody .steam-PrivacyDLCDescription {
+  color: var(--tt-text-muted);
+  font-weight: 400;
+}
+
+.steam-AppProperties .DialogBody :is(.DialogTwoColLayout, .steam-DlcTopRow, .steam-WorkshopTopRow) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.steam-AppProperties .DialogBody :is(.DialogTwoColLayout, .steam-DlcTopRow, .steam-WorkshopTopRow) > :is(button.DialogButton, .DialogInput_Wrapper, .steam-WorkshopOptionsContainer) {
+  width: auto;
+  margin: 0;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopTopRow {
+  margin-block-start: 6px;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopOptionsContainer > .DialogLabel {
+  color: var(--tt-text-muted);
+}
+
+.steam-AppProperties .DialogBody .steam-DlcGrid {
+  margin-block-start: 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+.steam-AppProperties .DialogBody .steam-DlcGrid .steam-DlcHeader.Panel {
+  padding: 8px;
+  border-block-end: 1px solid var(--tt-line);
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-AppProperties .DialogBody .steam-DlcGrid .steam-DlcHeader.Panel:hover {
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text);
+}
+
+.steam-AppProperties .DialogBody .steam-DlcGrid .steam-DlcHeader.Panel:first-child {
+  padding-inline-start: 16px;
+}
+
+.steam-AppProperties .DialogBody .steam-DlcGrid .steam-ThrobberContainer--Name,
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SecondaryText--Details {
+  color: var(--tt-text);
+}
+
+.steam-AppProperties .DialogBody .steam-DlcGrid .steam-DlcArt {
+  overflow: hidden;
+  border-radius: var(--radius, 6px);
+}
+
+:is(.steam-AppProperties .DialogBody .steam-DlcGrid, .steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow) .steam-NameText.steam-NameText {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+:is(.steam-AppProperties .DialogBody .steam-DlcGrid, .steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow) .steam-NameText,
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-NameText > .tool-tip-source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.steam-AppProperties .DialogBody :is(.steam-DlcGrid, .steam-WorkshopItemsRowsScrollable) a:not(:hover) {
+  text-decoration: none;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable {
+  margin-block-start: 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRowsScroll {
+  border: 0;
+  box-shadow: none;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow {
+  padding-inline: 8px 4px;
+  box-sizing: border-box;
+  border-radius: 0;
+  background: none;
+  box-shadow: 0 1px 0 var(--tt-line);
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow:hover {
+  background: var(--tt-raised);
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow.steam-IsDragging {
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-hover);
+  box-shadow: var(--tt-panel-depth);
+  filter: none;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow > .steam-LoadOrder {
+  flex: none;
+  width: 20px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow > *):has(> .steam-SecondaryText--Details) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SecondaryText--Details .steam-TextDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SecondaryText--Details .steam-PreviewArt {
+  flex: none;
+  border-radius: var(--radius, 6px);
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SecondaryText--Details .steam-WorkshopItemTagsContainer {
+  color: var(--tt-text-muted);
+}
+
+/* Steam lays the handle over the row at 60 %, across a longer name. */
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SecondaryText--Details .steam-SecondaryText--DragHandle {
+  position: static;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline: 8px;
+  color: var(--tt-text-muted);
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SortedColumn {
+  flex: none;
+  justify-content: flex-end;
+  min-width: 60px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SecondaryText--Controls .steam-UnsubscribeButton.DialogButton {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+}
+
+.steam-AppProperties .DialogBody .steam-WorkshopItemsRowsScrollable .steam-WorkshopItemRow .steam-SecondaryText--Controls .steam-UnsubscribeButton > svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* The settings of "Was ist neu?" on the home page: Steam builds this window without the usual dialog content, so it gets the dialog look here. */
@@ -529,7 +722,7 @@ body.ModalDialogBody {
   box-sizing: border-box;
   height: 28px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   font-size: 12px;
   line-height: 26px;
 }

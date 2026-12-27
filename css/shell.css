@@ -496,7 +496,7 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
 
 .steam-AdvancedSearchPane .steam-PadForOSK--CompatDropDown ._DialogInputContainer {
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font-weight: 500;
@@ -523,13 +523,13 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
 }
 
 .steam-AdvancedSearchPane .steam-PadForOSK--FilterBucket .DialogInput_Wrapper {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .steam-AdvancedSearchPane .steam-PadForOSK--FilterBucket .DialogInput_Wrapper .DialogTextInputBase {
   padding: 0 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   line-height: 28px;
@@ -546,7 +546,7 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
   height: 28px;
   margin: 0;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   font-size: 12px;
   font-weight: 600;
   line-height: 26px;

@@ -100,8 +100,6 @@ html.client::after {
 .group_overview_announcement,
 .profile_content,
 .profile_customization,
-.workshopItemDetailsHeader,
-.workshopItemControlCtn,
 .market_content_block,
 .market_search_sidebar_contents {
   border: 1px solid var(--tt-line);
@@ -200,6 +198,11 @@ body .bb_h1,
 body .bb_h2,
 body .bb_h3 {
   --tt-family: var(--tt-display);
+}
+
+/* Steam writes many small labels in capitals. */
+:root:root:root body :is(div, span, th, a, h2, h3) {
+  text-transform: none;
 }
 
 /* The old pages share the 1200 px column of the store. */
@@ -356,7 +359,7 @@ body .btn_green_steamui:not(.btn_disabled):not(:disabled):not(.btn_active):not(.
 .page_current.page_current,
 .forum_paging_pagelink.active,
 .workshop_apps_paging_pagelink.active,
-.commentthread_pagelink.active {
+.commentthread_pagelink.commentthread_pagelink.active {
   background: var(--tt-tint-mid);
   color: var(--accent, #c8f542);
 }
@@ -506,7 +509,7 @@ body :is(input[type="text"], input[type="password"], input:not([type]), textarea
   box-sizing: border-box;
   height: 36px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font: 600 13px/36px var(--tt-body);
@@ -540,7 +543,7 @@ body :is(input[type="text"], input[type="password"], input:not([type]), textarea
 }
 
 /* The small footer of the endless pages stays in the free space beside the column. */
-#footer.compact {
+div#footer.compact {
   position: static;
   width: auto;
   height: auto;
@@ -569,9 +572,10 @@ body :is(input[type="text"], input[type="password"], input:not([type]), textarea
   }
 }
 
-/* Profile: the name on the owner's own background, then cards; the counts are tiles. */
+/* Profile: the name on the owner's own background, then cards; the counts are tiles. A light surface needs a veil under its dark text. */
 .profile_page .profile_header_bg {
-  background: linear-gradient(transparent, color-mix(in srgb, var(--surface, #111113) 70%, transparent)) !important;
+  --tt-veil: clamp(0, (l - 0.4) * 9, 0.85);
+  background: linear-gradient(oklch(from var(--surface, #111113) l c h / var(--tt-veil)), oklch(from var(--surface, #111113) l c h / max(0.7, var(--tt-veil)))) !important;
 }
 
 .profile_page .profile_header_bg_texture {
@@ -749,7 +753,7 @@ body :is(input[type="text"], input[type="password"], input:not([type]), textarea
   height: 44px;
   padding: 0 16px;
   border: 1px solid var(--tt-line);
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--surface-card, #18181b);
 }
 
@@ -814,7 +818,7 @@ body :is(input[type="text"], input[type="password"], input:not([type]), textarea
 .recent_game.recent_game {
   margin-bottom: 8px;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--tt-raised);
 }
 
@@ -840,7 +844,7 @@ body :is(input[type="text"], input[type="password"], input:not([type]), textarea
 }
 
 .recent_game .game_capsule {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .recent_game .game_info_stats {
@@ -1017,7 +1021,7 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
 
 .profile_leftcol .workshop_showcase_item img.workshop_showcase_item_image {
   margin-inline-end: 16px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .profile_leftcol .workshop_showcase_item_details {
@@ -1053,7 +1057,7 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
   height: 16px;
   margin-inline-end: 4px;
   border: 1px solid var(--tt-line-strong);
-  border-radius: 5px;
+  border-radius: max(0px, var(--radius, 6px) - 1px);
   background: var(--tt-raised);
 }
 
@@ -1219,6 +1223,11 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
   margin: 0;
 }
 
+.friendPlayerLevel .friendPlayerLevelNum.friendPlayerLevelNum.friendPlayerLevelNum {
+  color: var(--tt-text);
+  text-shadow: none;
+}
+
 /* Friends and groups: a column of sections, tiles with the picture at full height. */
 .friends_header_bg.friends_header_bg {
   height: auto;
@@ -1264,7 +1273,7 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
   box-sizing: border-box;
   height: 36px;
   padding: 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   color: var(--tt-text-muted);
 }
 
@@ -1332,7 +1341,7 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
   box-sizing: border-box;
   width: 100%;
   height: 38px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background-color: var(--tt-raised);
   color: var(--tt-text);
   font: 400 14px/20px var(--tt-body);
@@ -1366,7 +1375,7 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--tt-line);
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--surface-card, #18181b);
 }
 
@@ -1506,7 +1515,7 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
 .profile_badges_sortoptions .badge_sort_option.badge_sort_option {
   margin: 0;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   color: var(--tt-text-muted);
   font: 600 13px/32px var(--tt-body);
   text-decoration: none;
@@ -1618,7 +1627,7 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
 .badge_row .badge_info,
 .badge_row .badge_empty {
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--tt-raised);
 }
 
@@ -1667,8 +1676,37 @@ body .achievement_progress_bar_ctn .achievement_segmented_bar .segment.base {
 div#headerSearch#headerSearch.friend_activity_header_search,
 .profileFriendSearchBox.profileFriendSearchBox {
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
+}
+
+div#headerSearch#headerSearch.friend_activity_header_search {
+  box-sizing: border-box;
+  width: 270px;
+  height: 36px;
+}
+
+#headerSearch.friend_activity_header_search form {
+  display: flex;
+  align-items: center;
+  height: 34px;
+}
+
+#headerSearch.friend_activity_header_search #searchInputBoxNew {
+  position: static;
+  flex: 1;
+  margin-inline-start: 8px;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+}
+
+#headerSearch.friend_activity_header_search #searchInputBoxNew:focus {
+  color: var(--tt-text);
+}
+
+#headerSearch.friend_activity_header_search #searchSubmitImg {
+  position: static;
+  margin-inline-end: 8px;
 }
 
 #headerSearch.friend_activity_header_search :is(input, form),
@@ -1693,7 +1731,7 @@ div#headerSearch#headerSearch.friend_activity_header_search,
   box-sizing: border-box;
   min-height: 34px;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -1708,7 +1746,7 @@ div#headerSearch#headerSearch.friend_activity_header_search,
 
 .commentthread_entry_submitlink [class*="btn_grey_"],
 .commentthread_entry_submitlink .btn_green_white_innerfade {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .commentthread_entry_submitlink :is([class*="btn_grey_"], .btn_green_white_innerfade) > span {
@@ -1871,7 +1909,7 @@ div#headerSearch#headerSearch.friend_activity_header_search,
   overflow: hidden;
   margin: 0 16px;
   padding: 0 16px 0 0;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--tt-raised);
 }
 
@@ -1949,7 +1987,7 @@ div#headerSearch#headerSearch.friend_activity_header_search,
   height: 32px;
   margin-bottom: 12px;
   padding: 0 16px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font: 600 13px/32px var(--tt-body);
@@ -1985,9 +2023,39 @@ div#headerSearch#headerSearch.friend_activity_header_search,
   background: var(--tt-raised);
 }
 
+.blotter_status_submit_ctn {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+}
+
+.blotter_status_submit_ctn .emoticon_button.emoticon_button {
+  margin: 0;
+}
+
+.blotter_status_submit_ctn > #blotter_statuspost_submit > span {
+  height: 26px;
+  line-height: 26px;
+}
+
 #blotter_appselect_app.blotter_appselect {
-  border-radius: var(--radius, 6px);
+  height: 28px;
+  margin: 0;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
+}
+
+#blotter_appselect_app.blotter_appselect:hover {
+  background: var(--tt-hover);
+}
+
+#blotter_appselect_app .blotter_appselect_activeoption.blotter_appselect_activeoption {
+  height: 28px;
+  padding-inline-start: 10px;
+  background-position-y: 3px;
+  font-size: 11px;
+  line-height: 28px;
 }
 
 /* Answering a post. */
@@ -2018,7 +2086,7 @@ div#headerSearch#headerSearch.friend_activity_header_search,
   width: 100%;
   min-height: 36px;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   font: 400 13px/18px var(--tt-body);
 }
 
@@ -2168,7 +2236,7 @@ div#headerSearch#headerSearch.friend_activity_header_search,
   gap: 12px;
   height: 36px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   color: var(--tt-text-muted);
 }
 
@@ -2320,7 +2388,7 @@ button > .tool-tip-source > div:not(:first-child) > div:empty {
   padding: 0 12px;
   border-width: 0 0 32px;
   border-color: var(--tt-tint-mid);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   color: var(--tt-text);
   font: 600 13px/32px var(--tt-body);
 }
@@ -2395,7 +2463,7 @@ button > .tool-tip-source > div:not(:first-child) > div:empty {
   font-weight: 600;
 }
 
-:is(#tabs_baseline + .Panel > div > .Panel[role="button"] > div):has(> span > span) {
+:where([role="button"]) :is(#tabs_baseline + .Panel > div > .Panel[role="button"] > div):has(> span > span) {
   gap: 28px;
 }
 
@@ -2410,7 +2478,7 @@ button > .tool-tip-source > div:not(:first-child) > div:empty {
   margin-top: 8px;
 }
 
-:is(#tabs_baseline + .Panel > div > .Panel[role="button"] > *).Panel:has(> button + .Panel) {
+:where([role="button"]) :is(#tabs_baseline + .Panel > div > .Panel[role="button"] > *).Panel:has(> button + .Panel) {
   margin-bottom: 14px;
 }
 
@@ -2432,7 +2500,7 @@ button > .tool-tip-source > div:not(:first-child) > div:empty {
 #tabs_baseline + .Panel > div > .Panel > div > .Panel:not(:first-child) {
   padding: 6px;
   border: 1px solid var(--tt-line);
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--surface-card, #18181b);
 }
 
@@ -2474,7 +2542,7 @@ html:root:root:root body #BG_bottom.maincontent {
   width: auto;
   padding: 10px;
   border: 1px solid var(--tt-line);
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--surface-card, #18181b);
 }
 
@@ -2489,12 +2557,12 @@ html:root:root:root body #BG_bottom.maincontent {
 
 .profile_small_header_additional .gameLogo {
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: none;
 }
 
 .profile_small_header_additional .gameLogo img {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 /* Hub of a game: the name, then one floating bar with its sections. */
@@ -2537,7 +2605,7 @@ html:root:root:root body #BG_bottom.maincontent {
   margin: 0;
   padding: 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: calc(var(--tt-card-radius) - 5px);
   color: var(--tt-text-muted) !important;
   font: 600 13px/34px var(--tt-body);
 }
@@ -2631,6 +2699,28 @@ html:root:root:root body #BG_bottom.maincontent {
   text-transform: none;
 }
 
+.apphub_HomeHeader .social_links .tool-tip-source svg {
+  opacity: 1;
+  fill: var(--tt-text-muted);
+}
+
+.apphub_HomeHeader .social_links a:hover .tool-tip-source svg {
+  fill: var(--tt-text);
+}
+
+.apphub_HomeHeader .social_links .tool-tip-source + div {
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: var(--tt-small-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+  font: 500 12px/20px var(--tt-body);
+}
+
+.apphub_HomeHeader .social_links .tool-tip-source + div::after {
+  content: none;
+}
+
 .apphub_StoreInfoHeader .apphub_StoreAppText {
   padding: 20px 24px 0 0;
   color: var(--tt-text-muted);
@@ -2677,7 +2767,7 @@ html:root:root:root body #BG_bottom.maincontent {
 
 .forum_topic.forum_topic {
   margin-bottom: 6px;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
 }
 
 .forum_topic .forum_topic_details.forum_topic_details {
@@ -2700,8 +2790,9 @@ html:root:root:root body #BG_bottom.maincontent {
 .forum_topic .forum_topic_details > .forum_topic_reply_count {
   box-sizing: border-box;
   order: 1;
-  width: 72px;
+  width: 88px;
   padding-inline-start: 16px;
+  white-space: nowrap;
 }
 
 .forum_topic .forum_topic_name {
@@ -2749,7 +2840,7 @@ html:root:root:root body #BG_bottom.maincontent {
 .rightbox_list_option.rightbox_list_option {
   height: 36px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   line-height: 36px;
 }
 
@@ -2775,7 +2866,7 @@ html:root:root:root body #BG_bottom.maincontent {
   color: var(--accent, #c8f542);
 }
 
-.rightbox.rules .weblink {
+.rightcol .rightbox .weblink {
   padding: 6px 10px;
 }
 
@@ -2793,7 +2884,7 @@ html:root:root:root body #BG_bottom.maincontent {
   height: 40px;
   margin: 0 0 12px;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -2863,7 +2954,7 @@ html:root:root:root body #BG_bottom.maincontent {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--tt-line);
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--surface-card, #18181b);
 }
 
@@ -2896,7 +2987,7 @@ html:root:root:root body #BG_bottom.maincontent {
 
 #ig_bottom .guides_home_view_all_link a {
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font: 600 12px/28px var(--tt-body);
@@ -2959,7 +3050,7 @@ html:root:root:root body #BG_bottom.maincontent {
   height: 36px;
   margin: 0;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 #rightContents .browseOption:hover {
@@ -3221,7 +3312,7 @@ html:root:root:root body #BG_bottom.maincontent {
   height: 44px;
   margin-inline: -8px 8px;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .community_home_header .appHubShortcut:hover {
@@ -3242,7 +3333,7 @@ html:root:root:root body #BG_bottom.maincontent {
   height: 40px;
   padding: 0 10px;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   box-shadow: none;
 }
@@ -3293,7 +3384,7 @@ html:root:root:root body #BG_bottom.maincontent {
 .community_home_sort_buttons .btn_small.btn_small > span {
   padding: 0 12px;
   box-shadow: none !important;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   color: var(--tt-text-muted);
   font: 600 13px/32px var(--tt-body);
 }
@@ -3452,7 +3543,7 @@ html:root:root:root body #BG_bottom.maincontent {
   margin: 0 12px;
   padding: 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font: 600 14px/20px var(--tt-body);
@@ -3463,13 +3554,13 @@ html:root:root:root body #BG_bottom.maincontent {
   float: none;
   width: 64px;
   padding: 0;
-  border-radius: 6px;
+  border-radius: var(--radius, 6px);
 }
 
 blockquote.bb_blockquote.bb_blockquote,
 .bb_wysiwyg blockquote {
   border-color: var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .apphub_Card .apphub_CardContentSpeechCorner,
@@ -3491,7 +3582,7 @@ blockquote.bb_blockquote.bb_blockquote,
 .apphub_Card .apphub_CardContentDiscussionText {
   padding: 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   background: var(--tt-raised);
 }
 
@@ -3577,13 +3668,13 @@ blockquote.bb_blockquote.bb_blockquote,
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: calc(var(--tt-card-radius) - 5px);
 }
 
 :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:not(:last-child) div):has(> div > a[href$="/guides/"]) > div > a {
   display: block;
   padding: 0 12px;
-  border-radius: 9px;
+  border-radius: calc(var(--tt-card-radius) - 5px);
   color: var(--tt-text-muted);
   font: 600 13px/34px var(--tt-body);
 }
@@ -3593,7 +3684,7 @@ blockquote.bb_blockquote.bb_blockquote,
   color: var(--tt-text);
 }
 
-:is(:is(#CommunityTemplate > div > div > div > div > div:last-child > div:not(:last-child)):has(~ div > div > .Panel > a[href*="/workshop/about/"]) div):has(> div > a[href$="/guides/"]) > div > a[href$="/workshop/"] {
+:where(#CommunityTemplate) :is(:is(#CommunityTemplate > div > div > div > div > div:last-child > div:not(:last-child)):has(~ div > div > .Panel > a[href*="/workshop/about/"]) div):has(> div > a[href$="/guides/"]) > div > a[href$="/workshop/"] {
   background: var(--tt-tint-mid);
   color: var(--accent, #c8f542);
 }
@@ -3649,7 +3740,7 @@ blockquote.bb_blockquote.bb_blockquote,
   margin: 0 0 12px !important;
   padding: 8px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: rgb(245 216 74 / 12%);
 }
 
@@ -3727,13 +3818,13 @@ blockquote.bb_blockquote.bb_blockquote,
   font: 400 13px/18px var(--tt-body);
 }
 
-#CommunityTemplate :is(.Panel, div) > button[type="button"]:not(:has(svg)) {
+#CommunityTemplate :is(.Panel, div) > button[type="button"]:not([data-accent-color], :has(svg)) {
   border: 0;
   background: var(--tt-raised);
   color: var(--tt-text);
 }
 
-#CommunityTemplate :is(.Panel, div) > button[type="button"]:not(:has(svg)):hover {
+#CommunityTemplate :is(.Panel, div) > button[type="button"]:not([data-accent-color], :has(svg)):hover {
   background: var(--tt-hover);
 }
 
@@ -3823,7 +3914,7 @@ blockquote.bb_blockquote.bb_blockquote,
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -3860,7 +3951,7 @@ blockquote.bb_blockquote.bb_blockquote,
   height: 30px;
   align-items: center;
   padding: 0 8px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 :where(#CommunityTemplate) :is(#CommunityTemplate div):where(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div:last-child > div > .Panel:first-child):has(> div:first-child > form) > .Panel:not(:first-child) .Panel[role="button"] > span {
@@ -3884,7 +3975,7 @@ blockquote.bb_blockquote.bb_blockquote,
   height: 40px;
   min-height: 0;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -3901,33 +3992,34 @@ blockquote.bb_blockquote.bb_blockquote,
 }
 
 /* Market: the game pictures carry the colour, the page itself stays quiet. */
-:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child):has(> div:first-child a[href$="/market/"] > h1),
-:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child):has(a[href$="/market/"] > h1) {
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child):has(> div:first-of-type a[href$="/market/"] > h1),
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type):has(a[href$="/market/"] > h1) {
   --tt-page: market;
   background: none;
 }
 
-:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child):has(a[href$="/market/"] > h1) > div:first-child::before,
-:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child):has(a[href$="/market/"] > h1) > div:first-child::after,
-:where(#CommunityTemplate) :is(:is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child):has(a[href$="/market/"] > h1) div):has(> div:empty + div:empty + div:empty + div:empty),
-:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child > div):has(> div:empty + div > div > a[href$="/market/"] > h1) > div:empty {
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type):has(a[href$="/market/"] > h1) > div:first-child::before,
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type):has(a[href$="/market/"] > h1) > div:first-child::after,
+:where(#CommunityTemplate) :is(:is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type):has(a[href$="/market/"] > h1) div):has(> div:empty + div:empty + div:empty + div:empty),
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type > div):has(> div:empty + div > div > a[href$="/market/"] > h1) > div:empty {
   display: none;
 }
 
-:where(#CommunityTemplate) :is(#CommunityTemplate div):where(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child > div > div > div):has(> a[href$="/market/"] > h1) > div > span {
+:where(#CommunityTemplate) :is(#CommunityTemplate div):where(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type > div > div > div):has(> a[href$="/market/"] > h1) > div > span {
   color: var(--tt-text-muted);
   font: 400 14px/20px var(--tt-body);
 }
 
-:where(#CommunityTemplate) :is(:is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child):has(a[href$="/market/"] > h1) > div):nth-child(2) {
+:where(#CommunityTemplate) :is(:is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type):has(a[href$="/market/"] > h1) > div):nth-child(2) {
   height: 0;
   translate: 0 -48px;
 }
 
-:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child):has(a[href$="/market/"] > h1) > div:not(:first-child) a {
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type):has(a[href$="/market/"] > h1) > div:not(:first-child) a {
   height: 24px;
   padding: 0;
   background: none;
+  color: var(--tt-text-muted);
   font: 400 12px/24px var(--tt-body);
 }
 
@@ -3938,7 +4030,7 @@ blockquote.bb_blockquote.bb_blockquote,
 }
 
 @media (min-width: 1240px) {
-  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-child):has(a[href$="/market/"] > h1) > div:first-child {
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:first-of-type):has(a[href$="/market/"] > h1) > div:first-child {
     box-sizing: border-box;
     width: 1200px;
     padding: 0;
@@ -3982,7 +4074,7 @@ blockquote.bb_blockquote.bb_blockquote,
 
   :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:not(:first-child) > div > div:first-child a > div):has(> img) {
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: var(--tt-small-radius);
   }
 
   #CommunityTemplate > div > div > div > div > div:last-child > div:not(:first-child) > div > div:first-child a > div > img {
@@ -4059,7 +4151,7 @@ blockquote.bb_blockquote.bb_blockquote,
 }
 
 #CommunityTemplate a[href*="/market/listings/"] > div > div:last-child > div:last-child {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -4098,7 +4190,7 @@ blockquote.bb_blockquote.bb_blockquote,
   height: 34px;
   margin: 0;
   padding: 0 12px;
-  border-radius: 9px;
+  border-radius: calc(var(--tt-card-radius) - 5px);
   background: none;
 }
 
@@ -4112,6 +4204,7 @@ blockquote.bb_blockquote.bb_blockquote,
 }
 
 .sharedfiles_tabs_ctn .sectionTab.sectionTab.active {
+  border-bottom: 0;
   background: var(--tt-tint-mid);
 }
 
@@ -4156,7 +4249,7 @@ blockquote.bb_blockquote.bb_blockquote,
   width: 295px;
   height: 40px;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -4204,7 +4297,7 @@ blockquote.bb_blockquote.bb_blockquote,
   height: 36px;
   margin: 0;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 #mainContents .workshopAppsSort .browseOption.browseOption:hover {
@@ -4471,7 +4564,7 @@ blockquote.bb_blockquote.bb_blockquote,
   margin: 0;
   padding: 0 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: none;
   color: var(--tt-text-muted);
   font: 600 13px/36px var(--tt-body);
@@ -4562,7 +4655,7 @@ blockquote.bb_blockquote.bb_blockquote,
   box-sizing: border-box;
   height: 40px;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   box-shadow: none;
   color: var(--tt-text);
@@ -4602,7 +4695,7 @@ blockquote.bb_blockquote.bb_blockquote,
 }
 
 :where(.profile_edit_page) :is(.profile_edit_page div):has(> textarea) > div > button {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -4616,6 +4709,7 @@ blockquote.bb_blockquote.bb_blockquote,
 :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div:last-child span):first-child:has(+ .Panel)::before,
 #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div:first-child > .Panel > div:first-child > div:first-child > div:first-child::before,
 :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div:last-child > div > div:last-child > div:last-child > div:first-child > div:first-child > div:first-child):not(:has(*))::before,
+#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child h2::before,
 .profile_leftcol .profile_customization_header:not(.ellipsis, .profile_recentgame_header, .customization_edit_instructions > *)::before,
 .profile_recentgame_header > div:first-child::before,
 .profile_rightcol .profile_count_link:not(.profile_item_links *) .count_link_label::before,
@@ -4645,4 +4739,3003 @@ blockquote.bb_blockquote.bb_blockquote,
 :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div:first-child > .Panel > div:first-child > div:first-child > div):nth-child(2),
 :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div:last-child > div > div:last-child > div:last-child > div:first-child > div:first-child > div:last-child):not(:has(*)) {
   padding-inline-start: 20px;
+}
+
+.badge_row .badge_progress_card.unowned,
+.game_card_ctn .game_card_unowned_border {
+  background: var(--surface, #111113);
+}
+
+.badge_card_set_card .badge_card_set_text,
+.badge_card_collect_text .badge_card_set_text,
+.badge_cards_to_collect .badge_card_to_collect_header,
+.profile_small_header_text .profile_small_header_arrow,
+body .workshop_apps_paging_summary,
+.forum_area .forum_pagesize_options,
+.forum_pagesize_options .commentthread_pagination_link:not(.whiteLink),
+.rightDetailsBlock .tag_category_desc,
+.rightSectionTitle .tagSearch,
+.apphub_Card.pinned .apphub_CardContentAuthorName,
+body.apphub_blue.apphub_blue,
+body #mainContents,
+body .subtitle a,
+.blotter_group_announcement_rating_controls .rateUpCount.rateUpCount,
+.commentthread_subscribe_hint .commentthread_subscribe_hint_q {
+  color: var(--tt-text-muted);
+}
+
+.friendBlock a.friendBlockInnerLink,
+.blotter_appselect .blotter_appselect_activeoption,
+body .statsselect_text,
+body .apphub_Chat,
+.badge_info .badge_info_title,
+.forum_topic.unread .forum_topic_name {
+  color: var(--tt-text);
+}
+
+/* One badge with its cards: the head, a grid of card tiles, the missing ones as rows. */
+.badge_gamecard_page .badge_title_row {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: auto;
+  padding: 16px 16px 0;
+}
+
+.badge_gamecard_page .badge_title {
+  flex: 1;
+  padding: 0;
+  font: 700 20px/28px var(--tt-display);
+}
+
+.badge_gamecard_page .badge_title_stats {
+  float: none;
+  padding: 0;
+}
+
+.badge_gamecard_page .badge_title_stats_content {
+  display: flex;
+  gap: 8px;
+}
+
+.badge_gamecard_page .badge_title_stats_drops {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge_gamecard_page .badge_content.gamecard_details {
+  gap: 12px;
+  margin: 0;
+  padding: 12px 16px 0;
+}
+
+.badge_gamecard_page .badge_current .badge_info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: auto;
+  margin: 0;
+  padding: 8px 16px 8px 8px;
+}
+
+.badge_gamecard_page .badge_info > * {
+  flex: none;
+  float: none;
+  margin: 0;
+  padding: 0;
+}
+
+.badge_gamecard_page .badge_empty_right .badge_empty_name {
+  font: 400 12px/16px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_empty_right .badge_empty_name:first-child {
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+}
+
+.badge_craft_button.badge_craft_button,
+.badge_craft_block {
+  border: 0;
+  background: var(--accent, #c8f542);
+  box-shadow: none;
+  color: var(--tt-ink);
+  font-family: var(--tt-body);
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.badge_craft_button.badge_craft_button {
+  border-radius: var(--tt-item-radius);
+  font-size: 13px;
+}
+
+.badge_craft_button.badge_craft_button:hover {
+  background: color-mix(in srgb, var(--accent, #c8f542) 88%, var(--tt-text));
+}
+
+.badge_gamecard_page .gamecard_badge_craftbtn_ctn {
+  display: flex;
+  gap: 12px;
+}
+
+.badge_gamecard_page .badge_content > .gamecard_badge_craftbtn_ctn {
+  width: auto;
+  max-width: none;
+}
+
+.badge_gamecard_page .gamecard_badge_craftbtn_ctn > .badge_info {
+  min-width: 296px;
+}
+
+.badge_gamecard_page .gamecard_badge_craftbtn_ctn > .badge_craft_button_ctn {
+  float: none;
+  gap: 6px;
+  width: 188px;
+  height: auto;
+}
+
+.badge_gamecard_page .badge_craft_button_ctn > .badge_craft_button {
+  flex: 1;
+  min-height: 28px;
+  padding: 0 12px;
+}
+
+.badge_gamecard_page .badge_craft_button.multicraft {
+  margin: 0;
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.badge_gamecard_page .badge_craft_button.multicraft:hover {
+  background: var(--tt-hover);
+}
+
+.badge_gamecard_page .badge_info_description > * {
+  color: var(--tt-text-muted);
+  font: 400 12px/16px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_info_description > .badge_info_title {
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_info_image {
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
+.badge_gamecard_page .badge_gamecard_seasonalnotice {
+  margin: 12px 16px 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.badge_gamecard_page .badge_friends_have_earned {
+  padding: 0 16px 6px;
+}
+
+.badge_gamecard_page .badge_friends_have_earned_label {
+  margin-block-end: 8px;
+  color: var(--tt-text-muted);
+  font: 600 12px/18px var(--tt-body);
+}
+
+/* The window that turns a set into its badge. */
+.newmodal.badge_craft_modal .newmodal_content {
+  background-image: radial-gradient(circle, var(--tt-tint-mid), transparent 48%);
+}
+
+.badge_reward_ctn {
+  border: 0;
+  background: none;
+}
+
+.badge_reward {
+  border-radius: 0 0 var(--tt-item-radius) var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+}
+
+.badge_reward_label {
+  border-radius: var(--tt-item-radius) var(--tt-item-radius) 0 0;
+  background: var(--tt-tint-mid);
+  color: var(--accent, #c8f542);
+  font: 600 12px/24px var(--tt-body);
+}
+
+.badge_reward_title {
+  color: var(--tt-text);
+}
+
+.badge_gamecard_page .badge_detail_tasks {
+  margin: 16px 0 0;
+  padding: 0 16px;
+  background: none;
+}
+
+.badge_gamecard_page .badge_detail_tasks:not(:has(*)),
+.badge_gamecard_page .badge_detail_tasks.footer {
+  display: none;
+}
+
+.badge_gamecard_page .gamecards_inventorylink {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.badge_gamecard_page .badge_card_set_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.badge_gamecard_page .badge_card_set_card {
+  box-sizing: border-box;
+  width: auto;
+  margin: 0;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-raised);
+}
+
+.badge_gamecard_page .badge_card_set_card:hover {
+  border-color: var(--tt-line-strong);
+}
+
+.badge_gamecard_page .badge_card_set_card.unowned {
+  border: 1px dashed var(--tt-line-strong);
+  background: none;
+}
+
+.badge_gamecard_page .badge_card_set_card .game_card_ctn {
+  height: auto;
+}
+
+.badge_gamecard_page .badge_card_set_card .gamecard {
+  display: block;
+  border-radius: calc(var(--tt-card-radius) - 8px);
+}
+
+.badge_gamecard_page .badge_card_set_card.unowned .game_card_unowned_border {
+  display: none;
+}
+
+.badge_gamecard_page .badge_card_set_card.unowned .gamecard {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+.badge_gamecard_page .badge_card_set_card .badge_card_set_text {
+  margin: 0;
+  padding: 0 2px;
+  color: var(--tt-text-muted);
+  font: 400 12px/16px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_card_set_card .badge_card_set_title {
+  padding-block-start: 8px;
+  color: var(--tt-text);
+  font: 600 13px/18px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_card_set_text_qty {
+  color: var(--tt-text-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge_gamecard_page > .badge_row_inner {
+  padding-block-end: 16px;
+}
+
+.badge_gamecard_page .badge_cards_to_collect {
+  margin-block-start: 16px;
+  padding: 16px 16px 0;
+  border-block-start: 1px solid var(--tt-line);
+}
+
+.badge_gamecard_page .badge_card_to_collect_header {
+  margin: 0 0 12px;
+  color: var(--tt-text);
+  font: 700 16px/24px var(--tt-display);
+}
+
+.badge_gamecard_page .badge_card_to_collect {
+  box-sizing: border-box;
+  display: flex;
+  gap: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+}
+
+.badge_gamecard_page .badge_card_to_collect + .badge_card_to_collect {
+  margin-block-start: 6px;
+}
+
+.badge_gamecard_page .badge_card_to_collect > .badge_card_set_unowned {
+  position: static;
+  flex: none;
+  margin: 0;
+}
+
+.badge_gamecard_page .badge_card_to_collect .card_img {
+  display: block;
+  border-radius: var(--radius, 6px);
+}
+
+.badge_gamecard_page .badge_card_to_collect_info {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.badge_gamecard_page .badge_card_collect_text {
+  margin: 0;
+}
+
+.badge_gamecard_page .badge_card_collect_text .badge_card_set_text {
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text-muted);
+  font: 400 12px/16px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_card_collect_text .badge_card_set_text:first-child {
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_card_to_collect_links > .btn_medium.btn_medium {
+  margin: 0;
+  background: var(--surface-card, #18181b) !important;
+}
+
+.badge_gamecard_page .badge_card_to_collect_links > .btn_medium.btn_medium:hover {
+  background: var(--tt-hover) !important;
+}
+
+.badge_gamecard_page .badge_card_to_collect_info > div:not([class]) {
+  clear: inline-start;
+  padding-block-start: 8px;
+  color: var(--tt-text-muted);
+  font: 600 12px/18px var(--tt-body);
+}
+
+.badge_gamecard_page .badge_friendswithgamecards_section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px;
+  clear: both;
+  margin: 0;
+  padding: 6px 0 0;
+}
+
+.badge_gamecard_page .badge_friendswithgamecards_section > :not(.badge_friendwithgamecard) {
+  display: none;
+}
+
+.badge_gamecard_page .badge_friendwithgamecard {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  float: none;
+  width: auto;
+  height: 44px;
+  margin: 0;
+  padding: 6px;
+  border-radius: var(--tt-small-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.badge_gamecard_page .badge_friendwithgamecard > .playerAvatar {
+  flex: none;
+  margin: 0;
+}
+
+.badge_gamecard_page .badge_friendwithgamecard > .persona {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  font: 600 13px/18px var(--tt-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge_gamecard_page .badge_friendwithgamecard > .persona:hover {
+  color: var(--tt-text);
+}
+
+.badge_gamecard_page .badge_friendwithgamecard_actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  margin: 0;
+}
+
+.badge_gamecard_page .badge_friendwithgamecard_actions > .btn_medium {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+/* One discussion: every post is a card. */
+.breadcrumbs.breadcrumbs,
+.breadcrumbs.breadcrumbs a,
+.group_breadcrumbs.discussions_breadcrumbs,
+.group_breadcrumbs.discussions_breadcrumbs a,
+.breadcrumbs .breadcrumb_separator {
+  color: var(--tt-text-muted);
+}
+
+.breadcrumbs.breadcrumbs a:hover,
+.group_breadcrumbs.discussions_breadcrumbs a:hover {
+  color: var(--tt-text);
+}
+
+.forum_topic_deleted_notice,
+.forum_topic_locked_notice,
+.forum_topic_pinned_notice,
+.forum_topic_reported_notice,
+.forum_topic_needs_content_check_notice {
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font: 600 13px/20px var(--tt-body);
+}
+
+.forum_topic_pinned_notice img {
+  filter: grayscale(1);
+}
+
+.forum_op.forum_op,
+.forumtopic_comments .commentthread_comment.commentthread_comment {
+  margin-bottom: 8px;
+  padding: 15px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+.forum_op.forum_op {
+  margin-bottom: 16px;
+}
+
+.forumtopic_comments .commentthread_comment.commentthread_deleted_comment {
+  padding: 8px 15px;
+  background: none;
+}
+
+.forumtopic_comments .commentthread_comment_container.commentthread_comment_container {
+  padding-block: 0;
+  padding-inline-end: 0;
+}
+
+.forumtopic_comments .commentthread_comment.permlinked,
+.forumtopic_comments .commentthread_comment.commentthread_answer_comment {
+  border-color: var(--accent, #c8f542);
+}
+
+.forum_op .topic.topic {
+  margin: 12px 0 8px 50px;
+  color: var(--tt-text);
+  font: 700 24px/30px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+.forum_op .content.content,
+.forumtopic_comments .commentthread_comment .commentthread_comment_text.commentthread_comment_text {
+  color: var(--tt-text);
+  font: 400 14px/22px var(--tt-body);
+}
+
+.forumtopic_comments .commentthread_comment .commentthread_comment_text.commentthread_comment_text {
+  margin-top: 8px;
+}
+
+.forum_op .content.content a,
+.forumtopic_comments .commentthread_comment .commentthread_comment_text a {
+  color: var(--tt-text);
+}
+
+.forumtopic_comments .commentthread_comment .commentthread_comment_author.commentthread_comment_author {
+  opacity: 1;
+}
+
+.forum_op .flex_row,
+.forumtopic_comments .commentthread_comment .flex_row {
+  align-items: center;
+}
+
+.forum_op_author.forum_op_author,
+.forumtopic_comments .commentthread_comment a.commentthread_author_link.commentthread_author_link {
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+}
+
+.forum_op .date.date,
+.forum_op_footer.forum_op_footer,
+.forum_op_footer.forum_op_footer a,
+.forum_comment_permlink a {
+  color: var(--tt-text-muted);
+}
+
+.forum_op .inlibrary,
+.forumtopic_comments .inlibrary {
+  opacity: 0.6;
+}
+
+.forum_op div:is(.bb_h1, .bb_h2, .bb_h3),
+.forumtopic_comments div:is(.bb_h1, .bb_h2, .bb_h3) {
+  margin-bottom: 6px;
+  border: 0;
+  color: var(--tt-text);
+  font: 700 17px/24px var(--tt-display);
+}
+
+.forumtopic_comments .commentthread_answer_bar.commentthread_answer_bar {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-tint-mid);
+  color: var(--accent, #c8f542);
+}
+
+.forumtopic_comments .commentthread_answer_bar span {
+  padding: 0;
+  color: inherit;
+}
+
+.forumtopic_answer.answer_ctn {
+  overflow: hidden;
+  margin: -8px 0 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text);
+}
+
+.forumtopic_answer.answer_header.answer_header {
+  background: var(--tt-raised);
+}
+
+.forumtopic_answer.answer_header.answer_header:hover {
+  background: var(--tt-hover);
+}
+
+.forumtopic_answer.answer_header a,
+.forumtopic_answer .answer_quote a {
+  color: var(--tt-text);
+}
+
+.forumtopic_answer .answer_quote {
+  border-color: var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  color: var(--tt-text-muted);
+}
+
+/* What a person did for a post: awards, the buttons of a post and their list. */
+.community_award.community_award {
+  border-radius: var(--tt-small-radius);
+  background: var(--tt-raised);
+}
+
+.community_award.community_award:hover {
+  background: var(--tt-hover);
+}
+
+.community_award .community_award_count.community_award_count {
+  color: var(--tt-text-muted);
+}
+
+.community_award.more_btn img {
+  filter: grayscale(1) brightness(1.2);
+}
+
+a.forum_comment_action.forum_comment_action {
+  border-radius: var(--tt-small-radius);
+  background: var(--tt-raised);
+}
+
+a.forum_comment_action.forum_comment_action:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+.forum_comment_action_menu.forum_comment_action_menu {
+  box-sizing: border-box;
+  margin-top: var(--tt-float-gap);
+  padding: 4px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+  box-shadow: var(--tt-panel-depth);
+}
+
+.forum_comment_action_menu > a.forum_comment_action.forum_comment_action {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  padding-inline-end: 12px;
+  border-radius: var(--tt-item-radius);
+  background: none;
+  font: 500 13px/32px var(--tt-body);
+}
+
+.forum_comment_action_menu > a.forum_comment_action.forum_comment_action:hover {
+  background: var(--tt-raised);
+}
+
+/* What a link in a post leads to. */
+.dynamiclink_box.dynamiclink_box {
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+}
+
+.dynamiclink_box.dynamiclink_box:hover {
+  background: var(--tt-hover);
+}
+
+.dynamiclink_box img.dynamiclink_preview {
+  border-radius: var(--radius, 6px);
+}
+
+.dynamiclink_box .dynamiclink_content {
+  color: var(--tt-text-muted);
+  text-shadow: none;
+}
+
+.dynamiclink_box .dynamiclink_name {
+  border: 0;
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+}
+
+.dynamiclink_box :is(.dynamiclink_type, .dynamiclink_type a, .dynamiclink_author, .dynamiclink_author *, .dynamiclink_app, .dynamiclink_app *, .dynamiclink_youtubeviews) {
+  color: var(--tt-text-muted);
+}
+
+.dynamiclink_box :is(.dynamiclink_url a, a:hover) {
+  color: var(--tt-text);
+}
+
+/* The column beside a discussion. */
+.topicstats.topicstats {
+  padding-inline: 8px;
+  color: var(--tt-text);
+  font: 400 13px/24px var(--tt-body);
+}
+
+.topicstats .topicstats_label {
+  color: var(--tt-text-muted);
+}
+
+.topicstats .topicstats_value {
+  color: var(--tt-text);
+}
+
+.rightcol .rightSectionTopTitle {
+  margin: 20px 0 8px;
+}
+
+.forum_topic.forum_topic_mini.forum_topic_mini {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 14px;
+}
+
+.forum_topic_mini.forum_topic_mini .forum_topic_details {
+  float: none;
+  flex: none;
+  height: 36px;
+  margin: 0;
+}
+
+.forum_topic_mini .forum_topic_details > .forum_topic_reply_count.forum_topic_reply_count {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: auto;
+  padding-inline-start: 12px;
+  font: 400 13px/20px var(--tt-body);
+}
+
+.forum_topic_mini .forum_topic_reply_count img {
+  width: 16px;
+  height: 16px;
+}
+
+.forum_topic_mini .forum_topic_name.forum_topic_name {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  font: 600 13px/20px var(--tt-body);
+}
+
+/* Groups: the members behind the name as one card, the sections as a bar below it. */
+@media (min-width: 1240px) {
+  .flat_page .maincontent > .leftcol:not(.hasContentBoxes),
+  .grouppage_content_area .maincontent > .leftcol.hasContentBoxes {
+    width: 884px;
+  }
+}
+
+.maincontent > .grouppage_header.grouppage_header {
+  padding-top: 16px;
+  background: none !important;
+}
+
+.grouppage_member_tiles.grouppage_member_tiles {
+  position: relative;
+  box-sizing: border-box;
+  height: 232px;
+  padding: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.grouppage_member_tiles .grouppage_membertiles_overlay.grouppage_membertiles_overlay {
+  inset: 0;
+  height: auto;
+  background: linear-gradient(90deg, var(--surface-card, #18181b) 20%, color-mix(in srgb, var(--surface-card, #18181b) 70%, transparent));
+}
+
+.grouppage_member_tiles .member_tile_row.member_tile_row {
+  display: flex;
+  width: 100%;
+}
+
+.grouppage_member_tiles .member_tile {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.grouppage_header_top .grouppage_logo.grouppage_logo {
+  top: 40px;
+  inset-inline-start: 24px;
+  padding: 0;
+  background: none;
+}
+
+.grouppage_logo img {
+  border-radius: var(--tt-card-radius);
+}
+
+.grouppage_header_top .grouppage_header_label {
+  top: 84px;
+  inset-inline-start: 232px;
+  height: 18px;
+  padding: 0;
+  background: none;
+  color: var(--tt-text-muted);
+  font: 600 12px/18px var(--tt-body);
+}
+
+.grouppage_header_top .grouppage_header_name.grouppage_header_name {
+  top: 104px;
+  inset-inline-start: 232px;
+  max-width: calc(100% - 440px);
+  padding: 0;
+  background: none;
+  font: 700 40px/48px var(--tt-display) !important;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+}
+
+.grouppage_header_name .grouppage_header_abbrev {
+  --tt-family: var(--tt-display);
+  margin-inline-start: 4px;
+  color: var(--tt-text-muted);
+  font-size: 20px !important;
+}
+
+.grouppage_header .grouppage_join_area.grouppage_join_area {
+  top: 40px;
+  inset-inline-end: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.grouppage_header .grouppage_friendsingroup.grouppage_friendsingroup {
+  top: 182px;
+  inset-inline-end: 24px;
+  padding: 0;
+  background: none;
+}
+
+.grouppage_friendsingroup .friendsingroup_count {
+  color: var(--tt-text);
+}
+
+.grouppage_friendsingroup .grouppage_friendsingroup_title {
+  color: var(--tt-text-muted);
+}
+
+.grouppage_header .group_tabs.group_tabs {
+  position: static;
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0;
+}
+
+.group_tabs > .responsive_hidden {
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 5px;
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-glass-glint), var(--tt-glass);
+  box-shadow: var(--tt-glass-shadow);
+}
+
+.group_tabs .group_tab.group_tab {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: calc(var(--tt-card-radius) - 5px);
+  background: none;
+  color: var(--tt-text-muted) !important;
+  font: 600 13px/34px var(--tt-body);
+}
+
+.group_tabs a.group_tab.group_tab:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text) !important;
+}
+
+.group_tabs .group_tab.group_tab.active,
+.group_tabs a.group_tab.group_tab.active:hover {
+  background: var(--tt-tint-mid);
+  color: var(--accent, #c8f542) !important;
+}
+
+.group_tabs .group_tab.active > span {
+  height: auto;
+  padding: 0;
+  color: inherit;
+  line-height: inherit;
+}
+
+.grouppage_content_area.grouppage_content_area {
+  padding-top: 0;
+}
+
+.grouppage_content_area .group_content.group_content {
+  max-width: none;
+  margin-bottom: 12px;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.grouppage_content_area :is(.group_content_rule, .grouppage_content_rule) {
+  display: none;
+}
+
+.group_content .group_content_header.group_content_header {
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--tt-text-muted);
+  font: 600 12px/20px var(--tt-body);
+  text-transform: none;
+}
+
+.group_content .group_content_header::before {
+  content: "";
+  float: inline-start;
+  width: 4px;
+  height: 12px;
+  margin: 4px 8px 0 1px;
+  border-radius: 1px;
+  background: var(--accent, #c8f542);
+  transform: skewX(var(--tt-slant));
+}
+
+.group_content_header .group_content_header_viewmore,
+.group_content_header .group_content_header_viewmore a {
+  color: var(--tt-text-muted);
+}
+
+.group_content_header .group_content_header_viewmore a:hover {
+  color: var(--tt-text);
+}
+
+.grouppage_content_area h1,
+.grouppage_content_area h2,
+.grouppage_content_area .large_title.large_title {
+  color: var(--tt-text);
+  font: 700 20px/28px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+.grouppage_content_area .large_title.large_title {
+  --tt-family: var(--tt-display);
+}
+
+.grouppage_content_area .formatted_group_summary {
+  margin: 8px 0 0;
+  color: var(--tt-text);
+  font: 400 14px/22px var(--tt-body);
+}
+
+.formatted_group_summary.formatted_group_summary a {
+  color: var(--tt-text);
+}
+
+.group_overview_discussions .forum_topic.forum_topic {
+  background: var(--tt-raised) !important;
+}
+
+.group_overview_discussions .forum_topic.forum_topic:hover {
+  background: var(--tt-hover) !important;
+}
+
+.group_overview_discussions .forum_topic:last-child {
+  margin-bottom: 0;
+}
+
+.group_overview_discussions #group_trending_topics {
+  padding: 0;
+}
+
+.group_overview_discussions .forum_topic.forum_topic .forum_topic_name {
+  color: var(--tt-text);
+}
+
+.group_announcements .group_overview_announcement.group_overview_announcement {
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--tt-line);
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+.group_announcements .group_overview_announcement.first {
+  padding: 0 0 16px;
+  border-top: 0;
+}
+
+.group_overview_announcement .group_overview_announcement_content {
+  height: 160px;
+  color: var(--tt-text);
+  font: 400 14px/22px var(--tt-body);
+  -webkit-mask: linear-gradient(#000 70%, transparent);
+  mask: linear-gradient(#000 70%, transparent);
+}
+
+.group_overview_announcement .group_overview_announcement_footer,
+.announcement .announcement_byline.announcement_byline,
+.announcement .announcement_byline a.whiteLink {
+  color: var(--tt-text-muted);
+  font: 400 12px/18px var(--tt-body);
+  text-transform: none;
+}
+
+.group_overview_announcement .group_overview_announcement_readmore {
+  border: 0;
+}
+
+.group_overview_announcement_readmore .readmore_link {
+  color: var(--tt-text-muted);
+  font: 600 13px/20px var(--tt-body);
+  text-transform: none;
+}
+
+.group_overview_announcement_readmore .readmore_link:hover {
+  color: var(--tt-text);
+}
+
+.grouppage_content_area .announcement.announcement {
+  margin-bottom: 12px;
+  padding: 20px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.announcement .announcement_body {
+  color: var(--tt-text);
+  font: 400 14px/22px var(--tt-body);
+}
+
+.announcement :is(.bb_h1, .bb_h2, .bb_h3),
+.group_overview_announcement :is(.bb_h1, .bb_h2, .bb_h3) {
+  margin: 12px 0 4px;
+  border: 0;
+  color: var(--tt-text);
+  font: 700 16px/24px var(--tt-display);
+}
+
+.announcement .bb_link,
+.group_overview_announcement .bb_link {
+  color: var(--tt-text);
+  text-decoration: underline;
+}
+
+.announcement .bb_link_host,
+.group_overview_announcement .bb_link_host {
+  color: var(--tt-text-muted);
+}
+
+.announcement .announcement_control_container.announcement_control_container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 0;
+  background: none;
+}
+
+.announcement_control_container .rateUpCount {
+  color: var(--tt-text-muted);
+}
+
+.announcement_control_container .rateUpCount img {
+  filter: grayscale(1) brightness(1.2);
+}
+
+/* The figures beside a group. */
+.rightbox .membercounts.membercounts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px;
+}
+
+.membercounts > :not(.membercount) {
+  display: none;
+}
+
+.membercounts .membercount.membercount {
+  float: none;
+  width: auto;
+  color: var(--tt-text);
+}
+
+.membercounts .membercount.members a {
+  color: inherit;
+}
+
+.membercounts .membercount.ingame {
+  color: var(--tt-ingame);
+}
+
+.membercounts .membercount.online {
+  color: var(--tt-online);
+}
+
+.membercount .count.count {
+  --tt-family: var(--tt-display);
+  font: 700 17px/24px var(--tt-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.membercount .label.label {
+  color: var(--tt-text-muted);
+  font: 600 11px/16px var(--tt-body);
+}
+
+.rightbox .joinchat_bg.joinchat_bg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: auto;
+  height: auto;
+  margin-top: 4px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+}
+
+.rightbox .joinchat_bg.joinchat_bg:hover {
+  background: var(--tt-hover);
+}
+
+.joinchat_bg > .joinchat_membercount.joinchat_membercount {
+  position: static;
+  width: auto;
+  height: auto;
+  color: var(--tt-text-muted);
+  font: 400 12px/28px var(--tt-body);
+}
+
+.joinchat_membercount > .count.count {
+  color: var(--tt-text);
+  font: 600 13px/28px var(--tt-body);
+  vertical-align: baseline;
+}
+
+.joinchat_bg > .joinchat_button.joinchat_button {
+  position: static;
+  width: auto;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--radius, 6px);
+  background: var(--surface-strong, #09090a);
+  color: var(--tt-text);
+  font: 600 13px/28px var(--tt-body);
+}
+
+.rightbox > .rule {
+  width: auto;
+  height: 1px;
+  margin: 0 16px;
+  border: 0;
+  background: var(--tt-line);
+}
+
+.rightbox .groupstat.groupstat {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--tt-text);
+  font: 400 13px/20px var(--tt-body);
+}
+
+.groupstat .label.label {
+  position: static;
+  color: var(--tt-text-muted);
+}
+
+.group_comments .commentthread_header.commentthread_header {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+}
+
+.group_comments .commentthread_header .commentthread_paging {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.group_comments .commentthread_comment_container {
+  padding: 12px 0 0;
+}
+
+.group_comments .commentthread_comment.commentthread_comment {
+  padding-inline: 0;
+}
+
+/* The members of a group. */
+.search_controls .smallForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search_controls .smallForm > #searchAreaClear {
+  display: none;
+}
+
+.search_controls .gray_bevel.for_text_input.for_text_input {
+  flex: 1;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.search_controls .gray_bevel.for_text_input > input.input,
+.search_controls .gray_bevel.for_text_input > #searchKey {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  font: 400 14px/20px var(--tt-body);
+}
+
+.search_controls .btn_medium.btn_medium > span {
+  padding: 0 16px;
+  line-height: 34px;
+}
+
+.group_paging.group_paging {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  color: var(--tt-text-muted);
+  font: 400 14px/20px var(--tt-body);
+}
+
+.group_paging .pagebtn.pagebtn {
+  height: 28px;
+  margin: 0 8px;
+  line-height: 28px;
+}
+
+.group_paging .pagebtn:last-child {
+  margin-inline-end: 0;
+}
+
+#memberList + .group_paging {
+  margin-top: 12px;
+}
+
+#memberList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#memberList > .responsive_hidden {
+  display: none;
+}
+
+#memberList > .member_block.member_block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  float: none;
+  width: auto;
+  height: auto;
+  min-height: 64px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text-muted);
+}
+
+#memberList .member_block > .playerAvatar.playerAvatar {
+  position: relative;
+  inset: auto;
+  flex: none;
+  float: none;
+  margin: 0;
+}
+
+#memberList .member_block > .member_block_content.member_block_content {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  color: var(--tt-text-muted);
+  font: 400 12px/16px var(--tt-body);
+}
+
+#memberList .member_block_content > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#memberList .member_block_content a.linkFriend.linkFriend {
+  color: var(--tt-text);
+  font: 600 13px/18px var(--tt-body);
+}
+
+#memberList .member_block_content.offline a.linkFriend.linkFriend {
+  color: var(--tt-text-muted);
+}
+
+#memberList .member_block_content.in-game .friendSmallText {
+  color: var(--tt-ingame);
+}
+
+#memberList .member_block_content.online .friendSmallText {
+  color: var(--tt-online);
+}
+
+#memberList .member_block > :is(.rank_icon, .friend_icon).rank_icon,
+#memberList .member_block > .friend_icon.friend_icon {
+  float: none;
+  order: 1;
+  height: auto;
+  padding: 0;
+  background: none;
+  line-height: 0;
+}
+
+/* The column beside a forum. */
+.rightcol > .rightbox.rightbox,
+.rightcol > .responsive_hidden > .rightbox {
+  margin: 0 0 12px;
+}
+
+.rightcol .rightbox:has(> .content > .btn_medium:only-child) {
+  border: 0;
+  background: none;
+}
+
+.rightcol .rightbox > .content:has(> .btn_medium:only-child) {
+  padding: 0;
+}
+
+.rightcol .rightbox .content > .btn_medium:only-child > span {
+  line-height: 34px;
+}
+
+.discussions_frame_header h1.responsive_hidden {
+  --tt-family: var(--tt-display);
+  padding: 4px 0 8px;
+  font: 800 34px/40px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+.forum_list .forum_list_postcount {
+  margin-inline-start: 12px;
+}
+
+.forum_pagesize_options {
+  padding-inline: 0;
+}
+
+.commentthread_workshop_authorbadge.commentthread_workshop_authorbadge {
+  color: var(--tt-rare);
+  font: 600 12px/20px var(--tt-body);
+}
+
+/* One shared file: guide, workshop item, collection, screenshot, artwork, video. */
+.sharedfiles_item_page_header .apphub_HeaderTop.apphub_HeaderTop {
+  padding-top: 24px;
+  background-image: none;
+}
+
+.sharedfiles_item_page_header .apphub_WorkshopPistonHolder {
+  display: none;
+}
+
+.sharedfiles_item_page_header .apphub_AppName {
+  --tt-family: var(--tt-display);
+  font: 800 34px/40px var(--tt-display);
+}
+
+.sharedfiles_item_page_header .breadcrumbs.breadcrumbs {
+  box-sizing: border-box;
+  padding: 0 0 12px;
+}
+
+@media (min-width: 1240px) {
+  .sharedfiles_item_page_header .apphub_HomeHeaderContent,
+  .sharedfiles_item_page_header .breadcrumbs.breadcrumbs {
+    width: 1200px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 1239px) {
+  #ig_bottom.mediaBody,
+  #ig_bottom.smallheader {
+    width: 948px;
+  }
+}
+
+#ig_bottom .workshopItemDetailsHeader {
+  margin: 0 0 12px;
+}
+
+#detailsHeaderRight > .ratingSection {
+  margin: 0;
+  padding-inline-start: 24px;
+}
+
+.workshopItemDetailsHeader > .workshopItemTitle,
+.guideTopContent > .workshopItemTitle {
+  --tt-family: var(--tt-display);
+  margin: 0;
+  color: var(--tt-text);
+  font: 700 28px/36px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+.ratingSection .numRatings,
+#ig_bottom .ratingSection {
+  color: var(--tt-text-muted);
+}
+
+:is(.fileRating, .fileRatingDetails img)[src*="not-yet"],
+.subscribeCollection .duplicateCollectionIcon {
+  filter: grayscale(1) brightness(1.2);
+}
+
+.sharedfiles_tabs_ctn .sectionTab.sectionTab .tabCount {
+  margin-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+  font: 600 11px/16px var(--tt-body);
+}
+
+/* The file itself, with what can be done with it at its foot. */
+#ig_bottom .mediaTop,
+#ig_bottom .guideTop,
+#ig_bottom .workshop_item_header {
+  overflow: hidden;
+  margin: 0 0 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.mediaTop > .actualmediactn {
+  display: flex;
+  justify-content: center;
+  background: #000;
+}
+
+.mediaTop > .screenshotApp {
+  height: 40px;
+  margin: 12px 16px;
+}
+
+.screenshotApp .screenshotAppBlock {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 12px;
+  height: 40px;
+  padding: 0;
+  text-align: end;
+}
+
+.screenshotAppBlock .linkedAppSmallLogo {
+  margin: 0;
+  border-radius: var(--radius, 6px);
+}
+
+.screenshotAppBlock .screenshotAppText {
+  padding: 0;
+}
+
+.screenshotApp .screenshotAppName,
+.screenshotApp .screenshotAppName a {
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+}
+
+.screenshotApp .screenshotAppDesc,
+.screenshotApp .screenshotAppDesc a {
+  color: var(--tt-text-muted);
+  font: 400 12px/16px var(--tt-body);
+}
+
+#ig_bottom .workshopItemControls.workshopItemControls {
+  align-items: center;
+  gap: 6px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#ig_bottom .mediaTop > .workshopItemControls.workshopItemControls {
+  padding: 12px 16px;
+}
+
+.workshopItemControls > .vertical_divider,
+.workshopItemControls > div:not([class]):not([id]) {
+  display: none;
+}
+
+.workshopItemControls > .workshopItemControlCtn {
+  gap: 6px;
+}
+
+.workshopItemControls .workshopItemRatings:not(:has(.rateUpCount, .review_award)) {
+  display: none;
+}
+
+.workshopItemRatings > .rateUpCount {
+  color: var(--tt-text);
+  font: 600 13px/30px var(--tt-body);
+}
+
+.workshopItemRatings > .rateUpCount img {
+  filter: grayscale(1) brightness(1.2);
+}
+
+.workshopItemRatings > .review_award_ctn {
+  gap: 6px;
+}
+
+.review_award_ctn > .review_award.review_award {
+  margin: 0;
+  padding-inline: 6px 8px;
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+}
+
+.review_award_ctn > .review_award.review_award:hover {
+  background: var(--tt-hover);
+}
+
+.review_award > .review_award_count.review_award_count {
+  color: var(--tt-text-muted);
+}
+
+.review_award.more_btn img {
+  filter: grayscale(1) brightness(1.2);
+}
+
+#ig_bottom .general_btn.general_btn {
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius, 6px);
+  background-color: var(--tt-raised);
+  color: var(--tt-text);
+  font: 600 13px/20px var(--tt-body);
+}
+
+#ig_bottom .general_btn.general_btn:hover {
+  background-color: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+#ig_bottom .general_btn.general_btn.toggled {
+  background-color: var(--tt-tint-mid);
+}
+
+#ig_bottom :is(.share, .subscribeCollection .general_btn) {
+  line-height: 30px;
+}
+
+#ig_bottom .general_btn .reward_btn_icon {
+  height: 18px;
+  filter: grayscale(1) brightness(1.2);
+  vertical-align: middle;
+}
+
+#ig_bottom .guideTop {
+  padding: 20px;
+}
+
+.guideTop > .guideTopContent,
+.guideTop #detailsHeaderRight,
+.guideTop .ratingSection.ratingSection {
+  margin: 0;
+  padding: 0;
+}
+
+.guideTopContent .guidePreviewImage {
+  margin: 0 16px 0 0;
+}
+
+.guideTopContent .guidePreviewImage img {
+  border: 0;
+  border-radius: var(--tt-item-radius);
+}
+
+.guideTopContent .guideAuthors {
+  color: var(--tt-text-muted);
+  font: 400 13px/20px var(--tt-body);
+}
+
+.guideTopContent > .dotHR {
+  clear: both;
+  height: 0;
+  margin: 16px 0 0;
+  border: 0;
+}
+
+.guideTopContent .guideTopDescription {
+  margin: 0;
+  padding: 0 0 16px;
+  color: var(--tt-text);
+  font: 400 14px/22px var(--tt-body);
+}
+
+.guideTop .workshopItemControlsCtn.fixed_in_scroll {
+  box-sizing: border-box;
+  width: fit-content;
+  margin: 8px auto 0;
+  padding: 8px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+  box-shadow: var(--tt-panel-depth);
+}
+
+#ig_bottom .workshopItemPreviewArea {
+  margin: 0;
+}
+
+#ig_bottom .workshop_item_header {
+  gap: 36px;
+  padding: 16px;
+}
+
+.workshop_item_header > .highlight_ctn {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+}
+
+.workshop_item_header .highlight_overflow {
+  max-width: none;
+  margin: 0 0 12px;
+  border-radius: var(--tt-item-radius);
+}
+
+/* Steam sends these pictures with black bars. */
+.workshop_item_header .workshopItemPreviewImageEnlargeableContainer {
+  background: #000;
+}
+
+.workshop_item_header .workshopItemPreviewImageEnlargeableContainer > #highlight_player_area {
+  margin-inline: auto;
+}
+
+.workshop_item_header > .col_right {
+  flex: none;
+  margin: 0;
+}
+
+.workshop_item_header > div[style*="clear"] {
+  display: none;
+}
+
+.workshop_item_header .workshopItemPreviewImageMain {
+  display: block;
+  padding: 0;
+  border-radius: var(--tt-item-radius);
+}
+
+.workshop_item_header div.workshopItemPreviewImageMain {
+  margin: 0 0 12px;
+}
+
+.workshop_item_header img.workshopItemPreviewImageMain {
+  margin-top: 0;
+}
+
+.workshop_item_header .workshopTagsTitle {
+  color: var(--tt-text-muted);
+}
+
+.sidebar > .panel > .title {
+  color: var(--tt-text-muted);
+  font: 600 12px/18px var(--tt-body);
+}
+
+/* Row of pictures: the shown one bright with a slanted dash, the others dimmed. */
+#highlight_strip_scroll > .highlight_strip_item {
+  overflow: hidden;
+  border-radius: 8px;
+  filter: brightness(0.65);
+}
+
+#highlight_strip_scroll > .highlight_strip_item:hover {
+  filter: brightness(0.85);
+}
+
+#highlight_strip_scroll > .highlight_selector {
+  border-radius: 8px;
+  background: none;
+  backdrop-filter: brightness(1.53);
+  pointer-events: none;
+}
+
+#highlight_strip_scroll > .highlight_selector::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  width: 26px;
+  height: 5px;
+  margin-inline: auto;
+  background: var(--accent, #c8f542);
+  transform: skewX(var(--tt-slant));
+}
+
+#highlight_strip_scroll .highlight_movie_marker {
+  inset: auto auto 4px 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius, 6px);
+  background: color-mix(in srgb, var(--surface-strong, #09090a) 80%, transparent);
+}
+
+#highlight_strip_scroll .highlight_movie_marker::after {
+  content: "";
+  position: absolute;
+  inset: 6px 6px 6px 7px;
+  background: var(--tt-text);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.highlight_overflow div.slider {
+  background: linear-gradient(var(--tt-line-strong), var(--tt-line-strong)) center / 100% 3px no-repeat;
+}
+
+.highlight_overflow div.slider > .handle.handle {
+  background: var(--accent, #c8f542);
+  clip-path: polygon(2px 4px, 100% 4px, calc(100% - 2px) 9px, 0 9px);
+}
+
+.workshop_item_header .hr.padded {
+  margin: 4px 0 12px;
+  background: var(--tt-line);
+}
+
+/* Getting a workshop item. */
+#ig_bottom .game_area_purchase_margin {
+  margin: 0 0 12px;
+}
+
+#ig_bottom .game_area_purchase_game.game_area_purchase_game {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.game_area_purchase_game.game_area_purchase_game > h1 {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  color: var(--tt-text);
+  font: 700 17px/24px var(--tt-display);
+}
+
+.game_area_purchase_game.game_area_purchase_game > h1 span {
+  color: var(--tt-text-muted);
+  font: 400 12px/18px var(--tt-body);
+}
+
+.game_area_purchase_game .btn_medium .subscribeIcon {
+  filter: brightness(0);
+}
+
+/* What is known about a file. */
+#ig_bottom #sharedfiles_content_ctn {
+  gap: 20px;
+  padding: 0;
+}
+
+#sharedfiles_content_ctn #profileBlock {
+  margin: 0;
+  padding: 0;
+}
+
+#sharedfiles_content_ctn .sidebar.sidebar,
+#sharedfiles_content_ctn > .responsive_local_menu {
+  flex: none;
+  box-sizing: border-box;
+  width: 295px;
+  padding: 0;
+}
+
+#ig_bottom #sharedfiles_content_ctn .sidebar .panel.panel {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+}
+
+#sharedfiles_content_ctn .panel .rightSectionTopTitle.rightSectionTopTitle {
+  padding: 0 0 8px;
+}
+
+#sharedfiles_content_ctn .panel .rightDetailsBlock {
+  padding: 0;
+  font: 400 13px/20px var(--tt-body);
+}
+
+#sharedfiles_content_ctn .panel .rightDetailsBlock a {
+  font-size: 13px;
+}
+
+#ig_bottom #GuideTableOfContents {
+  box-sizing: border-box;
+  width: 295px;
+}
+
+#sharedfiles_content_ctn .panel :is(.hr, .rightSectionDivider) {
+  display: block;
+  inset: auto;
+  width: auto;
+  height: 1px;
+  margin: 12px 0;
+  border: 0;
+  background: var(--tt-line);
+}
+
+#sharedfiles_content_ctn .panel .hr.smallpadded {
+  display: none;
+}
+
+#sharedfiles_content_ctn .panel .rightSectionHolder + .rightSectionHolder {
+  margin-top: 12px;
+}
+
+#sharedfiles_content_ctn .panel .friendBlock.friendBlock {
+  margin: 0 -8px;
+  padding: 4px 8px;
+  border-radius: var(--tt-item-radius);
+  background: none;
+}
+
+#sharedfiles_content_ctn .panel .friendBlock.friendBlock:hover {
+  background: var(--tt-hover);
+}
+
+#sharedfiles_content_ctn .panel .rightDetailsBlock + .rightDetailsBlock {
+  margin-top: 8px;
+}
+
+#ig_bottom .detailsStatsContainerLeft .detailsStatLeft,
+#ig_bottom .detailsStatNumChangeNotes,
+#sharedfiles_content_ctn .workshopTagsTitle,
+#sharedfiles_content_ctn .workshopTags {
+  padding: 0;
+  color: var(--tt-text-muted);
+  font: 400 13px/22px var(--tt-body);
+}
+
+#ig_bottom .detailsStatsContainerRight .detailsStatRight {
+  padding: 0;
+  color: var(--tt-text);
+  font: 400 13px/22px var(--tt-body);
+}
+
+#sharedfiles_content_ctn .rightSectionHolder:first-child .detailsStatLeft {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+#sharedfiles_content_ctn .rightSectionHolder:first-child .detailsStatRight {
+  color: var(--tt-text-muted);
+}
+
+#sharedfiles_content_ctn .stats_table {
+  border-spacing: 0;
+  color: var(--tt-text-muted);
+  font: 400 13px/22px var(--tt-body);
+}
+
+#sharedfiles_content_ctn .stats_table tr > td:first-child {
+  width: auto;
+  color: var(--tt-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#sharedfiles_content_ctn .parentCollectionsNumOthers {
+  padding: 0;
+  color: var(--tt-text-muted);
+  font: 400 13px/20px var(--tt-body);
+}
+
+#sharedfiles_content_ctn .panel .rightbox_list_option {
+  margin: 0 -8px;
+}
+
+.rightbox_list_option.rightbox_list_option .guideSubSectionSelectionLink {
+  color: var(--tt-text-muted);
+}
+
+#sharedfiles_content_ctn .guideSubSectionSelectionLink :is(.bb_h1, .bb_h2, .bb_h3) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* The text of a file and its comments. */
+#sharedfiles_content_ctn #profileBlock .detailBox:not(.plain),
+#sharedfiles_content_ctn #caption_ctn:has(*),
+#sharedfiles_content_ctn .nonScreenshotDescription {
+  margin: 0 0 12px;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+#sharedfiles_content_ctn .detailBox .detailBox:last-child,
+#sharedfiles_content_ctn .detailBox.plain {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+#sharedfiles_content_ctn .detailBox.plain > .detailBox:last-child {
+  padding-bottom: 20px;
+}
+
+#ig_bottom .workshopItemDescriptionTitle,
+#ig_bottom .screenshotAuthorSays {
+  margin: 0 0 8px;
+  color: var(--tt-text-muted);
+  font: 600 12px/20px var(--tt-body);
+  text-transform: none;
+}
+
+#ig_bottom .workshopItemDescription,
+#ig_bottom .subSectionDesc,
+#ig_bottom .screenshotDescription,
+#ig_bottom .nonScreenshotDescription {
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text);
+  font: 400 14px/22px var(--tt-body);
+}
+
+#ig_bottom .workshopItemDescription img,
+#ig_bottom .subSectionDesc img {
+  max-width: 100%;
+}
+
+#profileBlock .subSection > .subSectionTitle,
+#profileBlock .subSection > .subSectionTitle > div,
+#profileBlock :is(.bb_h1, .bb_h2, .bb_h3) {
+  --tt-family: var(--tt-display);
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  color: var(--tt-text);
+  font: 700 18px/26px var(--tt-display);
+}
+
+#profileBlock .subSectionDesc :is(.bb_h1, .bb_h2, .bb_h3) {
+  font-size: 16px;
+}
+
+#profileBlock .commentthread_header.commentthread_header {
+  padding-top: 0;
+}
+
+#profileBlock .commentthread_header.commentthread_header,
+#profileBlock .commentthread_comment.commentthread_comment {
+  padding-inline: 0;
+}
+
+/* The items of a collection. */
+#ig_bottom .collectionHeader {
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+
+.collectionHeader > .collectionHeaderContent {
+  padding: 0;
+}
+
+#ig_bottom #mainContentsCollection,
+#ig_bottom #mainContentsCollectionTop {
+  margin: 0;
+}
+
+#mainContentsCollection > .collectionControls {
+  margin: 0 0 16px;
+}
+
+#mainContentsCollection > .collectionControls + div {
+  padding: 0 !important;
+}
+
+#sharedfiles_content_ctn .collection > .detailBox.detailBox {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.collectionChildren > .subscribeCollection {
+  gap: 6px;
+  padding: 0 0 12px;
+  background: none;
+}
+
+.collectionChildren > .collectionItem.collectionItem {
+  overflow: hidden;
+  margin: 0 0 6px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.collectionChildren > .collectionItem.collectionItem:hover {
+  border-color: var(--tt-line-strong);
+  background: var(--tt-hover);
+}
+
+.collectionItem > .workshopItem.workshopItem {
+  flex: none;
+  margin: 0;
+}
+
+.collectionItem .workshopItemPreviewHolder.workshopItemPreviewHolder {
+  margin: 0;
+  border: 0;
+  background: var(--surface-strong, #09090a);
+  box-shadow: none;
+}
+
+.collectionItem .workshopItemPreviewImage.workshopItemPreviewImage {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.collectionItem > .collectionItemDetails {
+  min-width: 0;
+  margin: 0 16px;
+  padding: 12px 0;
+}
+
+.collectionItemDetails .workshopItemTitle.workshopItemTitle {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collectionItemDetails :is(.workshopItemAuthor, .workshopItemAuthorName, .workshopItemShortDesc) {
+  max-height: none;
+  color: var(--tt-text-muted);
+  font: 400 12px/18px var(--tt-body);
+}
+
+.collectionItemDetails > .workshopItemShortDesc {
+  padding-top: 4px;
+}
+
+.collectionItem > .subscriptionControls {
+  flex: none;
+  margin: 0 16px 0 auto;
+}
+
+#ig_bottom .collectionItem .general_btn.subscribe.subscribe {
+  background-image: none;
+}
+
+#sharedfiles_content_ctn .collectionItemAuthor {
+  margin: 0 6px 6px 0;
+  border-radius: var(--radius, 6px);
+}
+
+#sharedfiles_content_ctn .collectionItemAuthor a {
+  display: block;
+  overflow: hidden;
+  padding: 0 8px;
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+  font: 400 12px/24px var(--tt-body);
+  text-overflow: ellipsis;
+}
+
+#sharedfiles_content_ctn .collectionItemAuthor a:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+/* Popular discussions of a mod. */
+.trendingdiscussions .forum_topic.forum_topic .forum_topic_name,
+.trendingdiscussions .workshopItemDescriptionTitle .detail a:hover {
+  color: var(--tt-text);
+}
+
+.trendingdiscussions .workshopItemDescriptionTitle .detail {
+  margin: 0;
+  padding: 0;
+}
+
+.trendingdiscussions .workshopItemDescriptionTitle .detail a {
+  color: var(--tt-text-muted);
+}
+
+/* What the pages of a hub show, as one row of controls. */
+.apphub_SectionFilter.apphub_SectionFilter {
+  gap: 6px;
+  max-width: none;
+  min-height: 36px;
+  margin: 0 0 12px;
+  background: none;
+}
+
+.apphub_SectionFilter > .apphub_SectionFilterLabel,
+.apphub_SectionFilter > div:not([class]):not([id]):not([style]) {
+  display: none;
+}
+
+.apphub_SectionFilter > div[style*="flex"] {
+  align-items: center;
+  gap: 6px;
+}
+
+.apphub_SectionFilter .filterselect.filterselect {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 160px;
+  height: 36px;
+  margin: 0;
+  padding-inline-end: 24px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font: 600 13px/34px var(--tt-body);
+  text-transform: none;
+}
+
+.apphub_SectionFilter .filterselect.filterselect:hover {
+  background: var(--tt-hover);
+}
+
+.apphub_SectionFilter .filterselect .option.option {
+  height: 34px;
+  padding: 0 12px;
+  cursor: pointer;
+  line-height: 34px;
+  white-space: nowrap;
+}
+
+.apphub_SectionFilter .filterselect_subtext {
+  color: var(--tt-text-muted);
+  font: inherit;
+  font-weight: 400;
+}
+
+.apphub_SectionFilter .filterselect :is(.filterselect_arrow, #filterselect_arrow) {
+  top: 14px;
+  inset-inline-end: 12px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--tt-text-muted);
+  border-width: 0 1.5px 1.5px 0;
+  background: none;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+.apphub_SectionFilter .filterselect_options.filterselect_options {
+  min-width: 215px;
+  text-transform: none;
+}
+
+.apphub_SectionFilter .filterselect_options .option {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.apphub_SectionFilter .apphub_MostPopularLink {
+  padding: 0 6px;
+  color: var(--tt-text-muted);
+  font: 400 13px/36px var(--tt-body);
+}
+
+.apphub_SectionFilter .appHubSearchContainer {
+  display: flex;
+  box-sizing: border-box;
+  width: 280px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+}
+
+.apphub_SectionFilter .appHubSearchContainer:has(.appHubSearchTextInput:focus-visible) {
+  outline: 1px solid var(--accent, #c8f542);
+  outline-offset: -1px;
+}
+
+.apphub_SectionFilter .appHubSearchContainer .appHubSearchTextInput.appHubSearchTextInput {
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  border: 0 !important;
+  outline: 0;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--tt-text);
+  font: 400 13px/34px var(--tt-body);
+}
+
+.apphub_SectionFilter > .learnMore {
+  margin-inline-start: auto;
+  padding: 0;
+}
+
+.apphub_SectionFilter > .learnMore a.btn_small_thin {
+  height: auto;
+  border-radius: var(--tt-item-radius);
+}
+
+.apphub_SectionFilter > .learnMore a.btn_small_thin > span {
+  padding: 0 14px;
+  font: 600 13px/34px var(--tt-body);
+}
+
+.apphub_Card .apphub_CardMetaData > .apphub_CardContentTitle,
+.apphub_Card .apphub_UserReviewCardContent .apphub_CardTextContent {
+  color: var(--tt-text) !important;
+}
+
+.apphub_Card .apphub_CardContentViewers.apphub_CardContentViewers {
+  padding: 0;
+}
+
+/* Market: one item, and the search. */
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child):has(> img:first-child + div a[href$="/market/"] > h1) {
+  --tt-page: market-item;
+}
+
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child):has(> div:first-of-type a[href$="/market/"] > h1):has(> div:last-child > div > div:only-child) {
+  --tt-page: market-search;
+}
+
+#CommunityTemplate input[type="text"] {
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: 400 13px/19px var(--tt-body);
+}
+
+#CommunityTemplate :is(a, button)[data-accent-color]:is([data-accent-color="green"], [data-accent-color="blue"]) {
+  --background: var(--accent, #c8f542);
+  --hover-background: var(--tt-accent-hover);
+}
+
+#CommunityTemplate div[data-accent-color="dull"] {
+  --color-accent-8: var(--accent, #c8f542);
+}
+
+#CommunityTemplate span[role="slider"] {
+  background: var(--tt-text);
+  box-shadow: none;
+}
+
+#CommunityTemplate [role="switch"] > div {
+  background: var(--tt-raised);
+}
+
+#CommunityTemplate [role="switch"] > div:last-child {
+  background: var(--tt-text-muted);
+  clip-path: circle(8px);
+}
+
+#CommunityTemplate [role="switch"][aria-checked="true"] > div {
+  background: var(--accent, #c8f542);
+}
+
+#CommunityTemplate [role="switch"][aria-checked="true"] > div:last-child {
+  background: var(--tt-ink);
+}
+
+#CommunityTemplate [data-selected] {
+  color: var(--tt-text-muted);
+}
+
+#CommunityTemplate [data-selected]:is([data-selected="true"], :hover) {
+  color: var(--tt-text);
+}
+
+#CommunityTemplate [data-selected] ~ div:last-child > div:not([role]) {
+  background: var(--tt-tint-mid);
+}
+
+@container style(--tt-page: market-item) {
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div {
+    margin-inline: 0;
+  }
+
+  /* The item, the note or the filters it belongs to below it. */
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:first-child > div > div:last-child:not(:first-child) > div:first-child,
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:first-child > div > div:only-child > div:last-child > div:first-child {
+    border: 1px solid var(--tt-line);
+    border-radius: var(--tt-card-radius);
+    background: var(--surface-card, #18181b);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:first-child > div > div:only-child > div:last-child > div:last-child {
+    background: none;
+  }
+
+  /* The conditions of an item, each with the colour it has in the chart. */
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:first-child:not(:last-child) {
+    gap: 6px;
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:first-child:not(:last-child) > div):has(> div:empty) {
+    padding: 10px 16px 14px;
+    border: 1px solid var(--tt-line);
+    border-radius: var(--tt-item-radius);
+    background: var(--surface-card, #18181b);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:first-child:not(:last-child) > div):has(> div:empty):hover {
+    background: var(--tt-hover);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:first-child:not(:last-child) > div > div:empty {
+    inset: auto 0 6px;
+    width: 24px;
+    height: 0;
+    margin-inline: auto;
+    border-width: 3px 0 0;
+    border-radius: 2px;
+    filter: brightness(2);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:first-child:not(:last-child) > div:is(:hover, [data-selected="true"]) > div:empty {
+    filter: none;
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:first-child:not(:last-child) > div[data-selected="true"][data-selected] {
+    border-color: transparent;
+    background: var(--tt-tint-mid);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:first-child:not(:last-child) > div):not(:has(> div:empty)) {
+    margin-inline-start: 12px;
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child {
+    background: none;
+  }
+
+  /* Offers and orders, the charts, an order of one's own. */
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child > div > div:only-child {
+    margin-inline: 0;
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child > div > div:only-child > div:first-child > div,
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child > div > div:only-child > div:last-child > div > div:last-child,
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child > div > div:first-child:not(:only-child) > div > div:last-child,
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child > div > div:last-child:not(:only-child) > div:last-child {
+    border: 1px solid var(--tt-line);
+    border-radius: var(--tt-card-radius);
+    background: var(--surface-card, #18181b);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child > div > div:only-child > div:first-child > div {
+    flex: 1 1 0;
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child > div > div:only-child > div:first-child > div:last-child > :is(a, button) {
+    --background: var(--tt-raised);
+    --hover-background: var(--tt-hover);
+    color: var(--tt-text);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child :is(table, tr) {
+    border: 0;
+    background: none;
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child h2 {
+    font: 700 20px/28px var(--tt-display);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div):nth-child(2) > div:last-child a > div {
+    border-radius: var(--tt-card-radius);
+    background: var(--surface-card, #18181b);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div):nth-child(2) > div:last-child a > div:hover {
+    background: var(--tt-hover);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div):nth-child(2) > div:last-child a > div > div:first-child > div:empty {
+    border-radius: var(--tt-card-radius);
+  }
+
+  #CommunityTemplate a button[data-accent-color="green"][data-accent-color="green"] {
+    --background: var(--tt-tint-mid);
+    --hover-background: var(--accent, #c8f542);
+    color: var(--accent, #c8f542);
+  }
+
+  #CommunityTemplate a button[data-accent-color="green"][data-accent-color="green"]:hover {
+    color: var(--tt-ink);
+  }
+}
+
+/* Filters and results, on both pages. */
+#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div:first-child > span:first-child,
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div):nth-child(2) > div:first-child > span:first-child {
+  --tt-family: var(--tt-display);
+  color: var(--tt-text);
+  font: 700 17px/24px var(--tt-display);
+}
+
+@container style(--tt-page: market-search) {
+  :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div:first-child > div):nth-child(2) {
+    border-radius: var(--tt-item-radius);
+    background: var(--tt-raised);
+  }
+
+  #CommunityTemplate [data-selected] ~ div:last-child > div:not([role]) {
+    border-radius: var(--radius, 6px);
+  }
+
+  #CommunityTemplate [role="checkbox"] {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
+}
+
+#CommunityTemplate [role="checkbox"] > div:first-child {
+  border-color: var(--tt-line-strong);
+}
+
+#CommunityTemplate a[data-accent-color="dull"][style*="fit-content"] {
+  --background: var(--tt-raised);
+  --hover-background: var(--tt-hover);
+}
+
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:nth-child(2) > div:first-child div):has(> button[data-accent-color="accent"]) {
+  gap: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+}
+
+#CommunityTemplate button[data-accent-color="accent"] {
+  --background: var(--tt-tint-mid);
+  --hover-background: var(--tt-tint-mid);
+  color: var(--tt-text);
+}
+
+@media (max-width: 1239px) {
+  @container style(--tt-page: market-search) {
+    #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div {
+      padding-inline: 24px;
+    }
+  }
+
+  @container style(--tt-page: market-item) {
+    #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:first-child,
+#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div:first-child,
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div):nth-child(2) {
+      box-sizing: border-box;
+      margin-inline: 0;
+      padding-inline: 24px;
+    }
+  }
+}
+
+@media (min-width: 1240px) {
+  @container style(--tt-page: market-search) {
+    #CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div {
+      box-sizing: border-box;
+      width: 1200px;
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+  }
+
+  @container style(--tt-page: market-item) {
+    :where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div:last-child > div:last-child > div):nth-child(2) {
+      box-sizing: border-box;
+      width: 1200px;
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+  }
+}
+
+/* Achievements of a game. */
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child):has(> div:only-child > div:only-child > div:last-child > div + .Panel > .Panel) {
+  --tt-page: achievements;
+}
+
+@container style(--tt-page: achievements) {
+  #CommunityTemplate > div > div > div > div > div:last-child > div {
+    --color-plum-10: color-mix(in srgb, var(--accent, #c8f542) 60%, var(--tt-text-muted));
+    padding-inline: 0;
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:first-child > div {
+    padding-top: 24px;
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:first-child a > div {
+    overflow: hidden;
+    border-radius: var(--cover-radius, 8px);
+    background: var(--surface-card, #18181b);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:first-child h1 a {
+    font: 800 34px/40px var(--tt-display);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:first-child :is(a, button)[style*="--min-width:"] {
+    --background: var(--tt-raised);
+    --hover-background: var(--tt-hover);
+    color: var(--tt-text);
+  }
+
+  /* The numbers of the game over its picture. */
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:first-child > div > div:last-child > div:last-child > div > div {
+    padding: 16px 20px;
+    border: 1px solid var(--tt-line);
+    border-radius: var(--tt-card-radius);
+    background: color-mix(in srgb, var(--surface-card, #18181b) 72%, transparent);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:first-child span > svg {
+    filter: grayscale(1) brightness(1.5);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:last-child > div:first-child [role="combobox"],
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div > div > div:last-child > div:first-child div):has(> div > input) {
+    border-radius: var(--tt-item-radius);
+    background: var(--tt-raised);
+  }
+
+  #CommunityTemplate > div > div > div > div > div:last-child > div > div > div:last-child > div:first-child [role="combobox"]:hover {
+    background: var(--tt-hover);
+  }
+
+  /* One set: its name as a raised row, its achievements below it. */
+  #CommunityTemplate .Panel > .Panel > div > .Panel > div {
+    background: none;
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate .Panel > .Panel > div > .Panel > div > div):not(:empty, :has(h1)) {
+    border: 0;
+    border-radius: var(--tt-item-radius);
+    background: var(--tt-raised);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate .Panel > .Panel > div > .Panel > div > div):not(:has(h1)) > div > div:first-child:not([style*="aspect-ratio"]) {
+    padding-inline-start: 8px;
+  }
+
+  #CommunityTemplate .Panel > .Panel > div > .Panel > div > div:empty {
+    background: none;
+  }
+
+  #CommunityTemplate .Panel > .Panel h1 {
+    font: 600 15px/20px var(--tt-body);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate .Panel > .Panel div):has(> h1) + span {
+    color: var(--tt-text-muted);
+  }
+
+  #CommunityTemplate .Panel > .Panel img {
+    border-radius: var(--radius, 6px);
+  }
+
+  :where(#CommunityTemplate) :is(#CommunityTemplate .Panel > .Panel div):has(> svg) + span {
+    font: 700 17px/24px var(--tt-body);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 1239px) {
+  @container style(--tt-page: achievements) {
+    #CommunityTemplate > div > div > div > div > div:last-child > div {
+      padding-inline: 24px;
+    }
+  }
+}
+
+/* Results of a search in the discussions: the thread as a card, the hits in it below. */
+.discussions_searchSort {
+  color: var(--tt-text-muted);
+  font: 400 13px/36px var(--tt-body);
+}
+
+.discussions_searchSort select.grayBevel {
+  height: 36px;
+  margin-inline-start: 6px;
+  padding: 0 8px;
+}
+
+a.discussions_searchedForTerm.discussions_searchedForTerm {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 6px 0 12px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font: 600 13px/36px var(--tt-body);
+}
+
+a.discussions_searchedForTerm.discussions_searchedForTerm:hover {
+  background: var(--tt-hover);
+  text-decoration: none;
+}
+
+.discussions_searchedForTerm > .removeIcon {
+  filter: grayscale(1) brightness(1.6);
+}
+
+.discussions_searchedTermsContainer {
+  position: relative;
+}
+
+.discussions_searchSort + .discussions_searchedForTerm {
+  float: none;
+}
+
+.leftcol .discussions_searchSort {
+  position: absolute;
+  inset-inline-end: 0;
+  width: auto;
+}
+
+.discussion_search_pagingcontrols {
+  height: 28px;
+  margin: 12px 0;
+  padding: 0;
+  background: none;
+  color: var(--tt-text-muted);
+  font: 400 13px/28px var(--tt-body);
+}
+
+.post_searchresult .searchresult_forumname.searchresult_forumname {
+  margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  color: var(--tt-text-muted);
+  font: 400 13px/20px var(--tt-body);
+}
+
+.searchresult_forumname a.searchresult_forum_link {
+  color: var(--tt-text);
+}
+
+.searchresult_forumname a.searchresult_forum_link:hover {
+  text-decoration: underline;
+}
+
+.post_searchresult .forum_topic.forum_topic {
+  margin-block-end: 6px;
+}
+
+.post_searchresult > .searchresult_author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 6px 20px 0;
+  color: var(--tt-text);
+  font: 600 13px/32px var(--tt-body);
+}
+
+.searchresult_author > .playerAvatar {
+  position: relative;
+}
+
+.searchresult_author > .searchresult_timestamp {
+  order: 1;
+  margin-inline-start: auto;
+  color: var(--tt-text-muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.searchresult_matches > a.post_searchresult_simplereply.post_searchresult_simplereply {
+  margin: 0 8px 0 50px;
+  padding: 0;
+  border-radius: var(--tt-item-radius);
+  background: none;
+  color: var(--tt-text-muted);
+}
+
+.searchresult_matches > a.post_searchresult_simplereply.post_searchresult_simplereply:hover {
+  background: var(--surface-card, #18181b);
+}
+
+.searchresult_matches .forum_searchresult_reply_inner.forum_searchresult_reply_inner.forum_searchresult_reply_inner {
+  min-height: 0;
+  margin: 0;
+  padding: 6px 12px 10px;
+  border: 0;
+  color: var(--tt-text-muted);
+  font: 400 13px/20px var(--tt-body);
+}
+
+.searchresult_matches .searchmatch_highlight.searchmatch_highlight {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--tt-tint-mid);
+  color: var(--accent, #c8f542);
+}
+
+.post_searchresult.post_searchresult {
+  margin-block-end: 16px;
+}
+
+/* Finding people and groups. */
+.community_search_container {
+  box-sizing: border-box;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 32px 0 24px;
+  text-align: start;
+}
+
+.grouppage_content_area .community_search_container > h2 {
+  --tt-family: var(--tt-display);
+  margin: 0;
+  color: var(--tt-text);
+  font: 800 34px/40px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+.community_search_container > .search_title_user_subheader {
+  color: var(--tt-text-muted);
+  font: 400 13px/20px var(--tt-body);
+}
+
+.community_search_container > br {
+  display: none;
+}
+
+.community_search_container > input.community_search_text_box.community_search_text_box {
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 16px 0 0;
+  padding: 0 16px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font: 400 15px/42px var(--tt-body);
+}
+
+#search_filter .maincontent {
+  width: auto;
+  margin: 0;
+}
+
+#search_results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#search_results > :not(.search_row) {
+  grid-column: 1 / -1;
+}
+
+.community_searchresults_container {
+  color: var(--tt-text-muted);
+  font: 400 13px/28px var(--tt-body);
+}
+
+.community_searchresults_container > .community_searchresults_title {
+  --tt-family: var(--tt-display);
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text);
+  font: 700 20px/28px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+.community_searchresults_container > .community_searchresults_title::before {
+  content: "";
+  float: inline-start;
+  width: 5px;
+  height: 18px;
+  margin: 5px 11px 0 2px;
+  border-radius: 1px;
+  background: var(--accent, #c8f542);
+  transform: skewX(var(--tt-slant));
+}
+
+.search_row.search_row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  align-content: start;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.search_row.search_row:hover {
+  border-color: var(--tt-line-strong);
+}
+
+.search_row > div[style*="clear"] {
+  display: none;
+}
+
+.search_row .avatarMedium img {
+  display: block;
+  border-radius: var(--tt-item-radius);
+}
+
+.search_row > .searchPersonaInfo {
+  padding: 0;
+  color: var(--tt-text-muted);
+  font: 400 12px/18px var(--tt-body);
+}
+
+.searchPersonaInfo > a.searchPersonaName {
+  color: var(--tt-text);
+  font: 600 15px/20px var(--tt-body);
+}
+
+.search_row > .search_match_info {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-block-start: 1px solid var(--tt-line);
+  background: none;
+  color: var(--tt-text-muted);
+  font: 400 12px/18px var(--tt-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 1240px) {
+  #search_filter {
+    margin-inline: -130px;
+  }
+}
+
+/* The lists of a workshop: filters in a card beside the items, the order as one control. */
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(3) > .Panel:first-child:not(:last-child) {
+  --required-tag-color: var(--accent, #c8f542);
+  --excluded-tag-color: var(--tt-danger);
+  align-self: flex-start;
+  gap: 24px;
+  padding: 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  backdrop-filter: none;
+}
+
+:is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(3) > .Panel:first-child:not(:last-child) > div > div:first-child:not([role], :only-child) {
+  margin-block-end: 8px;
+  color: var(--tt-text);
+  font: 600 13px/20px var(--tt-body);
+}
+
+:is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(3) > .Panel:first-child:not(:last-child) > div > div:last-child:not([role]) > div > div {
+  align-items: center;
+  font: 400 13px/20px var(--tt-body);
+}
+
+:where(#CommunityTemplate) :where(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div:nth-child(3) > .Panel:first-child > div > div > div > div) > div.Panel:where(:not(:last-child)) {
+  --button-fill: var(--tt-raised);
+  --button-symbol: var(--tt-text-muted);
+  display: flex;
+}
+
+:where(#CommunityTemplate) :where(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div:nth-child(3) > .Panel:first-child > div > div > div > div) > div.Panel:where(:not(:last-child)):hover {
+  --button-fill: var(--tt-hover);
+  --button-symbol: var(--tt-text);
+}
+
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(2) > div:last-child > div:last-child > .Panel[role="button"] {
+  gap: 10px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--tt-small-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font: 600 13px/40px var(--tt-body);
+  backdrop-filter: none;
+}
+
+:where(#CommunityTemplate) :is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(2) > div:last-child > div:last-child > .Panel[role="button"]:hover {
+  background: var(--tt-hover);
+}
+
+:is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(2) > div:last-child > div:last-child > .Panel[role="button"] > svg {
+  width: 18px;
+  color: var(--tt-text-muted);
+}
+
+#CommunityTemplate > div > div > div > div > div:last-child > div > div > .Panel > [role="button"] > svg:last-child,
+:is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(2) > div:last-child > div:last-child > .Panel[role="button"] > svg:last-child {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--tt-chevron) center / 16px no-repeat;
+}
+
+#CommunityTemplate > div > div > div > div > div:last-child > div > div > .Panel > [role="button"] > svg:last-child > path,
+:is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(2) > div:last-child > div:last-child > .Panel[role="button"] > svg:last-child > path {
+  fill: none;
+}
+
+:is(#CommunityTemplate > div > div > div > div > div:last-child > div:last-child > div > div > div > div):nth-child(3) > .Panel:first-child:not(:last-child) > div > div:last-child:not([role]) > div > div:hover,
+#CommunityTemplate > div > div > div > div > div:last-child .Panel[role="button"]:hover > .SVGIcon_Settings.SVGIcon_Settings {
+  color: var(--tt-text);
+}
+
+/* Links in text colour show their line under the pointer. */
+#sharedfiles_content_ctn .panel a:not(.friendBlockLinkOverlay):hover,
+.workshop_item_header .col_right a:hover,
+.screenshotApp .screenshotAppText a:hover,
+.collectionItemDetails .workshopItemAuthorName a:hover,
+.rightcol :is(.forum_list_name, .weblink) a:hover,
+#memberList .linkFriend:hover {
+  text-decoration: underline;
+}
+
+.collectionItemDetails .workshopItemAuthorName a,
+.collectionItemDetails .workshopItemAuthorName a:hover {
+  color: var(--tt-text);
+}
+
+/* Steam's pale text colours do not turn over with a light palette. */
+p.group_body_links.group_body_links,
+.detailsStatNumChangeNotes.detailsStatNumChangeNotes a,
+.commentthread_comment_text.commentthread_comment_text a {
+  color: var(--tt-text);
+}
+
+.search_match_info span[style*="color: whitesmoke"] {
+  color: var(--tt-text) !important;
+}
+
+.workshopItemDescription .bb_link:hover {
+  text-decoration: underline;
 }

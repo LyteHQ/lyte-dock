@@ -31,8 +31,7 @@ body.ModalDialogBody,
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.steam-ResponsivePageList--PagedSettingsDialog_PageListItem:hover:not(.steam-ResponsivePageList--Active),
-.steam-ResponsivePageList--PagedSettingsDialog_PageListItem:hover:not(.steam-ResponsivePageList--Active) .steam-ResponsivePageList--PageListItem_Icon.steam-ResponsivePageList--PageListItem_Icon {
+.steam-ResponsivePageList--PagedSettingsDialog_PageListItem:hover:not(.steam-ResponsivePageList--Active) {
   background-color: var(--tt-hover);
   color: var(--tt-text);
 }
@@ -45,7 +44,7 @@ body.ModalDialogBody,
   font-weight: 600;
 }
 
-.steam-ResponsivePageList--PagedSettingsDialog_PageListItem.steam-ResponsivePageList--Active .steam-ResponsivePageList--PageListItem_Icon {
+.steam-ResponsivePageList--PagedSettingsDialog .steam-ResponsivePageList--PagedSettingsDialog_PageListItem .steam-ResponsivePageList--PageListItem_Icon.steam-ResponsivePageList--PageListItem_Icon.steam-ResponsivePageList--PageListItem_Icon {
   color: inherit;
 }
 
@@ -90,8 +89,11 @@ section[id^="lyte-settings-"] :is(h2:not(.lyte-section-title), .lyte-install > d
   font: 600 13px/18px var(--tt-body) !important;
 }
 
+section[id^="lyte-settings-"] p:not(:where(.lyte-option-label, .lyte-error)) {
+  color: var(--tt-text-muted) !important;
+}
+
 section[id^="lyte-settings-"] p {
-  color: var(--tt-text-muted);
   font-size: 12px !important;
   line-height: 16px !important;
 }
@@ -120,15 +122,15 @@ section[id^="lyte-settings-"] :is(.lyte-banner, .lyte-confirm) {
   border-radius: var(--tt-card-radius) !important;
 }
 
-section[id^="lyte-settings-"] .lyte-option {
+section[id^="lyte-settings-"] :is(.lyte-option, .lyte-ui-field, .lyte-perm-popover) {
   border: 1px solid var(--tt-line);
   border-radius: var(--tt-item-radius) !important;
   background: var(--surface, #111113) !important;
 }
 
-section[id^="lyte-settings-"] :is(button:not(.lyte-dropdown-option, .lyte-package-preview-btn, [role="switch"]), a.lyte-button, .lyte-hero-links > a, select, input:not([type="range"], [type="checkbox"]), textarea) {
+section[id^="lyte-settings-"] :is(button:not(.lyte-dropdown-option, .lyte-package-preview-btn, .lyte-preset-swatch, [role="switch"]), a.lyte-button, .lyte-hero-links > a, select, input:not([type="range"], [type="checkbox"]), textarea) {
   border: 1px solid var(--tt-line) !important;
-  border-radius: 8px !important;
+  border-radius: var(--tt-small-radius) !important;
   background: var(--tt-raised) !important;
   color: var(--tt-text) !important;
   font-size: 13px;
@@ -149,7 +151,7 @@ section[id^="lyte-settings-"] :is(input, textarea)::placeholder {
   font-style: normal !important;
 }
 
-section[id^="lyte-settings-"] :is(button:enabled:not(.lyte-dropdown-option, .lyte-package-preview-btn, [role="switch"]), a.lyte-button, .lyte-hero-links > a):hover {
+section[id^="lyte-settings-"] :is(button:enabled:not(.lyte-dropdown-option, .lyte-package-preview-btn, .lyte-preset-swatch, [role="switch"]), a.lyte-button, .lyte-hero-links > a):hover {
   background: var(--tt-hover) !important;
 }
 
@@ -192,6 +194,7 @@ section[id^="lyte-settings-"] :is(.lyte-badge-local, [class="lyte-badge"]) {
 }
 
 section[id^="lyte-settings-"] :is(.lyte-perm-chip, .lyte-perm-tag, .lyte-pill, .lyte-support-link) {
+  border-color: var(--tt-line) !important;
   border-radius: var(--radius, 6px) !important;
   background: var(--tt-raised) !important;
   color: var(--tt-text-muted) !important;
@@ -267,7 +270,7 @@ section[id^="lyte-settings-"] .lyte-missing-toggle > span:last-child {
 section[id^="lyte-settings-"] .lyte-missing-list {
   padding: 8px 12px !important;
   border: 1px solid var(--tt-line);
-  border-radius: 8px !important;
+  border-radius: var(--tt-small-radius) !important;
   background: var(--surface, #111113) !important;
   color: var(--tt-text-muted) !important;
 }
@@ -342,6 +345,11 @@ section[id^="lyte-settings-"] .lyte-dropdown-option[aria-selected="true"] {
   background: var(--surface, #111113);
 }
 
+/* Steam's fade is deeper than the room above the first line and dims it at rest. */
+.steam-ResponsivePageList--PagedSettingsDialog .DialogBody.steam-SettingsDialogBodyFade {
+  mask-image: linear-gradient(to bottom, transparent, black 12px), linear-gradient(to var(--fadeDirection), black 14px, transparent 14px);
+}
+
 /* Fields that follow each other are the rows of one card. */
 .steam-ResponsivePageList--PagedSettingsDialog .DialogBody :is(.steam-Background--Field.Panel, .steam-FakeContainer) {
   margin: 0;
@@ -385,7 +393,6 @@ section[id^="lyte-settings-"] .lyte-dropdown-option[aria-selected="true"] {
 }
 
 :is(.steam-ResponsivePageList--PagedSettingsDialog *):has(> .avatarHolder.Large) + * .steam-EllipsisName--gameName {
-  color: var(--tt-text-muted);
   font-size: 13px;
 }
 
@@ -415,7 +422,7 @@ section[id^="lyte-settings-"] .lyte-dropdown-option[aria-selected="true"] {
 .steam-ResponsivePageList--PagedSettingsDialog .steam-Group--Button {
   margin: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius, 6px);
   background: transparent;
   color: var(--tt-text-muted);
   font-size: 12px;
@@ -439,12 +446,158 @@ section[id^="lyte-settings-"] .lyte-dropdown-option[aria-selected="true"] {
   width: 28px;
   height: 28px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
 .steam-ResponsivePageList--PagedSettingsDialog .steam-DriveSettingsButton:hover {
   background: var(--tt-hover);
+}
+
+.steam-ContentManagement .steam-InstallDropdownOption .steam-DriveName {
+  color: var(--tt-text);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.steam-ContentManagement .steam-InstallDropdownOption .steam-DriveSize {
+  color: var(--tt-text-muted);
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.steam-ContentManagement .steam-LibraryContent {
+  padding-block-start: 12px;
+}
+
+.steam-ContentManagement .steam-LibraryContent .steam-LibraryHeader {
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-ContentManagement .steam-LibraryContent .steam-DriveUsage > .steam-DriveName {
+  margin-block-end: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.steam-ContentManagement .steam-DriveUsageLabels {
+  gap: 2px 14px;
+  margin-block-start: 8px;
+}
+
+.steam-ContentManagement .steam-AppUsageItem {
+  margin-inline-end: 0;
+}
+
+.steam-ContentManagement .steam-AppUsageItem :is(.steam-DriveUsageText, .steam-DriveUsageNumber) {
+  color: var(--tt-text);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.steam-ContentManagement .steam-AppUsageItem .steam-DriveUsageNumber {
+  color: var(--tt-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.steam-ContentManagement--AppsGrid .steam-ContentManagement--AppHeader {
+  align-items: center;
+  padding: 12px 0 8px;
+  color: var(--tt-text);
+  font: 700 15px/20px var(--tt-display);
+}
+
+.steam-ContentManagement--AppsGrid .steam-ContentManagement--AppHeader::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 14px;
+  margin-inline: 2px 10px;
+  border-radius: 1px;
+  background: var(--accent, #c8f542);
+  transform: skewX(var(--tt-slant));
+}
+
+.steam-ContentManagement--AppsGrid .steam-ContentManagement--AppHeader .steam-AppHeaderValue {
+  font: 400 13px/20px var(--tt-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.steam-ContentManagement--AppsGrid .steam-BasicHomeDropDownControlButton.steam-SortingDropDownControlButton {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-small-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font: 400 12px/18px var(--tt-body);
+}
+
+.steam-ContentManagement--AppsGrid .steam-BasicHomeDropDownControlButton.steam-SortingDropDownControlButton:hover {
+  background: var(--tt-hover);
+}
+
+.steam-ContentManagement--AppsGrid .steam-BasicHomeDropDownControlButton.steam-SortingDropDownControlButton svg {
+  order: 1;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  margin-inline-start: 8px;
+  color: var(--tt-text-muted);
+}
+
+.steam-ContentManagement--AppsGrid .steam-BasicHomeDropDownControlButton.steam-SortingDropDownControlButton svg.steam-SortIcon {
+  order: -1;
+  margin-inline: 0 8px;
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBody {
+  border-radius: var(--tt-item-radius);
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBody:hover {
+  background: var(--tt-raised);
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBody:hover .DialogCheckbox:not(.Active) {
+  background: var(--tt-hover);
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBodyPortrait :is(.steam-PortraitImage--Container, .steam-LibraryItemBox, .steam-LibraryItemOverlayOuterArea) {
+  border-radius: calc(var(--cover-radius, 8px) * 0.75);
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBodyLeft .steam-ContentManagement--AppName.steam-ContentManagement--AppName {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBodyLeft .steam-AppInfo .steam-AppInfoItem {
+  color: var(--tt-text-muted);
+  font-weight: 400;
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBodyLeft .steam-AppInfo.steam-AppInfo svg {
+  width: 14px;
+  height: 14px;
+  color: var(--tt-text-muted);
+}
+
+.steam-ContentManagement--AppsGrid .steam-AppBodyRight .steam-AppSize.steam-AppSize {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 .steam-ContentManagement .steam-DriveUsage > .steam-DriveName,
@@ -454,6 +607,8 @@ section[id^="lyte-settings-"] .lyte-dropdown-option[aria-selected="true"] {
 }
 
 .steam-ContentManagement .steam-DriveUsageIndicator {
+  overflow: hidden;
+  border-radius: 4px;
   background: var(--tt-raised);
 }
 
@@ -585,6 +740,10 @@ section[id^="lyte-settings-"] .lyte-dropdown-option[aria-selected="true"] {
   line-height: 16px;
 }
 
+.steam-ResponsivePageList--PagedSettingsDialog .DialogBody :is(.steam-Background--FieldDescription a, .steam-LastGamePlayed) {
+  color: var(--tt-text);
+}
+
 .steam-ResponsivePageList--PagedSettingsDialog .SettingsDialogSubHeader,
 section[id^="lyte-settings-"] h2.lyte-section-title {
   display: flex;
@@ -619,16 +778,571 @@ section[id^="lyte-settings-"] h2.lyte-section-title::before {
 
 .steam-GamepadDialogContent--ToggleRail {
   background: var(--tt-raised);
+  box-shadow: inset 0 0 0 1px var(--tt-line);
 }
 
 .steam-GamepadDialogContent--ToggleRail::before {
+  content: none;
+}
+
+.steam-GamepadDialogContent--Toggle[aria-checked="true"] .steam-GamepadDialogContent--ToggleRail {
   background: var(--accent, #c8f542);
+  box-shadow: none;
+}
+
+.steam-GamepadDialogContent--Toggle .steam-GamepadDialogContent--ToggleSwitch {
+  width: 16px;
+  height: 16px;
+  margin: 3px;
+  background: var(--tt-text-muted);
+  box-shadow: none;
 }
 
 .steam-GamepadDialogContent--Toggle[aria-checked="true"] .steam-GamepadDialogContent--ToggleSwitch {
   background: var(--tt-ink);
 }
 
+.SliderControl.SliderControl {
+  --slider-handle-width: 16px;
+}
+
+.SliderControl .SliderTrack {
+  --left-track-color: var(--accent, #c8f542);
+  background-color: var(--tt-hover);
+}
+
+.SliderControl .SliderHandle.SliderHandle {
+  width: 16px;
+  height: 16px;
+  margin-block: 4px;
+  background: var(--accent, #c8f542);
+  box-shadow: none;
+}
+
+.SliderControl svg {
+  color: var(--tt-text-muted);
+}
+
+.SliderControl + .Panel > div > div {
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 14px;
+}
+
 .steam-ResponsivePageList--PagedSettingsDialog .DialogHeader {
   color: var(--tt-text);
+}
+
+section[id^="lyte-settings-"] :is(.lyte-package-desc, .lyte-section-status, .lyte-package-author) {
+  color: var(--tt-text-muted) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-package-author > a {
+  color: var(--tt-text) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-switch[aria-checked="true"] {
+  background: var(--accent, #c8f542) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-badge-active {
+  background: var(--tt-tint-mid) !important;
+  color: var(--accent, #c8f542) !important;
+}
+
+.steam-AvatarAndLabel--EntryValue {
+  color: var(--tt-text-muted);
+}
+
+[id^="lyte-settings-"][id$="-group"] > .lyte-group-title {
+  color: var(--accent, #c8f542) !important;
+}
+
+/* LYTE's pages scroll below the buttons of the window; this keeps the strip under them clear. */
+section[id^="lyte-settings-"][role="tabpanel"]::before {
+  content: "";
+  position: sticky;
+  z-index: 1;
+  inset-block-start: -32px;
+  flex: none;
+  height: 40px;
+  margin: -32px -24px -8px;
+  background: linear-gradient(var(--surface, #111113) 28px, transparent);
+  pointer-events: none;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-confirm, .lyte-plugin-panel, .lyte-ui-card, .lyte-ui-modal) {
+  border: 1px solid var(--tt-line) !important;
+  border-radius: var(--tt-card-radius) !important;
+  background: var(--surface-card, #18181b) !important;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-plugin-panel .lyte-ui-card, .lyte-confirm-rights) {
+  background: var(--surface, #111113) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-ui-card .lyte-ui-field {
+  background: var(--surface-card, #18181b) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-confirm-foot {
+  background: none !important;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-confirm-facts, .lyte-confirm-rights, .lyte-confirm-foot, .lyte-theme-options, .lyte-color-picker) {
+  border-color: var(--tt-line) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-confirm-preview {
+  border-color: var(--tt-line) !important;
+  border-radius: var(--tt-item-radius) !important;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-confirm-author, .lyte-confirm-facts, .lyte-confirm-foot-note, .lyte-perm-desc, .lyte-theme-options-head, .lyte-slider-unit, .lyte-progress-meta, .lyte-update-meta, .lyte-update-summary, .lyte-log span:first-child) {
+  color: var(--tt-text-muted) !important;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-confirm-author b, .lyte-confirm-facts b, .lyte-mono, .lyte-option-label, .lyte-perm-popover-head, .lyte-ui-card-title, .lyte-ui-slider-value, .lyte-busy-label) {
+  color: var(--tt-text) !important;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-hero-mark, .lyte-update-delta, .lyte-log-source, .lyte-keybind-input[data-lyte-recording="true"]) {
+  color: var(--accent, #c8f542) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-hero-bg .l {
+  stroke: var(--accent, #c8f542);
+}
+
+section[id^="lyte-settings-"] :is(.lyte-rights-group h3, .lyte-option-group-title) {
+  color: var(--tt-text-muted) !important;
+  font: 600 12px/16px var(--tt-body) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+section[id^="lyte-settings-"] .lyte-badge-kind {
+  background: var(--tt-tint-mid) !important;
+  color: var(--accent, #c8f542) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-badge-beta {
+  background: var(--accent, #c8f542) !important;
+  color: var(--tt-ink) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-error {
+  color: color-mix(in srgb, var(--tt-danger) 60%, var(--tt-text)) !important;
+}
+
+section[id^="lyte-settings-"] button.lyte-button-danger:enabled:enabled {
+  border-color: color-mix(in srgb, var(--tt-danger) 48%, transparent) !important;
+  background: color-mix(in srgb, var(--tt-danger) 22%, transparent) !important;
+  color: color-mix(in srgb, var(--tt-danger) 60%, var(--tt-text)) !important;
+}
+
+section[id^="lyte-settings-"] button.lyte-button-danger:enabled:enabled:hover {
+  background: color-mix(in srgb, var(--tt-danger) 34%, transparent) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-slider-input {
+  accent-color: var(--accent, #c8f542) !important;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-slider-value, .lyte-ui-slider-value, .lyte-slider-unit) {
+  font-family: var(--tt-body) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+section[id^="lyte-settings-"] .lyte-color-field {
+  border-radius: var(--tt-small-radius) !important;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-hue-slider, .lyte-alpha-slider)::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: none;
+  box-shadow: 0 0 0 1px #000;
+}
+
+section[id^="lyte-settings-"] :is(.lyte-color-swatch, .lyte-preset-swatch) {
+  border-color: var(--tt-line-strong) !important;
+  border-radius: max(0px, var(--radius, 6px) - 2px) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-preset-swatch:hover:enabled {
+  outline-color: var(--tt-text) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-progress {
+  background: var(--tt-raised) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-progress-fill {
+  background: var(--accent, #c8f542) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-busy-overlay {
+  background: color-mix(in srgb, var(--surface, #111113) 70%, transparent) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-spinner {
+  border-color: var(--accent, #c8f542) var(--tt-line-strong) var(--tt-line-strong) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-lightbox {
+  background: color-mix(in srgb, var(--surface-strong, #09090a) 84%, transparent) !important;
+}
+
+section[id^="lyte-settings-"] .lyte-lightbox-img {
+  border-radius: var(--tt-card-radius) !important;
+}
+
+/* The columns of a head line stand over the switches below, inside the card's padding. */
+.steam-NotificationSectionHeader .steam-Toggles {
+  padding-inline-end: 17px;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.steam-TargetSelectCtn > [role="combobox"] {
+  padding-inline: 14px;
+  box-shadow: inset 0 0 0 1px var(--tt-line);
+}
+
+.steam-TargetSelectCtn > [role="combobox"] span {
+  --text-weight: 400;
+  font-weight: 400;
+}
+
+.steam-TargetSelectCtn > [role="combobox"] svg {
+  color: var(--tt-text-muted);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyGroup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyGroup > * {
+  grid-column: 1 / -1;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyGroup > .steam-FamilyNameRow {
+  grid-column: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyGroup > .steam-FamilyNameRow + button.DialogButton {
+  grid-area: 1 / 2;
+  width: auto;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyNameRow .steam-FamilyName {
+  color: var(--tt-text);
+  font: 700 20px/28px var(--tt-display);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyNameRow .steam-YourFamily > svg {
+  color: var(--tt-text-muted);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--tt-line);
+  border-block-end-width: 0;
+  border-radius: 0;
+  background: var(--surface-card, #18181b);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow:not(.steam-FamilyMemberRow + *) {
+  border-start-start-radius: var(--tt-card-radius);
+  border-start-end-radius: var(--tt-card-radius);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow:not(:has(+ .steam-FamilyMemberRow)) {
+  margin-block-end: 12px;
+  border-block-end-width: 1px;
+  border-end-start-radius: var(--tt-card-radius);
+  border-end-end-radius: var(--tt-card-radius);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow.steam-InfoRow:hover {
+  background: var(--tt-raised);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .steam-RoleIcon--ProfileLink {
+  gap: 12px;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .avatarHolder.avatarHolder.Large,
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .avatarHolder.avatarHolder.Large > :is(.avatarStatus, .avatar) {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  transform: none;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .avatarHolder.Large + * .steam-EllipsisName--statusAndName {
+  height: 20px;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .avatarHolder.Large + * .steam-EllipsisName--playerName {
+  color: var(--tt-text);
+  font: 600 13px/20px var(--tt-body);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .avatarHolder.Large + .offline .steam-EllipsisName--playerName {
+  color: var(--tt-text-muted);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .avatarHolder + .ingame .steam-EllipsisName--gameName,
+:is(.steam-ResponsivePageList--PagedSettingsDialog *):has(> .avatarHolder) + .ingame .steam-EllipsisName--gameName {
+  color: var(--tt-ingame);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .avatarHolder + .online .steam-EllipsisName--gameName,
+:is(.steam-ResponsivePageList--PagedSettingsDialog *):has(> .avatarHolder) + .online .steam-EllipsisName--gameName {
+  color: var(--tt-online);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .steam-RoleAndIcon {
+  order: 2;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .steam-RoleIcon {
+  opacity: 0.64;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .steam-RoleName {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .steam-MeBadge {
+  width: auto;
+  height: 20px;
+  padding-inline: 8px;
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+  font-size: 11px;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-FamilyMemberRow .steam-InvitePending {
+  height: 20px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.steam-RecordingMode {
+  gap: 6px;
+}
+
+.steam-RecordingModeOption {
+  padding: 14px 16px;
+  gap: 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-RecordingModeOption:hover {
+  background: var(--tt-raised);
+}
+
+.steam-RecordingModeOption.steam-WarningBox--Active {
+  background: linear-gradient(var(--tt-tint-soft), var(--tt-tint-soft)) var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+.steam-RecordingModeOption .steam-Pip {
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  background: var(--tt-raised);
+  box-shadow: inset 0 0 0 1px var(--tt-line-strong);
+}
+
+.steam-RecordingModeOption .steam-Pip.steam-ActivePip {
+  border: 5px solid var(--accent, #c8f542);
+  background: var(--tt-ink);
+  box-shadow: none;
+}
+
+.steam-RecordingModeOption .steam-WarningBox--Content .steam-WarningBox--Header {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steam-RecordingModeOption .steam-WarningBox--Content .steam-FieldSeparator--Body {
+  gap: 8px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* What Steam says about recordings when the page is opened for the first time. */
+.steam-SinglePageIntro {
+  padding: 24px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text);
+}
+
+.steam-SinglePageIntro .steam-CloseContainer {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  inset-inline-end: 12px;
+  top: 12px;
+  border-radius: var(--tt-small-radius);
+  color: var(--tt-text-muted);
+}
+
+.steam-SinglePageIntro .steam-CloseContainer:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-SinglePageIntro .steam-CloseContainer > svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+
+.steam-SinglePageIntro .steam-SinglePageHeading {
+  color: var(--tt-text);
+  font: 700 20px/28px var(--tt-display);
+  letter-spacing: -0.02em;
+  text-align: start;
+  text-transform: none;
+}
+
+.steam-SinglePageIntro .steam-Tagline {
+  padding: 0;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19px;
+  text-align: start;
+}
+
+.steam-SinglePageIntro .steam-Bullets {
+  gap: 14px;
+  margin: 20px 0 14px;
+}
+
+.steam-SinglePageIntro .steam-CloseButton--Bullet .steam-IconCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+}
+
+.steam-SinglePageIntro .steam-CloseButton--Bullet .steam-IconCircle .steam-CloseButton--Icon {
+  width: 18px;
+  height: 18px;
+  color: var(--tt-text);
+}
+
+.steam-SinglePageIntro .steam-CloseButton--Bullet .steam-CloseButton--Content .steam-CloseButton--Title {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.steam-SinglePageIntro .steam-CloseButton--Bullet .steam-CloseButton--Content .steam-Slug {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.steam-SinglePageIntro .steam-CloseButton--Actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.steam-SinglePageIntro .steam-BottomBulletContainer {
+  flex: 0 0 100%;
+  margin: 0 0 14px;
+}
+
+.steam-SinglePageIntro .steam-CloseButton--Action > button.DialogButton {
+  width: auto;
+  padding-inline: 16px;
+}
+
+.steam-IntroContainer {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-VolumeBar {
+  background: var(--tt-raised);
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-ConfigureMic,
+.steam-ResponsivePageList--PagedSettingsDialog .DialogBody .steam-SettingsDialogButton--SettingsLink {
+  color: var(--tt-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .steam-ConfigureMic {
+  justify-content: flex-end;
+  padding-inline-end: 12px;
+}
+
+.steam-ResponsivePageList--PagedSettingsDialog .DialogBody .steam-SettingsDialogButton--SettingsLink {
+  display: block;
+  width: fit-content;
+  margin: 4px 0 0;
+}
+
+:is(.steam-ResponsivePageList--PagedSettingsDialog .steam-ConfigureMic, .steam-ResponsivePageList--PagedSettingsDialog .DialogBody .steam-SettingsDialogButton--SettingsLink):hover {
+  color: var(--tt-text);
+  text-decoration: underline;
+}
+
+.steam-LibrarySettings .steam-LibrarySettings--DescriptionText {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.steam-LibrarySettings .steam-LibrarySettings--ActionSection {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.steam-LibrarySettings .steam-LibrarySettings--ActionSection > button.DialogButton {
+  width: auto;
+  margin: 0;
 }

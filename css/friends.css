@@ -39,7 +39,7 @@ body.popup_chat_frame,
 .friendsui-container .title-bar-actions .title-area-icon {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .friendsui-container .title-bar-actions .title-area-icon:not(.closeButton):hover {
@@ -241,7 +241,7 @@ body.popup_chat_frame,
   height: 28px;
   margin: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .friendsTabButtonsContainer :is(.searchIconButton, .addFriendButton),
@@ -253,7 +253,7 @@ body.popup_chat_frame,
   height: 28px;
   margin: 0;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--surface-card, #18181b);
   color: var(--tt-text-muted);
   transition: background-color 0.14s ease;
@@ -317,7 +317,7 @@ body.popup_chat_frame,
 :is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .inputContainer {
   height: 28px;
   margin: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 :is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .friendSearchInput[type="text"] {
@@ -360,6 +360,10 @@ body.popup_chat_frame,
   padding-block-start: 6px;
   scrollbar-gutter: stable;
   mask-image: linear-gradient(transparent, #000 6px, #000 calc(100% - 6px), transparent);
+}
+
+html[data-theme-scrollbar="hidden"] .friendlistListContainer {
+  padding-inline-end: 6px;
 }
 
 :root .FriendsListContent .friendlistListContainer .friendGroup.friendGroup {
@@ -1021,7 +1025,7 @@ body.popup_chat_frame,
   inset-inline-end: 8px;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background-color: var(--surface-card, #18181b);
   --friends-chat-button-icon-fill: var(--tt-text-muted);
 }
@@ -1109,7 +1113,7 @@ body.popup_chat_frame,
   min-height: 28px;
   max-height: 28px;
   margin: 4px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--accent, #c8f542);
   color: var(--tt-ink);
 }
@@ -1129,6 +1133,10 @@ body.popup_chat_frame,
   width: 18px;
   height: 18px;
   margin: 0;
+  fill: currentColor;
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatSubmitButton .SVGIcon_Submit path {
   fill: currentColor;
 }
 
@@ -1329,7 +1337,7 @@ body.popup_chat_frame,
   margin: 0 6px 0 0;
   padding: 2px;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--surface-strong, #09090a);
   box-shadow: 0 4px 12px rgb(0 0 0 / 40%);
 }
@@ -1340,7 +1348,7 @@ body.popup_chat_frame,
   height: 24px;
   margin: 0;
   padding: 4px;
-  border-radius: 6px;
+  border-radius: var(--radius, 6px);
   color: var(--tt-text-muted);
 }
 
@@ -1438,7 +1446,7 @@ body.popup_chat_frame,
 
 .chatWindow .chatHistory :is(.OpenGraphImgContainer, .ChatLargeImageContainer) {
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
 }
 
@@ -1496,12 +1504,12 @@ body.popup_chat_frame,
 }
 
 .chatWindow .chatHistory .chatImageContainer .chatImageFull {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .chatWindow .chatHistory .chatImageContainer .LoadingImage {
   border: 1px dashed var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: none;
   box-shadow: none;
   color: var(--tt-text-muted);
@@ -1518,7 +1526,7 @@ body.popup_chat_frame,
   padding: 6px 12px;
   border: 1px solid var(--tt-line);
   border-bottom: 0;
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--tt-small-radius) var(--tt-small-radius) 0 0;
   background: var(--tt-raised);
   box-shadow: none;
   color: var(--tt-text);
@@ -1611,7 +1619,7 @@ body.popup_chat_frame,
 }
 
 .chatWindow .chatHistory .ChatMessageInvite .productImage {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   box-shadow: none;
 }
 
@@ -1697,7 +1705,7 @@ body.popup_chat_frame,
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   box-shadow: none;
 }
@@ -1815,7 +1823,7 @@ body.popup_chat_frame,
   width: 28px;
   height: 28px;
   margin: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--surface-card, #18181b);
   transition: background-color 0.14s ease;
 }
@@ -1892,7 +1900,7 @@ body.popup_chat_frame,
   height: 28px;
   margin: 0;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand:hover {
@@ -1907,6 +1915,7 @@ body.popup_chat_frame,
 
 .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand .SVGIcon_Pin :is(.head, .point) {
   fill: var(--tt-text-muted);
+  stroke: var(--tt-text-muted);
 }
 
 .chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand .SVGIcon_Pin .ground {
@@ -1979,7 +1988,7 @@ body.popup_chat_frame,
   margin: 0;
   padding: 0 5px;
   box-sizing: border-box;
-  border-radius: 6px;
+  border-radius: var(--radius, 6px);
   background: var(--accent, #c8f542);
   color: var(--tt-ink);
   font-size: 11px;
@@ -2026,7 +2035,7 @@ body.popup_chat_frame,
   transition: margin 0.32s ease-in-out;
 }
 
-.friendsui-container .chatDialogs .chatWindow.namedGroup :has(.MemberListViewCompact) > .chatEntry {
+:is(.friendsui-container .chatDialogs .chatWindow.namedGroup *):has(.MemberListViewCompact) > .chatEntry {
   margin-inline-end: 52px;
 }
 
@@ -2053,7 +2062,7 @@ body.popup_chat_frame,
   height: 28px;
   margin: 0;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   opacity: 1;
   transition: background-color 0.14s ease;
 }

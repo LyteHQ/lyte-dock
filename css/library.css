@@ -159,12 +159,15 @@ html[data-theme-scrollbar="accent"] .steam-AppDetailsOverlayTransitionGroup--Con
   height: 36px;
 }
 
+/* Beside three buttons the sort menu of a narrow sidebar would keep less than a word. */
 .steam-ViewFiltersBar--ScrollToTop.steam-ViewFiltersBar--Visible {
-  min-width: 36px;
-  margin-inline-start: 6px;
+  --tt-room: calc((var(--sidebar-width, 260px) - 240px) * 36);
+  overflow: hidden;
+  min-width: clamp(0px, var(--tt-room), 36px);
+  max-width: clamp(0px, var(--tt-room), 36px);
+  margin-inline-start: clamp(0px, var(--tt-room), 6px);
 }
 
-/* Beside three buttons the sort menu of a narrow sidebar would keep less than a word. */
 @media (max-width: 960px) {
   .steam-ViewFiltersBar--ScrollToTop.steam-ViewFiltersBar--Visible {
     display: none;
@@ -256,18 +259,18 @@ html[data-theme-scrollbar="accent"] .steam-AppDetailsOverlayTransitionGroup--Con
 .steam-LeftListMaxPercentage--LeftListSizableContainer .steam-SectionHeaderContent--Container.steam-SectionHeaderContent--DropOption {
   padding-inline-end: 9px;
   border-color: color-mix(in srgb, var(--accent, #c8f542) 55%, transparent);
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--tt-small-radius) var(--tt-small-radius) 0 0;
 }
 
 .steam-LeftListMaxPercentage--LeftListSizableContainer .steam-SectionHeaderContent--Container.steam-SectionHeaderContent--DropTarget {
   padding-inline-end: 9px;
   border-color: var(--accent, #c8f542);
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--tt-small-radius) var(--tt-small-radius) 0 0;
   background: var(--tt-tint-mid);
 }
 
 .steam-LeftListMaxPercentage--LeftListSizableContainer .steam-SectionHeaderContent--Container.steam-SectionHeaderContent--SingleLine:is(.steam-SectionHeaderContent--DropOption, .steam-SectionHeaderContent--DropTarget) {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .steam-SectionHeaderContent--Container .steam-CollapseIconParent--Container {
@@ -366,7 +369,9 @@ html[data-theme-scrollbar="accent"] .steam-AppDetailsOverlayTransitionGroup--Con
   fill: currentColor;
 }
 
+/* Where the dock reaches over the sidebar, the last row can be scrolled clear of it. */
 .steam-GameListHomeAndSearch--Container .ReactVirtualized__Grid {
+  padding-block-end: clamp(0px, (var(--tt-side-end) - var(--tt-dock-left)) * 99, 72px);
   width: calc(var(--tt-side-w, 260px) - 10px) !important;
 }
 
@@ -687,7 +692,7 @@ html[data-theme-glow="true"] .steam-LibraryHome--Container {
   height: 28px;
   margin: 0;
   padding: 0 8px 0 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font-size: 12px;
@@ -734,7 +739,7 @@ html[data-theme-glow="true"] .steam-LibraryHome--Container {
   width: 28px;
   height: 28px;
   margin: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text-muted);
   opacity: 1;
@@ -831,7 +836,7 @@ html[data-theme-shelf-style="cards"] .steam-ShowcaseOuter {
   height: 28px;
   margin: 0 0 0 12px;
   padding: 0 12px 0 8px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   color: var(--tt-text-muted);
   font-size: 12px;
   font-weight: 600;
@@ -848,6 +853,10 @@ html[data-theme-shelf-style="cards"] .steam-ShowcaseOuter {
   width: 16px;
   height: 16px;
   fill: currentColor;
+}
+
+.steam-AddShowcaseRow .steam-AddShowcase svg circle {
+  stroke: currentColor;
 }
 
 .steam-RecentGames--AddedDate,
@@ -904,7 +913,7 @@ html[data-theme-shelf-style="cards"] .steam-ShowcaseOuter {
 .steam-PartnerEventRowCapsule .steam-Class-0x7hl6 > .steam-Class-48soo5::after {
   border-radius: 0;
   background: var(--tt-text-muted);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 12px no-repeat;
+  mask: var(--tt-chevron) center / 12px no-repeat;
   opacity: 1;
 }
 
@@ -1077,7 +1086,7 @@ html[data-theme-cover-lift="true"] .steam-LibraryItemBox--HoversEnabled:is(:hove
 }
 
 .steam-LibraryItemBox .steam-LibraryItemBox--LibraryItemActionButton {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--surface-raised, #222227) !important;
   box-shadow: none;
   color: var(--tt-text);
@@ -1311,7 +1320,7 @@ html[data-theme-cover-lift="true"] .steam-LibraryItemBox--HoversEnabled:is(:hove
   width: 28px;
   height: 28px;
   margin: 0 0 0 6px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .steam-OuterContainer--Container .steam-OuterContainer--EditButton:hover {
@@ -1367,7 +1376,7 @@ html[data-theme-cover-lift="true"] .steam-LibraryItemBox--HoversEnabled:is(:hove
   height: 28px;
   margin: 0 6px 0 0;
   padding: 0 10px 0 6px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font-size: 12px;
@@ -1607,7 +1616,7 @@ html[data-theme-cover-lift="true"] .steam-LibraryItemBox--HoversEnabled:is(:hove
   height: 36px;
   margin: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius, 6px);
   background: var(--accent, #c8f542);
   color: var(--tt-ink);
   font-size: 13px;
@@ -1652,4 +1661,13 @@ html[data-theme-cover-lift="true"] .steam-LibraryItemBox--HoversEnabled:is(:hove
 
 .steam-StatusIcon--Container .steam-StatusIcon--AppIconDownloading svg.steam-StatusIcon--DownloadProgressSVG.steam-StatusIcon--DownloadProgressSVG.steam-StatusIcon--DownloadProgressSVG circle {
   stroke: var(--accent, #c8f542);
+}
+
+.steam-Class-ec9u2u .steam-Class-w81tur,
+.steam-RecentGame .steam-RecentGames--AddedDate {
+  color: var(--tt-text-muted);
+}
+
+.steam-NavTimer .steam-Container--Message.steam-Container--Message {
+  color: var(--tt-text);
 }

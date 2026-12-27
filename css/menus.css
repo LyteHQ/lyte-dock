@@ -418,7 +418,7 @@ html:root body.ContextMenuPopupBody {
 :root .steam-AnnouncementWave--NotificationHeader .steam-AnnouncementWave--AllNotificationsButton {
   height: 28px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   color: var(--tt-text);
   font-size: 12px;
@@ -457,7 +457,7 @@ html:root body.ContextMenuPopupBody {
   width: 44px;
   height: 44px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 :root .steam-AnnouncementWave--NotificationsMenu .steam-StandardLogoDimensions img {

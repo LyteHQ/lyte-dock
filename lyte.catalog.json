@@ -4,7 +4,7 @@
   "type": "theme",
   "name": "LYTE Dock",
   "description": "Steam rebuilt around a dock: one dark look for library, store, community and friends. Lime accents, big covers and 21 options for colors, shapes and glass.",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "license": "MIT",
   "preview": "assets/preview.webp",
   "tags": ["dark", "lime", "dock"]

@@ -314,6 +314,7 @@
 }
 
 .steam-PlayBarLabel--Container .steam-PlayBarLabel--AchievementProgressRow .steam-PlayBarLabel--DetailsProgressContainer {
+  background-color: var(--surface-strong, #09090a);
   overflow: hidden;
   border-radius: 1px;
   transform: skewX(var(--tt-slant));
@@ -341,7 +342,7 @@
   align-items: center;
   height: 28px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   box-shadow: inset 0 0 0 1px var(--tt-line);
   color: var(--tt-text);
@@ -394,7 +395,7 @@
   box-sizing: border-box;
   height: 28px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   font-size: 12px;
   font-weight: 600;
@@ -930,7 +931,12 @@
 :is(.steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--MenuButtonContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--FavoriteButton) svg {
   width: 18px;
   height: 18px;
+  color: inherit;
   fill: currentColor;
+}
+
+.steam-PlayBarLabel--AppButtonsContainer .steam-PlayBarLabel--FavoriteButton:not(.steam-PlayBarLabel--Favorited) svg path {
+  stroke: currentColor;
 }
 
 /* Steam whitens these icons through two variables and a colour on the dots. */
@@ -988,6 +994,7 @@
   width: 100%;
   height: 100%;
   margin: 0;
+  color: inherit;
 }
 
 /* The cloud status brings its own cloud, so it gets no drawn icon; the cloud takes the muted colour of the other icons. */
@@ -1094,6 +1101,7 @@
   display: block;
   width: 18px;
   height: 18px;
+  color: inherit;
 }
 
 .steam-ActivityFeedContainer .steam-PostTextEntry--Controls > button.steam-EmoticonButton.steam-EmoticonButton {
@@ -1130,7 +1138,7 @@
   height: 28px;
   padding: 0 12px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background-color: var(--tt-raised);
   color: var(--tt-text);
   font-size: 12px;
@@ -1227,7 +1235,7 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .steam-FeaturedItem .steam-FeaturedItemHideButton.steam-FeaturedItemHideButton:hover {
@@ -1368,7 +1376,7 @@
   align-items: center;
   height: 26px;
   padding-inline: 10px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-glass-glint), var(--tt-glass);
   box-shadow: inset 0 0 0 1px var(--tt-glass-edge);
 }
@@ -1396,7 +1404,7 @@
 
 .steam-AchievementsPageContainer .steam-SummaryHeading .steam-UnlockedCount + span {
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius, 6px);
   background: color-mix(in srgb, var(--tt-rare) 16%, transparent);
   font-size: 12px;
   font-weight: 700;
@@ -1461,7 +1469,7 @@
 .steam-AchievementsPageContainer .steam-ControlBox.steam-ControlBox {
   height: 40px;
   padding-inline: 12px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--tt-raised);
   box-shadow: inset 0 0 0 1px var(--tt-line);
 }
@@ -2005,4 +2013,34 @@ iframe.steam-StoreHover {
     border-radius: 999px;
     background: var(--tt-line-strong);
   }
+}
+
+.steam-ExtraMargin--Container .steam-ExtraMargin--Label,
+.steam-AssociationList .steam-ConciseContainer--Label,
+.steam-Release.steam-Release.steam-Release .steam-ConciseContainer--Label,
+.steam-Subsection .steam-SubsectionHeader,
+.steam-SectionContainer.steam-SectionContainer .steam-GameDescription,
+.steam-AppActivityDay--Event .steam-EventHeadline.steam-EventHeadline,
+.steam-Container--BadgeInfo .steam-Container--BadgeLevel,
+.steam-AppDetailsSection--Body > .steam-CardsLeft,
+.steam-ScreenshotsSection .steam-NoneTaken,
+.steam-ScreenshotsSection .steam-ScreenshotsSection--InstructionText,
+.steam-Container--PlayedForTime,
+.steam-PostTextEntry--PostTextEntry .steam-PostButton.steam-PostButton.steam-PostButton .steam-PostTextEntry--Label,
+.steam-ViewLastNews,
+.steam-AppActivityDay--ActorName.offline .steam-playerName,
+.steam-MoreInfoIcon {
+  color: var(--tt-text-muted);
+}
+
+.steam-FriendsSection--AvatarAndLabel .steam-PlaytimeStatus {
+  color: var(--tt-text-muted) !important;
+}
+
+.steam-AssociationList .steam-Association .steam-ConciseContainer--Name,
+.steam-Release.steam-Release.steam-Release .steam-Container--Date,
+.steam-AppActivityDay--Event .steam-EventHeadline a:any-link,
+.steam-Container--BadgeInfo .steam-Container--BadgeName,
+.steam-ViewLastNews:hover {
+  color: var(--tt-text);
 }

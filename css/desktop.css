@@ -53,12 +53,12 @@ button.DialogButton:is(.Primary, .GreenPlay):enabled {
   font-weight: 600;
 }
 
-button.DialogButton:is(.Primary, .GreenPlay):enabled:hover {
+button.DialogButton:is(.Primary, .GreenPlay):enabled:not(.Disabled):hover {
   background: var(--tt-accent-hover) !important;
 }
 
-button.DialogButton:is(.Primary, .GreenPlay):disabled {
-  opacity: 0.6;
+button.DialogButton:is(.Primary, .GreenPlay):is(:disabled, .Disabled) {
+  opacity: 0.4;
 }
 
 button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPlay) {
@@ -83,7 +83,7 @@ button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPl
 }
 
 /* Steam whitens a dropdown's text under the pointer in several places of its own. */
-:root button.DialogDropDown._DialogInputContainer {
+:root button.DialogDropDown._DialogInputContainer:not(:where(.steam-CollectionDropDown *)) {
   border: 1px solid var(--tt-line);
   border-radius: calc(var(--tt-card-radius) - 4px);
   background: var(--tt-raised);
@@ -94,7 +94,7 @@ button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPl
   color: var(--tt-text);
 }
 
-:root button.DialogDropDown._DialogInputContainer:hover {
+:root button.DialogDropDown._DialogInputContainer:not(:where(.steam-CollectionDropDown *)):hover {
   background: var(--tt-hover);
 }
 
@@ -206,45 +206,157 @@ button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPl
   color: var(--tt-text);
 }
 
-.steam-AddNonSteamGameDialog {
-  background: var(--tt-glass-glint), var(--tt-glass) !important;
-  backdrop-filter: var(--tt-material);
-  border: 1px solid var(--tt-glass-edge);
-  border-radius: var(--tt-card-radius);
-  box-shadow: var(--tt-glass-shadow);
+.steam-AddNonSteamGameDialog.steam-AddNonSteamGameDialog {
+  background: var(--surface, #111113);
   color: var(--tt-text);
 }
 
-.steam-AddNonSteamGameDialog .DialogContent,
-.steam-AddNonSteamGameDialogContent {
-  background: transparent !important;
+.steam-AddNonSteamGameDialog .steam-AddNonSteamGameDialog--DialogHeader {
+  border: 0;
 }
 
-.steam-AddNonSteamGameDialog .DialogHeader {
-  border-bottom: 1px solid var(--tt-line);
-}
-
-.steam-AddNonSteamGameDialogContent .DialogTextInputBase,
 .steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--Header {
-  background-color: var(--tt-raised);
+  margin-block-start: 6px;
+  padding: 0 8px 0 0;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius) var(--tt-card-radius) 0 0;
+  background: var(--surface-card, #18181b);
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--Header,
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow {
+  display: grid;
+  grid-template-columns: 46px 36px minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  height: 36px;
+  box-sizing: border-box;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--Header > [class][class],
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow > [class][class] {
+  width: auto;
+  margin: 0;
+  padding: 0 12px 0 0;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--Header > :is(.steam-AddNonSteamGameDialog--AppName, .steam-AddNonSteamGameDialog--ExePath) {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--Header > :is(.steam-AddNonSteamGameDialog--AppName, .steam-AddNonSteamGameDialog--ExePath):hover {
   color: var(--tt-text);
-  border-radius: var(--radius, 6px);
 }
 
 .steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameList {
+  padding-block: 4px;
+  border: 1px solid var(--tt-line);
+  border-block-start: 0;
+  border-radius: 0 0 var(--tt-card-radius) var(--tt-card-radius);
   background: var(--surface-card, #18181b);
   box-shadow: none;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow {
+  flex: none;
+  padding: 0;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:hover {
+  background: var(--tt-raised);
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:has(.DialogCheckbox.Active) {
+  background: var(--tt-tint-soft);
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow > .steam-AddNonSteamGameDialog--Checkbox.steam-AddNonSteamGameDialog--Checkbox {
+  padding-inline-start: 12px;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow .steam-AddNonSteamGameDialog--IconContainer img {
+  width: 24px;
+  height: 24px;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow > :is(.steam-AddNonSteamGameDialog--AppName, .steam-AddNonSteamGameDialog--ExePath) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow > .steam-AddNonSteamGameDialog--AppName {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow > .steam-AddNonSteamGameDialog--ExePath {
+  color: var(--tt-text-muted);
+  font-style: normal;
+  opacity: 1;
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--Footer {
+  gap: 6px;
+}
+
+.steam-AddNonSteamGameDialogContent .DialogButton.DialogButton {
+  box-sizing: border-box;
+  height: 36px;
+  padding-block: 0;
+  line-height: 34px;
+}
+
+.steam-HardwareSurveyDialog.steam-Desktop .steam-HardwareSurveySections {
+  box-sizing: border-box;
+  padding: 4px 16px 16px;
   border: 1px solid var(--tt-line);
   border-radius: var(--tt-card-radius);
-  background-clip: padding-box;
-  clip-path: inset(0 round var(--tt-card-radius));
+  background: var(--surface, #111113);
+  box-shadow: none;
 }
 
-.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:hover,
-.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:focus-within {
-  background-color: var(--tt-hover);
+.steam-HardwareSurveyDialog.steam-Desktop .steam-HardwareSurveySections h3 {
+  margin: 12px 0 4px;
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:has(input:checked) {
-  background-color: var(--tt-tint-soft);
+.steam-HardwareSurveyDialog.steam-Desktop .steam-HardwareSurveySections .steam-HardwareSurveySection {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.steam-BackupAppsContent {
+  align-items: center;
+  gap: 6px;
+}
+
+.steam-BackupAppsContent .steam-BackupAppsBrowse.DialogButton {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 16px;
+  line-height: 34px;
+}
+
+.steam-ProductActivationInfoContainerDesktop .steam-InfoExampleHeader {
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.steam-ProductActivationInfoContainerDesktop .steam-InfoExample {
+  color: var(--tt-text-muted);
+  --tt-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+:root .DialogHeader {
+  color: var(--tt-text);
 }

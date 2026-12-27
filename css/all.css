@@ -2,38 +2,47 @@
 
 :root {
   --tt-window: "all";
-  --tt-line: rgba(255, 255, 255, 0.08);
-  --tt-line-strong: rgba(255, 255, 255, 0.2);
+  --tt-line: color-mix(in srgb, var(--tt-text) 8%, transparent);
+  --tt-line-strong: color-mix(in srgb, var(--tt-text) 20%, transparent);
   --tt-raised: var(--surface-raised, #222227);
-  --tt-hover: color-mix(in srgb, #ffffff 7%, var(--surface-raised, #222227));
+  --tt-hover: color-mix(in srgb, var(--tt-text) 8%, var(--surface-raised, #222227));
   --tt-tint-soft: color-mix(in srgb, var(--accent, #c8f542) 10%, transparent);
   --tt-tint-mid: color-mix(in srgb, var(--accent, #c8f542) 18%, transparent);
   --tt-text: var(--text, #ededee);
   --tt-text-muted: var(--text-muted, #9b9ba2);
   --tt-ink: var(--accent-ink, #0c0f02);
   --tt-rare: #d5af44;
+  --tt-danger: #ff7066;
   /* A dark pick is lightened until it can be read on the surfaces. */
   --tt-ingame: oklch(from var(--ingame, #c8f542) max(l, 0.6) c h);
   --tt-online: oklch(from var(--online, #57b9e6) max(l, 0.6) c h);
+  /* A light palette darkens Steam's bright rating colours and softens the shadows; a dark one leaves both as they are. */
+  --tt-shade: oklch(from var(--tt-text) l c h / calc(0.65 - l));
+  --tt-shadow: oklch(from var(--tt-text) 0 0 0 / calc(0.9 * l));
+  --tt-shadow-soft: oklch(from var(--tt-text) 0 0 0 / calc(0.32 * l));
   --tt-accent-hover: color-mix(in srgb, var(--accent, #c8f542) 92%, #fff);
   --tt-body: Inter, system-ui, sans-serif;
   --tt-display: "Inter Tight", Inter, system-ui, sans-serif;
   --tt-card-radius: calc(var(--radius, 6px) + 8px);
   --tt-item-radius: calc(var(--radius, 6px) + 4px);
+  --tt-small-radius: calc(var(--radius, 6px) + 2px);
   --tt-slant: -11.3deg;
   --tt-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --tt-glass: color-mix(in srgb, var(--surface-strong, #09090a) 66%, transparent);
   --tt-glass-glint: linear-gradient(165deg, rgba(255, 255, 255, 0.085), transparent 65%);
   --tt-material: blur(18px) saturate(150%);
+  --tt-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --tt-store-material: color-mix(in srgb, var(--surface-strong, #09090a) 94%, transparent);
   --tt-glass-edge: rgba(255, 255, 255, 0.07);
   --tt-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --tt-glass-shadow: var(--tt-glass-rim), 0 12px 32px -14px rgba(0, 0, 0, 0.8);
-  --tt-panel-depth: 0 18px 40px -18px rgba(0, 0, 0, 0.85), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --tt-glass-shadow: var(--tt-glass-rim), 0 12px 32px -14px var(--tt-shadow);
+  --tt-panel-depth: 0 18px 40px -18px var(--tt-shadow), 0 4px 12px var(--tt-shadow-soft);
   --tt-float-gap: 6px;
 }
 
 html[data-theme-glass="off"] {
   --tt-glass: var(--surface-strong, #09090a);
+  --tt-store-material: var(--surface-strong, #09090a);
   --tt-glass-glint: none;
   --tt-material: none;
 }
@@ -63,9 +72,9 @@ html[data-theme-border-strength="accent"] {
 html:root {
   --font-family: var(--tt-body);
   --radius-sm: var(--radius, 6px);
-  --radius-md: 8px;
+  --radius-md: var(--tt-small-radius);
   --radius-lg: var(--tt-card-radius);
-  --control-radius: 8px;
+  --control-radius: var(--tt-small-radius);
   --color-greyneutral-1: var(--surface-strong, #09090a);
   --color-greyneutral-2: var(--surface, #111113);
   --color-greyneutral-3: var(--surface, #111113);
@@ -103,6 +112,11 @@ html:root {
   --color-text-light-description: var(--tt-text-muted);
   --color-text-light-note: color-mix(in srgb, var(--tt-text-muted) 70%, transparent);
   --color-accent-contrast: var(--tt-ink);
+  --Neutrals-white: var(--tt-text);
+  --Neutrals-lightestGrey: var(--tt-text);
+  --Neutrals-lighterGrey: var(--tt-text-muted);
+  --Text-Main: var(--tt-text);
+  --gpStoreLightGrey: var(--tt-text-muted);
 }
 
 body {
@@ -118,6 +132,612 @@ h1, h2, h3 {
   font-family: var(--tt-display);
   font-weight: 700;
   letter-spacing: 0;
+}
+
+/* Buttons of Steam's newer parts: ink on lime, text on the grey ones. */
+[data-accent-color="dull"] {
+  --color-accent-contrast: var(--tt-text);
+}
+
+:is(a, button)[style*="--min-width:"] {
+  color: var(--color-accent-contrast);
+  font-weight: 600;
+}
+
+/* A game: picture, then a foot with the discount at the left and the price at the right, as on the store's home page. */
+[role="button"]:has(> a > .CapsuleBottomBar) {
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+  outline: 1px solid var(--tt-line);
+  outline-offset: -1px;
+  transition: background-color 0.16s ease, outline-color 0.16s ease;
+}
+
+[role="button"]:has(> a > .CapsuleBottomBar):hover {
+  background: var(--tt-raised);
+  outline-color: rgba(255, 255, 255, 0.28);
+}
+
+a:has(> .CapsuleBottomBar) .CapsuleImageCtn,
+a:has(> .CapsuleBottomBar) .HeroCapsuleImageContainer {
+  overflow: hidden;
+  border-radius: var(--tt-card-radius) var(--tt-card-radius) 0 0;
+}
+
+.CapsuleBottomBar.CapsuleBottomBar {
+  box-sizing: border-box;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px 0 8px;
+  background: none;
+}
+
+/* In the library, on the wishlist, why Steam shows a game ("Topseller"): one dark chip for every mark on a picture. */
+.CapsuleDecorators.CapsuleDecorators.CapsuleDecorators,
+.CapsuleDecorators.CapsuleDecorators.HasReasonBanner {
+  top: 8px;
+  inset-inline-start: 8px;
+  row-gap: 4px;
+  justify-items: start;
+}
+
+:is(.CapsuleDecorators.CapsuleDecorators, .CapsuleDecorators.CapsuleDecorators.HasReasonBanner) > span {
+  box-sizing: border-box;
+  height: 28px;
+  margin: 0;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--radius, 6px);
+  background: color-mix(in srgb, var(--surface-strong, #09090a) 82%, transparent);
+  box-shadow: none;
+  color: var(--tt-text);
+  font: 600 12px/28px var(--tt-body);
+  text-transform: none;
+}
+
+.CapsuleDecorators > span > svg {
+  color: var(--accent, #c8f542);
+}
+
+.CapsuleDecorators > span > img {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 1100px) {
+  .CapsuleBottomBar.CapsuleBottomBar {
+    padding-inline: 6px 8px;
+  }
+
+  .CapsuleBottomBar.CapsuleBottomBar .StoreSalePriceWidgetContainer > :is(div, span) {
+    font-size: 13px;
+  }
+
+  .CapsuleBottomBar.CapsuleBottomBar .StoreSalePriceWidgetContainer > :first-child {
+    padding-inline: 5px;
+  }
+
+  .CapsuleBottomBar.CapsuleBottomBar .StoreSalePriceWidgetContainer > div > div:last-child {
+    font-size: 14px;
+  }
+}
+
+.CapsuleBottomBar.CapsuleBottomBar > span:empty {
+  display: none;
+}
+
+:where(.CapsuleBottomBar) :is(.CapsuleBottomBar.CapsuleBottomBar > span):has(> .StoreSalePriceWidgetContainer) {
+  flex: 1;
+  height: auto;
+  margin: 0;
+}
+
+/* The small platform marks of games that are not only for Windows sit on the picture's lower right corner. */
+:where(.CapsuleBottomBar) :is(.CapsuleBottomBar.CapsuleBottomBar > span):not(:has(> .StoreSalePriceWidgetContainer)):has(svg) {
+  position: absolute;
+  inset-inline-end: 8px;
+  bottom: calc(100% + 8px);
+  height: 24px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 6px;
+  padding: 0 7px;
+  border-radius: var(--radius, 6px);
+  background: color-mix(in srgb, var(--surface-strong, #09090a) 82%, transparent);
+  color: var(--tt-text);
+}
+
+.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer {
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  height: auto;
+  background: none;
+}
+
+/* Where two discounts add up Steam writes them into a bare span. */
+.StoreSaleDiscountBox.StoreSaleDiscountBox,
+.StoreSalePriceWidgetContainer .StoreSaleDiscountBox.StoreSaleDiscountBox,
+.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer > span {
+  border-radius: var(--radius, 6px);
+  background: var(--tt-tint-mid);
+  color: var(--accent, #c8f542);
+}
+
+.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer > :is(.StoreSaleDiscountBox, span) {
+  box-sizing: border-box;
+  align-self: center;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  font: 700 14px/28px var(--tt-body);
+}
+
+.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer > span > span {
+  display: none;
+}
+
+.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer > div:not(.StoreSaleDiscountBox) {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  height: auto;
+  margin-inline-start: auto;
+  padding: 0;
+  background: none;
+  color: var(--tt-text);
+  font: 700 15px/20px var(--tt-body);
+}
+
+.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer > div:not(.StoreSaleDiscountBox):only-child {
+  text-align: end;
+  white-space: normal;
+}
+
+@media (max-width: 1100px) {
+  .CapsuleBottomBar .StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer > div:not(.StoreSaleDiscountBox):only-child {
+    font: 700 14px/17px var(--tt-body);
+  }
+}
+
+.StoreSalePriceWidgetContainer.Discounted > div:not(.StoreSaleDiscountBox) > div {
+  height: auto;
+  margin: 0;
+  color: var(--tt-text);
+  font: 700 15px/20px var(--tt-body);
+}
+
+.StoreSalePriceWidgetContainer.StoreSalePriceWidgetContainer > div:not(.StoreSaleDiscountBox) > div:first-child:not(:last-child) {
+  color: var(--tt-text-muted);
+  font: 400 12px/20px var(--tt-body);
+}
+
+:where(.CapsuleBottomBar) :is(.CapsuleBottomBar.CapsuleBottomBar > .tool-tip-source > div):has(> svg) {
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 0;
+  padding: 0;
+  border-radius: var(--tt-small-radius);
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text);
+}
+
+:where(.CapsuleBottomBar) :is(.CapsuleBottomBar.CapsuleBottomBar > .tool-tip-source > div):has(> svg):hover {
+  background: var(--tt-hover);
+}
+
+.CapsuleBottomBar > .tool-tip-source svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* One post, in the shop and in the community: its picture as a stage with the title on it, the text and the facts as cards. */
+body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel {
+  background: none;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(2) > div:last-child {
+  inset: 0;
+  height: auto;
+  background: linear-gradient(transparent 35%, var(--surface, #111113));
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(n + 3) > div:last-child {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1220px;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child {
+  width: 100%;
+  margin-block-start: -148px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > div[style^="background-image"] {
+  display: none;
+}
+
+:where(.partner_events) :is(:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > div):has(+ .EventDetail) {
+  padding: 24px 2px;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child .blockbg {
+  color: var(--tt-text-muted);
+  font: 400 12px/18px var(--tt-body);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child .blockbg a {
+  color: var(--tt-text-muted);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child .blockbg a:hover {
+  color: var(--tt-text);
+}
+
+:where(.partner_events) :is(:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > div):has(+ .EventDetail) > div:first-child {
+  padding-block-end: 8px;
+}
+
+:where(.partner_events) :is(:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > div):has(+ .EventDetail) > div:last-child {
+  color: var(--tt-text);
+  font: 700 40px/48px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div,
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel {
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:first-child {
+  flex: 1;
+  min-width: 0;
+  padding: 24px;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child .EventDetailsBody {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--tt-text);
+  font: 400 14px/22px var(--tt-body);
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child .EventEditorTextTitle {
+  color: var(--tt-text-muted);
+  font: 600 12px/18px var(--tt-body);
+  letter-spacing: 0;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child:not(:first-child) {
+  position: sticky;
+  top: 12px;
+  flex: none;
+  width: 304px;
+  padding: 12px;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child > div > div {
+  margin: 0;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child > div > div + div {
+  margin-block-start: 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--tt-line);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child > div > div > div:first-child:not(:only-child),
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child > div > div + div > div > div:first-child {
+  margin-block-end: 6px;
+  color: var(--tt-text-muted);
+  font: 600 12px/18px var(--tt-body);
+  letter-spacing: 0;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child > div > div + div > div:last-child:not(:only-child),
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child > div > div + div > div > div:last-child {
+  margin: 0;
+  color: var(--tt-text);
+  font: 400 13px/20px var(--tt-body);
+  letter-spacing: 0;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail > div:last-child > div > div:first-child > div:last-child {
+  margin: 6px 0 0;
+  background: none;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child .tool-tip-source > div {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  box-shadow: none;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child .tool-tip-source > div:hover {
+  background: var(--tt-hover);
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel {
+  align-items: center;
+  margin-block-start: 12px;
+  padding: 12px;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel > div,
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel > div:first-child > div {
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel > div:first-child {
+  gap: 24px;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel > div:first-child > div > div:first-child {
+  gap: 6px;
+  margin: 0;
+  padding: 0 6px 0 0;
+  color: var(--tt-text);
+  font: 600 14px/20px var(--tt-body);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel > div:first-child > div > div:first-child svg {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text-muted);
+  fill: currentColor;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel [role="button"],
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel a > div {
+  box-sizing: border-box;
+  justify-content: center;
+  gap: 8px;
+  min-width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  box-shadow: none;
+  color: var(--tt-text);
+  font: 600 13px/36px var(--tt-body);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel [role="button"]:hover,
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel a:hover > div {
+  background: var(--tt-hover);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel [role="button"] > svg {
+  position: static;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  color: var(--tt-text-muted);
+  fill: currentColor;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) > div:last-child > div:first-child > .EventDetail + .Panel [role="button"] > svg:only-child {
+  margin-inline: -6px;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(3) {
+  padding-block-end: 32px;
+}
+
+.OtherEventsCtn {
+  margin-block-start: 32px;
+}
+
+.OtherEventsCtn > div:first-child {
+  align-items: center;
+  justify-content: space-between;
+}
+
+:where(.OtherEventsCtn) :is(.OtherEventsCtn > div:first-child > div):nth-child(2) {
+  display: none;
+}
+
+.OtherEventsCtn > div:first-child > .EventSectionTitle,
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div > div > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  padding: 0 0 0 2px;
+  color: var(--tt-text);
+  font: 700 20px/28px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+.OtherEventsCtn > div:first-child > .EventSectionTitle::before,
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div > div > span:first-child::before {
+  content: "";
+  width: 5px;
+  height: 18px;
+  border-radius: 1px;
+  background: var(--accent, #c8f542);
+  transform: skewX(var(--tt-slant));
+}
+
+.OtherEventsCtn > div:first-child > a {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--tt-small-radius);
+  background: var(--tt-raised);
+  box-shadow: none;
+  color: var(--tt-text);
+  font: 600 12px/28px var(--tt-body);
+}
+
+.OtherEventsCtn > div:first-child > a:hover {
+  background: var(--tt-hover);
+}
+
+.OtherEventsCtn .OtherEvents_EventCtn.OtherEvents_EventCtn {
+  box-sizing: border-box;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+.OtherEventsCtn .OtherEvents_EventCtn > div[style^="background"] {
+  display: none;
+}
+
+.OtherEventsCtn > .Panel {
+  gap: 12px;
+}
+
+.OtherEventsCtn > .Panel > div {
+  flex: 1;
+}
+
+.OtherEventsCtn .OtherEvents_EventCtn > div:last-child > div:first-child {
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+.OtherEventsCtn .OtherEvents_EventCtn > div:last-child > div:last-child {
+  padding: 12px;
+}
+
+.OtherEventsCtn .OtherEvents_EventCtn > div:last-child > div:last-child > div:first-child {
+  color: var(--tt-text);
+  font: 600 14px/18px var(--tt-body);
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) {
+  border: 0;
+  background: none;
+  padding-block-start: 0;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div > div > span:first-child {
+  margin-block-end: 12px;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .AppSummaryWidgetCtn {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div {
+  gap: 12px;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div > .Panel {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div > .Panel > div:last-child {
+  flex: 1;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div > .Panel > div:last-child > div[style^="background-image"] {
+  display: none;
+}
+
+:where(.partner_events) :is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .Avatar_Trgt {
+  border-radius: var(--tt-item-radius);
+  box-shadow: none;
+}
+
+:where(.partner_events) :is(:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) > div > .Panel > div:last-child > div:last-child a):not(:has(img)) {
+  color: var(--tt-text);
+  font: 700 17px/24px var(--tt-display);
+}
+
+:where(.partner_events) :is(:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .Panel div):has(> .FollowButton) {
+  padding: 4px;
+  background: none;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .Panel .FollowButton {
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-radius: var(--tt-small-radius);
+  background: var(--tt-raised);
+  box-shadow: none;
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .Panel .FollowButton:hover {
+  background: var(--tt-hover);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .Panel .FollowButton > .FollowBtnText {
+  color: var(--tt-text);
+  font: 600 12px/28px var(--tt-body);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .Panel .FollowButton + div > span {
+  color: var(--tt-text-muted);
+  font: 400 11px/12px var(--tt-body);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .Panel .FollowButton + div > span:last-child {
+  color: var(--tt-text);
+  font: 600 13px/16px var(--tt-body);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .AppSummaryWidgetCtn .WidgetTag.WidgetTag {
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .AppSummaryWidgetCtn .WidgetTag.WidgetTag:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+:is(body.partner_events:not(.events_hub) :is(.page_content_ctn, .noOpinionatedGlobalStyles) > div > div > .Panel > div):nth-child(4) .AppSummaryWidgetCtn .StoreSaleWidgetShortDesc.StoreSaleWidgetShortDesc {
+  color: var(--tt-text-muted);
 }
 
 /* Dialogs, in Steam's windows and in the web pages. */
@@ -151,6 +771,10 @@ h1, h2, h3 {
   line-height: 21px;
 }
 
+.DialogContent .DialogBodyText p a {
+  color: var(--tt-text);
+}
+
 .DialogContent .DialogLabel,
 .DialogContent .DialogLabelStrong {
   color: var(--tt-text-muted);
@@ -163,7 +787,7 @@ h1, h2, h3 {
 .DialogContent .DialogFooter .DialogTwoColLayout.DialogTwoColLayout {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 6px;
 }
 
 .DialogContent .DialogFooter .DialogTwoColLayout.DialogTwoColLayout > .DialogButton {
@@ -179,6 +803,10 @@ h1, h2, h3 {
   border-radius: var(--tt-item-radius, 10px);
   background: var(--tt-raised);
   color: var(--tt-text);
+}
+
+.DialogContent.DialogContent .DialogTextInputBase.DialogTextInputBase:not(:disabled):hover {
+  background: var(--tt-hover);
 }
 
 .DialogContent .DialogTextInputBase:focus {
@@ -221,7 +849,7 @@ h1, h2, h3 {
   width: 28px;
   height: 28px;
   padding: 7px;
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .ModalPosition_Dismiss .closeButton:hover {
@@ -249,6 +877,15 @@ h1, h2, h3 {
   border-radius: var(--tt-card-radius);
   background: var(--surface-strong, #09090a);
   box-shadow: var(--tt-panel-depth);
+}
+
+/* Steam's script lays these menus against their control, the older kind 12 px further in for its shadow. */
+.popup_block_new > .popup_body {
+  margin-block: var(--tt-float-gap);
+}
+
+.popup_block.popup_block > .shadow_content {
+  margin-block: calc(12px + var(--tt-float-gap));
 }
 
 .popup_menu.popup_menu .popup_menu_item,
@@ -476,14 +1113,22 @@ html.responsive .DialogMenuPosition > ._DialogInputContainer > [aria-selected="t
   width: 28px;
   height: 28px;
   margin: 0;
-  border-radius: 8px;
-  background-position: 50% 50%;
-  background-repeat: no-repeat;
-  filter: grayscale(1);
+  border-radius: var(--tt-small-radius);
+  background: none;
+  color: var(--tt-text-muted);
+}
+
+.newmodal .newmodal_close.newmodal_close::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M44 44 212 212M44 212 212 44' stroke='black' stroke-width='45'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .newmodal .newmodal_close.newmodal_close:hover {
-  background-color: var(--tt-hover);
+  background: var(--tt-hover);
+  color: var(--tt-text);
 }
 
 .newmodal .newmodal_content.newmodal_content {
@@ -509,12 +1154,12 @@ html.responsive .DialogMenuPosition > ._DialogInputContainer > [aria-selected="t
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
 }
 
 .newmodal .newmodal_buttons.newmodal_buttons .btn_medium > span {
   padding: 0 16px;
-  border-radius: 10px;
+  border-radius: var(--tt-item-radius);
   font: 600 13px/36px var(--tt-body);
 }
 
@@ -573,7 +1218,7 @@ html.responsive .DialogMenuPosition > ._DialogInputContainer > [aria-selected="t
 .community_tooltip:is(.community_tooltip, .store_tooltip),
 .store_tooltip:is(.community_tooltip, .store_tooltip) {
   border: 1px solid var(--tt-line);
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
   background: var(--surface-strong, #09090a);
   box-shadow: var(--tt-panel-depth);
   color: var(--tt-text);
@@ -594,7 +1239,7 @@ html.responsive .DialogMenuPosition > ._DialogInputContainer > [aria-selected="t
 }
 
 .emoticon_popup .emoticon_popup_content .emoticon_option {
-  border-radius: 8px;
+  border-radius: var(--tt-small-radius);
 }
 
 .emoticon_popup .emoticon_popup_content .emoticon_option:hover {
@@ -688,4 +1333,128 @@ html[data-theme-window-labels="true"]::after {
   font: 700 11px/16px sans-serif;
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Texts Steam colours itself, in its windows and on its pages. */
+body .DialogLabelExplainer.DialogLabelExplainer {
+  color: var(--tt-text-muted);
+}
+
+body .whiteText,
+body .whiteLink,
+body .textLink {
+  color: var(--tt-text);
+}
+
+/* How well a game runs on Steam's devices, on the web and in the client. */
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent._DialogLayout.DialogContent {
+  border: 0;
+  border-radius: inherit;
+  background: var(--surface-card, #18181b) !important;
+  color: var(--tt-text);
+  font-family: var(--tt-body);
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .ModalPosition_Dismiss > .closeButton.closeButton {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 7px;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel::before {
+  background: linear-gradient(var(--surface-card, #18181b), transparent);
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel::after {
+  background: linear-gradient(transparent, var(--surface-card, #18181b));
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel * {
+  font-family: inherit;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:first-child {
+  justify-content: start;
+  gap: 6px;
+  margin: 0 40px 20px 0;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:first-child > [role="button"] {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:first-child > [role="button"]:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:first-child > .ActiveTab[role="button"] {
+  background: var(--tt-tint-mid);
+  color: var(--tt-text);
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:first-child > [role="button"] > div {
+  height: 100%;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > div:first-child > div:first-child {
+  align-items: center;
+  margin-block-end: 6px;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > div:first-child > div:first-child > div:first-child {
+  color: var(--tt-text);
+  font: 700 22px/28px var(--tt-display);
+  letter-spacing: -0.02em;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > div:first-child > div + div,
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > div:first-child > div + div > span:last-child {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > div:first-child b {
+  color: var(--tt-text);
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > .Panel div:empty {
+  background: var(--tt-line);
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > .Panel > div > span {
+  color: var(--tt-text);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child > .Panel > .Panel > div > div > span {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-style: normal;
+  line-height: 19px;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel [role="button"]:not(.ActiveTab) > div:not(:only-child) {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: start;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child [role="button"] {
+  align-items: start;
+}
+
+:is(.DeckVerifiedModalDialog, .DeckVerifiedModalDialogClient) .DialogContent_InnerWidth > .Panel > .Panel > .Panel:last-child [role="button"] > div:first-child > :is(span, svg) {
+  color: var(--tt-text);
 }
