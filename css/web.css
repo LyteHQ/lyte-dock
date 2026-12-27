@@ -1,0 +1,40 @@
+:root { --tt-window: "web"; }
+
+body {
+  background-color: var(--surface, #111113);
+  color: var(--tt-text);
+}
+
+#global_header,
+.help_header,
+#footer {
+  background: var(--surface-strong, #09090a) !important;
+  border-color: var(--tt-line);
+}
+
+.help_main_block,
+.help_wizard_button {
+  background: var(--surface-card, #18181b) !important;
+  border: 1px solid var(--tt-line) !important;
+  border-radius: var(--radius, 6px) !important;
+}
+
+.help_wizard_button:hover {
+  border-color: var(--tt-line-strong) !important;
+  background: var(--tt-tint-soft) !important;
+}
+
+::selection {
+  background: var(--accent, #c8f542);
+  color: var(--accent-ink, #0c0f02);
+}
+
+html.client::after {
+  content: "";
+  position: fixed;
+  inset: -1px;
+  z-index: 2147483647;
+  border-radius: calc(var(--tt-card-radius) + 1px);
+  box-shadow: 0 0 0 24px var(--surface-strong, #09090a);
+  pointer-events: none;
+}

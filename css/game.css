@@ -1,0 +1,2008 @@
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup {
+  --tt-hero-edge: 16px;
+  --tt-lift: 40px;
+  --tt-bar-edge: calc(var(--tt-hero-edge) + 24px);
+  --tt-detail-gap: 20px;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule {
+  position: relative;
+  width: auto;
+  height: round(down, min(var(--header-height, 420px), max(300px, 42vh)), 1px);
+  max-height: none;
+  margin: var(--tt-hero-edge) var(--tt-hero-edge) 0;
+  overflow: hidden;
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--tt-lift) + 96px);
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--HeaderBackgroundImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  transform: none !important;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--HeaderBackgroundImage > img.steam-TopCapsule--ImgBlur {
+  display: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--HeaderBackgroundImage > .steam-TopCapsule--ImgContainer {
+  height: 100%;
+  clip-path: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--ImgContainer > img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  mask-image: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--BoxSizerContainer {
+  z-index: 1;
+  inset: 28px 40px calc(var(--tt-lift) + 32px);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--TitleSection,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--TopGradient {
+  display: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-HeaderFeatures {
+  inset: 16px auto auto 16px;
+  z-index: 2;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-HeaderFeatures > * {
+  margin: 0;
+  padding: 3px 9px;
+  border-radius: var(--radius, 6px);
+  background: var(--surface-strong, #09090a);
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-BackdropGlass {
+  background: transparent;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) {
+  position: sticky;
+  inset-block-start: var(--tt-hero-edge);
+  z-index: 37;
+  width: auto;
+  margin: calc(-1 * var(--tt-lift)) var(--tt-bar-edge) 0;
+  opacity: 1 !important;
+}
+
+:is(.steam-PlayBarLabel--Container > *):has(> .steam-PlayBarLabel--InnerContainer),
+.steam-PlaySection {
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-panel-depth, 0 18px 40px -18px rgba(0, 0, 0, 0.85));
+  backdrop-filter: none;
+}
+
+/* Steam shows the current tile of its sticky copy by visibility and sets the opacity inline, so only this hides all of it. */
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup:has(.steam-PlayBarLabel--Container ~ .steam-LinksSection) >
+  div > .steam-PlayBarLabel--Container {
+  visibility: hidden;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.steam-PlayBarLabel--InPage.steam-PlayBarLabel--StickyHeader::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--tt-hero-edge)) calc(-1 * var(--tt-bar-edge)) calc(100% - var(--tt-card-radius));
+  z-index: -1;
+  background: var(--surface, #111113);
+}
+
+.steam-PlayBarLabel--InPage.steam-PlayBarLabel--StickyHeader > .steam-PlayBarLabel--Glassy {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+.steam-PlayBarLabel--StickyHeader .steam-PlayBarLabel--StatusAndStats {
+  height: auto;
+  overflow: visible;
+}
+
+.steam-PlayBarLabel--InPage.steam-PlayBarLabel--StickyHeader .steam-PlayBarLabel--GameStatsSection {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto;
+}
+
+:is(.steam-PlayBarLabel--StickyHeader .steam-PlayBarLabel--StatusAndStats div):has(> .steam-PlayBarLabel--PlayBarGameName) {
+  display: none;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--InnerContainer {
+  width: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--Row {
+  align-items: center;
+  height: 76px;
+  margin: 0;
+  padding: 0 16px;
+  gap: 6px;
+}
+
+.steam-PlayBarLabel--Container :is(.steam-PlayBarLabel--ActionSection, .steam-PlayBarLabel--StatusAndStats, .steam-PlayBarLabel--RightControls) {
+  align-self: center;
+  margin-block: 0;
+}
+
+.steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--ActionSection {
+  min-height: 44px;
+  margin: 0;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayButtonContainer {
+  align-items: center;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--StatusAndStats {
+  min-height: 44px;
+  max-height: none;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStatsSection {
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+}
+
+/* On a narrow page Steam takes the padding off and moves the tile by a rule of two classes and a tag. */
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat.steam-PlayBarLabel--GameStat {
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  box-shadow: none;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat .steam-PlayBarLabel {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat .steam-PlayBarLabel--PlayBarDetailLabel {
+  color: var(--tt-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat .steam-PlayBarLabel--GameStatIcon {
+  color: var(--tt-text-muted);
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat.steam-PlayBarLabel--MiniAchievements:hover {
+  background: var(--tt-hover);
+}
+
+/* "Bevorzugtes Exemplar ändern" beside a game from a shared library: Steam's light blue link. */
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--ChooseButton.steam-PlayBarLabel--ChooseButton {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--ChooseButton.steam-PlayBarLabel--ChooseButton:hover {
+  text-decoration: underline;
+}
+
+:is(.steam-PlayBarLabel--Container, .steam-PlaySection)
+  .steam-PlayButtonContainer:not(.steam-PlayButtonContainer--Disabled)
+  > .steam-PlayButtonContainer--ButtonChild {
+  height: 44px;
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+  text-shadow: none;
+  --library-actionbutton-icon-hover-color: var(--tt-ink);
+  --library-actionbutton-green-icon-hover-fill: var(--tt-ink);
+}
+
+:is(.steam-PlayBarLabel--Container, .steam-PlaySection) .steam-PlayButtonContainer--ButtonChild > div {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+:is(.steam-PlayBarLabel--Container, .steam-PlaySection)
+  .steam-PlayButtonContainer:not(.steam-PlayButtonContainer--Disabled)
+  > .steam-PlayButtonContainer--ButtonChild:hover {
+  background: var(--tt-accent-hover);
+  color: var(--tt-ink);
+}
+
+:is(.steam-PlayBarLabel--Container, .steam-PlaySection)
+  .steam-PlayButtonContainer:not(.steam-PlayButtonContainer--Disabled)
+  > .steam-PlayButtonContainer--ButtonChild :is(div, span, svg) {
+  color: inherit;
+}
+
+:is(.steam-PlayBarLabel--Container, .steam-PlaySection)
+  .steam-PlayButtonContainer:not(.steam-PlayButtonContainer--Disabled)
+  > .steam-PlayButtonContainer--ButtonChild :is(svg, svg path, svg polygon) {
+  fill: currentColor;
+}
+
+:is(.steam-PlayBarLabel--Container, .steam-PlaySection)
+  .steam-PlayButtonContainer:not(.steam-PlayButtonContainer--Disabled)
+  > .steam-PlayButtonContainer--ButtonChild:hover::after {
+  background: none;
+}
+
+/* The arrow beside Play or Install picks where to play from: a second action, so it is a raised 44 px control like the ones at the right, not a second lime block. */
+.steam-PlayBarLabel--Container .steam-PlayButtonContainer:has(> .steam-PlayButtonContainer--StreamingSelector) {
+  gap: 6px;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayButtonContainer:has(> .steam-PlayButtonContainer--StreamingSelector)
+  > .steam-PlayButtonContainer--PlayButton {
+  margin-inline-end: 0;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayButtonContainer:not(.steam-PlayButtonContainer--Disabled)
+  > .steam-PlayButtonContainer--ButtonChild.steam-PlayButtonContainer--StreamingSelector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0;
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+}
+
+.steam-PlayBarLabel--Container .steam-PlayButtonContainer:not(.steam-PlayButtonContainer--Disabled)
+  > .steam-PlayButtonContainer--ButtonChild.steam-PlayButtonContainer--StreamingSelector:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+.steam-PlayBarLabel--Container .steam-PlayButtonContainer > .steam-PlayButtonContainer--StreamingSelector svg {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--AppButtonsContainer {
+  gap: 6px;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--AppButtonsContainer > * {
+  border-radius: var(--tt-item-radius, 10px);
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--FavoriteButton.steam-PlayBarLabel--Favorited svg {
+  color: var(--accent, #c8f542);
+  fill: var(--accent, #c8f542);
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--AchievementProgressRow .steam-PlayBarLabel--DetailsProgressContainer {
+  overflow: hidden;
+  border-radius: 1px;
+  transform: skewX(var(--tt-slant));
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--AchievementProgressRow .steam-PlayBarLabel--DetailsProgressBar {
+  border-radius: 0;
+  background: var(--accent, #c8f542);
+}
+
+/* The line about whose copy is played. */
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--SharedLibrary.steam-PlayBarLabel--SharedLibrary.steam-PlayBarLabel--SharedLibrary {
+  gap: 10px;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 16px 16px;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.steam-PlayBarLabel--SharedLibrary.steam-PlayBarLabel--SharedLibrary .steam-PlayBarLabel--ChooseButton {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--tt-raised);
+  box-shadow: inset 0 0 0 1px var(--tt-line);
+  color: var(--tt-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-PlayBarLabel--SharedLibrary.steam-PlayBarLabel--SharedLibrary .steam-PlayBarLabel--ChooseButton:hover {
+  background: var(--tt-hover);
+}
+
+.steam-AppDetailsSection--Highlight .steam-UnlockedLabel + div {
+  --color-blue-8: var(--accent, #c8f542);
+}
+
+.steam-AppDetailsSection--Highlight .steam-UnlockedLabel + div > div[style^="width:"] {
+  background: var(--accent, #c8f542);
+}
+
+/* A game with add-on sets: base game in lime, add-ons at half strength. */
+.steam-Spotlights--RightColumn .steam-Featured--HighlightDiv .steam-Featured--UnlockedLabel {
+  color: var(--tt-text);
+}
+
+.steam-Spotlights--RightColumn .steam-Featured--HighlightDiv .steam-UnlockedLabelPercent {
+  color: var(--tt-text-muted);
+}
+
+:is(.steam-Spotlights--RightColumn .steam-Featured--ProgressBar div):has(> .steam-Unlocked--Unlocked) {
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  transform: skewX(var(--tt-slant));
+}
+
+:is(.steam-Spotlights--RightColumn .steam-Featured--ProgressBar, .steam-AchievementsPageContainer) .steam-Unlocked--Unlocked.steam-Unlocked--DLC {
+  background: color-mix(in srgb, var(--accent, #c8f542) 50%, transparent);
+}
+
+.steam-Spotlights--RightColumn .steam-GroupsSection {
+  gap: 6px;
+  margin: 0 0 14px;
+  color: var(--tt-text);
+}
+
+.steam-Spotlights--RightColumn .steam-GroupsSection > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--tt-raised);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-Spotlights--RightColumn .steam-GroupsSection > div::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent, #c8f542);
+}
+
+.steam-Spotlights--RightColumn .steam-GroupsSection > div.steam-Featured--DLC {
+  background: var(--tt-raised);
+}
+
+.steam-Spotlights--RightColumn .steam-GroupsSection > div.steam-Featured--DLC::before {
+  background: color-mix(in srgb, var(--accent, #c8f542) 50%, transparent);
+}
+
+.steam-Spotlights--RightColumn .steam-Featured--Featured .steam-Featured--TextSection .steam-Featured--Name {
+  color: var(--tt-text);
+}
+
+.steam-Spotlights--RightColumn .steam-Featured--Featured .steam-Featured--TextSection .steam-Featured--Desc {
+  color: var(--tt-text-muted);
+}
+
+.steam-Spotlights--RightColumn .steam-Featured--UnachievedSection.steam-Featured--ShowDivider {
+  border-top-color: var(--tt-line);
+}
+
+.steam-Spotlights--RightColumn .steam-Featured--UnachievedSection .steam-Featured--Label {
+  margin-bottom: 6px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection {
+  position: absolute;
+  inset: calc(-1 * (var(--tt-lift) + 14px)) var(--tt-bar-edge) auto max(34%, 280px);
+  z-index: 2;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection > .steam-AppDetailsSectionContainer.steam-RightColumnSection {
+  margin: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Steam counts each link's own box to decide which links fit, so the 6 px belong to the box and are not a gap. */
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--Links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  margin-inline-end: 1px;
+  padding: 0;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--Links:has(+ .steam-LinksSection--MenuButton) {
+  margin-inline-end: 0;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--Link {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--tt-item-radius, 10px);
+  border: 1px solid var(--tt-glass-edge);
+  background: var(--tt-glass-glint), var(--tt-glass);
+  box-shadow: var(--tt-glass-shadow);
+  backdrop-filter: var(--tt-material);
+  color: var(--tt-text);
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--Link:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--tt-glass) 78%, var(--tt-raised));
+  border-color: var(--tt-line-strong);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--LinkInner {
+  position: static !important;
+  display: block;
+  margin: 0 -3px 0 0;
+  padding: 0 9px 0 0;
+  white-space: nowrap;
+}
+
+/* A link moved into the menu keeps its size for Steam's next count but takes no room in the row. */
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--LinkInner[style*="opacity: 0"] {
+  position: absolute !important;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--Link > span {
+  color: inherit;
+}
+
+.steam-WriteReviewContainer--RatingContainer {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--LeftContainer {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--RecommendGame {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--RightContainer {
+  display: flex;
+  gap: 6px;
+}
+
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--ReviewThumbButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--ReviewThumbButton span {
+  padding: 0;
+  color: inherit;
+}
+
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--ThumbIcon {
+  position: static;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0 -7px;
+  filter: none;
+}
+
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--ThumbIcon :is(path, svg),
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--ReviewThumbButton .steam-WriteReviewContainer--ThumbIcon.steam-WriteReviewContainer--ThumbIcon {
+  fill: currentColor;
+}
+
+/* Steam sets white with !important here. */
+.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--ReviewThumbButton:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text) !important;
+}
+
+
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-AppGameInfoContainer {
+  top: 6px;
+  margin-inline: var(--tt-bar-edge);
+  padding: 0 8px;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-AppGameInfoContainer.steam-AppGameInfoContainer--AppDetailsCollapsed {
+  border: 0;
+  background: transparent;
+}
+
+.steam-AppGameInfoContainer .steam-ConciseContainer--Container {
+  background: transparent;
+}
+
+.steam-AppGameInfoContainer > .steam-AppGameInfoContainer--GameInfoShadow {
+  display: none;
+}
+
+.steam-AppGameInfoContainer .steam-ConciseContainer--Portrait img {
+  border-radius: var(--cover-radius, 8px);
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--PlayBarCloudStatusContainer > * {
+  grid-area: 1 / 1;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--FavoriteButton.steam-PlayBarLabel--Favorited svg path {
+  fill: var(--accent, #c8f542);
+}
+
+.steam-WriteReviewContainer--RatingContainer.steam-WriteReviewContainer--RatingContainer .steam-WriteReviewContainer--Playtime {
+  color: var(--tt-text-muted);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-AppDetailsSectionContainer.steam-RightColumnSection,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event .steam-AppActivityDay--EventBody,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event.steam-PartnerEventTextOnly,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PartnerEventMediumImage_Container,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PartnerEventLargeImage_Container {
+  background: var(--surface-card, #18181b);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  box-shadow: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event.steam-PartnerEventTextOnly:hover,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PartnerEventMediumImage_Container:hover,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PartnerEventLargeImage_Container:hover {
+  background: var(--tt-hover);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PartnerEventMediumImage_Container .steam-PartnerEventMediumImage_Title,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PartnerEventLargeImage_Container .steam-PartnerEventLargeImage_Title {
+  color: var(--tt-text);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-PartnerEventType.steam-PartnerEventType,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup :is(.steam-PartnerEventMediumImage_Summary, .steam-PartnerEventLargeImage_Summary) {
+  color: var(--tt-text-muted);
+}
+
+/* Friends in the right column: the avatar line shows presence, so names and second lines drop Steam's presence colours. */
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-FriendsSection .steam-EllipsisName--playerName {
+  color: var(--tt-text);
+  text-overflow: ellipsis;
+}
+
+/* Steam asks for 200 px per friend, more than the narrow column has. */
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-FriendsSection :is(.steam-FriendsOverflow, .steam-FriendsSection--AvatarAndLabel > .steam-EllipsisName--twoLine) {
+  min-width: 0;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-FriendsSection .steam-FriendsSection--AvatarAndLabel {
+  min-width: min(200px, 100%);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-FriendsSection .steam-PlaytimeStatus {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-FriendsSection .offline .steam-EllipsisName--playerName,
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-FriendsSection .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  color: var(--tt-text-muted);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-FriendsSection .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  padding-right: 0;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event .steam-PartnerEventFeaturedHeader {
+  background: var(--tt-glass-glint), var(--tt-glass);
+  color: var(--accent, #c8f542);
+  border-bottom: 1px solid var(--tt-line);
+  backdrop-filter: var(--tt-material);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event:has(.steam-PartnerEventFeaturedHeader):not(:has(> .steam-PartnerEventFeaturedHeader)) {
+  background: var(--surface-card, #18181b);
+  border: 1px solid var(--tt-line);
+  border-image: none;
+  border-radius: var(--tt-card-radius);
+  box-shadow: none;
+  overflow: clip;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event:has(> .steam-PartnerEventFeaturedHeader) {
+  background: transparent;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-ActivityFeedContainer .steam-PostTextEntryArea {
+  display: block;
+  width: calc(100% - 26px);
+  padding: 7px 12px;
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius, 10px);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-ActivityFeedContainer .steam-PostTextEntryArea::placeholder {
+  color: var(--tt-text-muted);
+  font-style: normal;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-ActivityFeedContainer .steam-PostTextEntryArea:focus {
+  border-color: var(--accent, #c8f542);
+}
+
+
+@media (min-width: 1100px) and (min-height: 620px) {
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-Spotlights--ColumnContainer:has(> .steam-Spotlights--LeftColumn):has(> .steam-Spotlights--RightColumn) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(38%, 480px);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--tt-detail-gap);
+    padding: var(--tt-detail-gap) var(--tt-bar-edge) 0;
+    background: transparent;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-Spotlights--ColumnContainer > :is(.steam-Spotlights, .steam-Spotlights--LeftColumn, .steam-Spotlights--RightColumn) {
+    width: auto !important;
+    min-width: 0;
+    max-width: none;
+    margin: 0 !important;
+    float: none;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Spotlights--ColumnContainer > .steam-Spotlights {
+    grid-area: 1 / 1;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Spotlights--ColumnContainer > .steam-Spotlights--LeftColumn {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-Spotlights--ColumnContainer:has(> .steam-Spotlights:not(:empty)) > .steam-Spotlights--LeftColumn {
+    grid-area: 2 / 1;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Spotlights--ColumnContainer > .steam-Spotlights--RightColumn {
+    grid-area: 1 / 2 / span 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tt-detail-gap);
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Spotlights--RightColumn > .steam-Spotlights--SeekTarget:empty {
+    display: none;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-Spotlights--LeftColumn :is(.steam-ActivityFeedContainer, .steam-CommunityContentContainer),
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-Spotlights--RightColumn > .steam-Spotlights--SeekTarget > .steam-AppDetailsSection {
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: clamp(12px, 1.35vw, 22px);
+    border: 1px solid var(--tt-line);
+    border-radius: var(--tt-card-radius);
+    background: var(--surface-card, #18181b);
+    box-shadow: var(--tt-panel-depth);
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-Spotlights--LeftColumn :is(.steam-ActivityFeedContainer, .steam-CommunityContentContainer) {
+    margin-block-end: var(--tt-detail-gap);
+    padding-inline: clamp(16px, 1.6vw, 26px);
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Spotlights--LeftColumn .steam-ActivityFeedContainer--Rollup {
+    padding-block-end: 0;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-ActivityFeedContainer--Rollup > .steam-AppDetailsSectionContainer {
+    margin-block-end: 0;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event:has(.steam-PartnerEventFeaturedHeader) {
+    background: var(--surface-card, #18181b);
+    border-color: var(--tt-line);
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event .steam-PartnerEventFeaturedHeader {
+    background: none;
+    border: 0;
+    backdrop-filter: none;
+    font-weight: 600;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event:has(.steam-PartnerEventFeaturedHeader)
+    :is(.steam-PartnerEventMediumImage_Container, .steam-PartnerEventLargeImage_Container) {
+    border: 0;
+    background: transparent;
+  }
+
+  .steam-Event:has(.steam-PartnerEventFeaturedHeader)
+    :is(.steam-PartnerEventMediumImage_Contents, .steam-PartnerEventLargeImage_Contents) {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(12px, 1.2vw, 20px);
+    height: auto;
+    padding: 0 12px 12px;
+  }
+
+  .steam-Event:has(.steam-PartnerEventFeaturedHeader)
+    :is(.steam-PartnerEventMediumImage_Contents, .steam-PartnerEventLargeImage_Contents) >
+    :is(.steam-MediumImageContainer, .steam-AppActivityDay--ImageContainer):has(img:is(.steam-PartnerEventMediumImage_Image, .steam-PartnerEventLargeImage_Image)) {
+    position: relative;
+    flex: 0 0 min(34%, 272px);
+    align-self: flex-start;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--cover-radius, 8px);
+    box-shadow: var(--tt-tile-depth);
+  }
+
+  .steam-Event:has(.steam-PartnerEventFeaturedHeader)
+    img:is(.steam-PartnerEventMediumImage_Image, .steam-PartnerEventLargeImage_Image) {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* In a row the picture's blurred copy would stand beside it as a grey field. */
+  .steam-Event:has(.steam-PartnerEventFeaturedHeader) img.steam-PartnerEventLargeImage_Image.steam-AppActivityDay--Blur {
+    display: none;
+  }
+
+  .steam-Event:has(.steam-PartnerEventFeaturedHeader)
+    :is(.steam-PartnerEventMediumImage_Contents, .steam-PartnerEventLargeImage_Contents) >
+    :is(.steam-PartnerEventMediumImage_TextColumn, .steam-PartnerEventLargeImage_TextColumn):has(> :is(.steam-PartnerEventMediumImage_Summary, .steam-PartnerEventLargeImage_Summary)) {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .steam-Event:has(.steam-PartnerEventFeaturedHeader)
+    :is(.steam-PartnerEventMediumImage_Summary, .steam-PartnerEventLargeImage_Summary) {
+    display: -webkit-box;
+    max-height: none;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    :is(.steam-Spotlights--RightColumn, .steam-ActivityFeedContainer, .steam-CommunityContentContainer) .steam-SectionHeader--LabelText {
+    color: var(--tt-text);
+    --tt-family: var(--tt-display);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    :is(.steam-Spotlights--RightColumn .steam-AppDetailsSection, .steam-ActivityFeedContainer, .steam-CommunityContentContainer) > .steam-SectionHeader::before {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: 4px;
+    height: 14px;
+    margin-inline: 2px 10px;
+    border-radius: 1px;
+    background: var(--accent, #c8f542);
+    transform: skewX(var(--tt-slant));
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+    .steam-Spotlights--RightColumn .steam-AppDetailsSectionContainer.steam-RightColumnSection {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.steam-ReviewContainer:has(> * > .steam-WriteReviewContainer--RatingContainer) {
+  padding: 0;
+  background: transparent;
+}
+
+.steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--MenuButtonContainer {
+  width: auto;
+}
+
+:is(.steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--MenuButtonContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--FavoriteButton) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+}
+
+:is(.steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--MenuButtonContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--FavoriteButton):hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+:is(.steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--MenuButtonContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .Focusable, .steam-PlayBarLabel--AppButtonsContainer > .steam-PlayBarLabel--FavoriteButton) svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Steam whitens these icons through two variables and a colour on the dots. */
+.steam-PlayBarLabel--AppButtonsContainer .steam-PlayBarLabel--MenuButton.steam-PlayBarLabel--MenuButton {
+  --library-playsection-menubutton-settings-hover-fill: currentColor;
+  --library-playsection-menubutton-icon-hover-stroke: currentColor;
+}
+
+.steam-PlayBarLabel--AppButtonsContainer .steam-PlayBarLabel--DotDotDot.steam-PlayBarLabel--DotDotDot {
+  --library-playsection-menubutton-icon-hover-stroke: currentColor;
+  display: contents;
+  color: inherit;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event:not(:has(.steam-PartnerEventFeaturedHeader)) {
+  border-color: transparent;
+  border-image: none;
+  background-image: none;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--BoxSizerContainer .steam-TopCapsule--BoxSizer {
+  inset: auto auto 0 0 !important;
+  width: min(31%, 320px) !important;
+  height: clamp(60px, 11vw, 124px) !important;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--BoxSizerContainer .steam-TopCapsule--TitleLogo {
+  inset: 0 !important;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.68));
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat > .steam-PlayBarLabel--GameStatRight {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat > .steam-PlayBarLabel--GameStatIcon.steam-PlayBarLabel--GameStatIcon,
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStat > .steam-PlayBarLabel--GameStatIconForced.steam-PlayBarLabel--GameStatIconForced,
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--LastPlayed:not(:has(.steam-PlayBarLabel--GameStatIcon, .steam-PlayBarLabel--GameStatIconForced, .steam-AppDetailsSelectedBeta))::before {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStatIcon svg,
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--PlayBarCloudStatusContainer .steam-PlayBarLabel--GameStatIconForced svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* The cloud status brings its own cloud, so it gets no drawn icon; the cloud takes the muted colour of the other icons. */
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStatIconForced {
+  color: var(--tt-text-muted);
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--GameStatIconForced .steam-PlayBarLabel--CloudIconSVG.steam-PlayBarLabel--CloudIconSVG {
+  color: inherit;
+}
+
+/* Steam stacks all states of the cloud status; only the shown one takes room. */
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--PlayBarCloudStatusContainer .steam-PlayBarLabel--SuperimposedGridItems:not(.steam-PlayBarLabel--Visible) {
+  display: none;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--LastPlayed:not(:has(.steam-PlayBarLabel--GameStatIcon, .steam-PlayBarLabel--GameStatIconForced, .steam-AppDetailsSelectedBeta))::before {
+  content: "";
+  background: var(--tt-text-muted);
+  mask: var(--tt-stat-icon) center / contain no-repeat;
+}
+
+.steam-PlayBarLabel--Container .steam-PlayBarLabel--LastPlayed {
+  --tt-stat-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0.8 0.55 22.4 22.4'%3E%3Cpath d='M7 3.5a1 1 0 0 1 2 0V5h6V3.5a1 1 0 0 1 2 0V5h1.5A2.5 2.5 0 0 1 21 7.5V10H3V7.5A2.5 2.5 0 0 1 5.5 5H7ZM3 11.5h18v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5Z'/%3E%3C/svg%3E");
+}
+
+.steam-PlayBarLabel--GameStatsSection > .tool-tip-source:has(> .steam-PlayBarLabel--LastPlayed):has(+ .tool-tip-source > .steam-PlayBarLabel--LastPlayed) > .steam-PlayBarLabel--LastPlayed,
+.steam-PlayBarLabel--Row:has(.SVGIcon_Download) .steam-PlayBarLabel--GameStatsSection > .tool-tip-source:only-child > .steam-PlayBarLabel--LastPlayed {
+  --tt-stat-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.1 1.35 21.8 21.8'%3E%3Cpath fill-rule='evenodd' d='M7.4 4.5h9.2a2 2 0 0 1 1.9 1.37L20.6 12H3.4l2.1-6.13A2 2 0 0 1 7.4 4.5ZM5 13.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2 2 0 0 1 2-2Zm1.75 2.35a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Zm3.5 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Z'/%3E%3C/svg%3E");
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Spotlights--RightColumn .steam-AppDetailsSection--Highlight {
+  margin: 8px 10px 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Spotlights--RightColumn .steam-Container--RemainderText {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-ActivityFeedContainer .steam-AppActivityDate {
+  box-sizing: border-box;
+  padding-inline: 0;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steam-ActivityFeedContainer .steam-Event .steam-EventBody.steam-EventBody {
+  margin-inline-start: 0;
+}
+
+.steam-ActivityFeedContainer .steam-AchievementHoverContainer + .steam-TextSection {
+  margin-inline-start: 8px;
+}
+
+.steam-ActivityFeedContainer .steam-AchievementHoverContainer + .steam-TextSection > .steam-Featured--Name {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-ActivityFeedContainer .steam-AchievementHoverContainer + .steam-TextSection > .steam-Featured--Desc {
+  color: var(--tt-text-muted);
+  font-weight: 500;
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls {
+  gap: 6px;
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls.steam-PostTextEntry--Active {
+  margin-block-start: 6px;
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > :is(button.steam-EmoticonButton, .steam-PostButton) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > button.steam-EmoticonButton {
+  flex: none;
+  width: 36px;
+  min-width: 36px;
+  margin-inline-end: auto;
+  padding: 0;
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > button.steam-EmoticonButton svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > button.steam-EmoticonButton.steam-EmoticonButton {
+  --posttextentry-emoticon-icon-stroke: currentColor;
+  color: var(--tt-text-muted);
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > button.steam-EmoticonButton.steam-EmoticonButton:hover {
+  background-color: var(--tt-raised);
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > button.steam-EmoticonButton.steam-EmoticonButton:not(.disabled):hover {
+  color: var(--tt-text);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Association .steam-ConciseContainer--Name.steam-ConciseContainer--Name:hover {
+  color: var(--tt-text);
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > .steam-PostButton {
+  width: auto;
+  min-width: 120px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steam-ActivityFeedContainer .steam-PostTextEntry--Controls > :is(button.steam-EmoticonButton, .steam-PostButton):not(.disabled):is(:hover, :focus-visible) {
+  background: var(--tt-hover);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup button.DialogButton.steam-AppDetailsButton {
+  max-width: 100%;
+  height: 28px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--tt-raised);
+  color: var(--tt-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 26px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.steam-ActivityFeedContainer button.DialogButton.steam-FetchMoreContainer {
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: var(--tt-item-radius, 10px);
+  background-color: var(--tt-raised);
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup button.DialogButton:is(.steam-AppDetailsButton, .steam-FetchMoreContainer):hover {
+  background-color: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+/* Steam lays a blue grey grid picture under the two buttons. */
+.steam-WorkshopContainer.steam-WorkshopContainer {
+  background: none;
+}
+
+.steam-FeaturedItem.steam-FeaturedItem {
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.steam-FeaturedItem .steam-FeaturedItemImage.steam-FeaturedItemImage {
+  flex: none;
+  margin: 0;
+  border-radius: var(--cover-radius, 8px);
+}
+
+.steam-FeaturedItem .steam-FeaturedItemDetailsContainer .steam-FeaturedItemHeader.steam-FeaturedItemHeader {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+/* The name is already in the text colour, so under the pointer it gets the neutral fill instead of Steam's white. */
+.steam-FeaturedItem .steam-FeaturedItemDetailsContainer .steam-FeaturedItemName.steam-FeaturedItemName {
+  margin: 2px -6px 8px;
+  padding: 0 6px;
+  border-radius: var(--radius, 6px);
+  color: var(--tt-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.steam-FeaturedItem .steam-FeaturedItemDetailsContainer .steam-FeaturedItemName.steam-FeaturedItemName:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-FeaturedItem .steam-FeaturedItemDetailsContainer .steam-FeaturedItemDesc.steam-FeaturedItemDesc {
+  max-height: 57px;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.steam-FeaturedItem .steam-FeaturedItemDetailsContainer .steam-FeaturedLinks .steam-FeaturedItemLink.steam-FeaturedItemLink {
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.steam-FeaturedItem .steam-FeaturedItemDetailsContainer .steam-FeaturedLinks .steam-FeaturedItemLink.steam-FeaturedItemLink:hover {
+  color: var(--tt-text);
+}
+
+.steam-FeaturedItem .steam-FeaturedItemHideButton.steam-FeaturedItemHideButton {
+  --library-workshop-hidebutton-stroke: var(--tt-text-muted);
+  top: 0;
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.steam-FeaturedItem .steam-FeaturedItemHideButton.steam-FeaturedItemHideButton:hover {
+  --library-workshop-hidebutton-stroke: var(--tt-text);
+  background: var(--tt-raised);
+}
+
+.steam-FeaturedItem .steam-FeaturedItemHideButton.steam-FeaturedItemHideButton svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Steam resolves these colour scales once for the whole window, so the page sets them again. */
+.steam-AchievementsPageContainer {
+  --color-greyneutral-1: var(--surface-strong, #09090a);
+  --color-greyneutral-2: var(--surface, #111113);
+  --color-greyneutral-3: var(--surface-card, #18181b);
+  --color-greyneutral-4: var(--surface, #111113);
+  --color-greyneutral-5: var(--surface-card, #18181b);
+  --color-greyneutral-6: var(--tt-raised);
+  --color-greyneutral-7: var(--tt-raised);
+  --color-greyneutral-8: var(--tt-raised);
+  --color-greyneutral-9: var(--tt-hover);
+  --color-greyneutral-10: color-mix(in srgb, var(--tt-text) 22%, transparent);
+  --color-greyneutral-11: var(--tt-text-muted);
+  --color-greyneutral-12: var(--tt-text);
+  --color-dull-1: var(--surface-strong, #09090a);
+  --color-dull-2: var(--surface, #111113);
+  --color-dull-3: var(--surface-card, #18181b);
+  --color-dull-4: var(--surface-card, #18181b);
+  --color-dull-5: var(--surface-card, #18181b);
+  --color-dull-6: var(--tt-raised);
+  --color-dull-7: var(--tt-raised);
+  --color-dull-8: var(--tt-raised);
+  --color-dull-9: var(--tt-hover);
+  --color-dull-10: color-mix(in srgb, var(--tt-text) 22%, transparent);
+  --color-dull-11: var(--tt-text-muted);
+  --color-dull-12: var(--tt-text);
+  --color-accent-2: var(--tt-tint-soft);
+  --color-accent-3: var(--tt-tint-soft);
+  --color-accent-5: var(--tt-tint-mid);
+  --color-accent-6: var(--tt-tint-mid);
+  --color-accent-7: var(--tt-tint-mid);
+  --color-accent-8: var(--accent, #c8f542);
+  --color-accent-9: var(--accent, #c8f542);
+  --color-accent-10: var(--tt-accent-hover);
+  --color-accent-11: var(--tt-text);
+  --color-accent-12: var(--tt-text);
+  --color-blue-8: var(--accent, #c8f542);
+  --color-blue-9: var(--accent, #c8f542);
+  --color-blue-10: var(--accent, #c8f542);
+  --color-text-body-title: var(--tt-text);
+  --color-text-body-subtitle: var(--tt-text);
+  --color-text-body-body: var(--tt-text-muted);
+  --color-text-body-description: var(--tt-text-muted);
+  --color-text-body-note: color-mix(in srgb, var(--tt-text-muted) 70%, transparent);
+}
+
+.steam-AchievementsOverlayContainer.steam-AchievementsOverlayContainer {
+  box-sizing: border-box;
+  padding-block-end: calc(var(--tt-dock) + var(--tt-dock-bottom));
+}
+
+.steam-AchievementsOverlayContainer.steam-AchievementsOverlayContainer .steam-AchievementsPageContainer.steam-AchievementsPageContainer {
+  height: auto;
+  min-height: 0;
+  margin-block-start: 20px;
+}
+
+.steam-AchievementsPageContainer .steam-AchievementsPage.steam-AchievementsPage {
+  max-height: 100% !important;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+  box-shadow: var(--tt-panel-depth);
+}
+
+/* The page scrolls below a strip that belongs to the close button. */
+.steam-AchievementsPage > .steam-AchievementsPage--Background + div > div {
+  height: calc(100% - 44px);
+  max-height: calc(100% - 44px);
+  margin-block-start: 44px;
+  padding: 12px 14px 20px 20px;
+  mask: linear-gradient(transparent, #000 12px);
+}
+
+.steam-AchievementsOverlayContainer .steam-AchievementsPageContainer .steam-IsResizingLeftList--CloseButton.steam-IsResizingLeftList--CloseButton {
+  --library-achievements-closebutton-stroke: var(--tt-text-muted);
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-glass-glint), var(--tt-glass);
+  box-shadow: inset 0 0 0 1px var(--tt-glass-edge);
+}
+
+.steam-AchievementsOverlayContainer .steam-AchievementsPageContainer .steam-IsResizingLeftList--CloseButton.steam-IsResizingLeftList--CloseButton:hover {
+  --library-achievements-closebutton-stroke: var(--tt-text);
+  background: var(--tt-hover);
+}
+
+.steam-AchievementsPageContainer .steam-IsResizingLeftList--CloseButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Head: cover, name, three facts, summary. */
+.steam-AchievementsPageContainer .steam-ArtworkLink {
+  overflow: hidden;
+  border-radius: var(--cover-radius, 8px);
+  box-shadow: var(--tt-tile-depth);
+}
+
+.steam-AchievementsPageContainer h1.steam-HeadingSize-7 {
+  --tt-family: var(--tt-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.steam-AchievementsPageContainer .steam-PlaytimeItems.steam-PlaytimeItems {
+  gap: 6px;
+  margin: 4px 0 0;
+}
+
+:is(.steam-AchievementsPageContainer div):has(> .steam-PlaytimeItems) {
+  overflow: visible;
+}
+
+.steam-AchievementsPageContainer .steam-PlaytimeItems.steam-PlaytimeItems > div {
+  align-items: center;
+  height: 26px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  background: var(--tt-glass-glint), var(--tt-glass);
+  box-shadow: inset 0 0 0 1px var(--tt-glass-edge);
+}
+
+.steam-AchievementsPageContainer .steam-PlaytimeItems [role="separator"] {
+  display: none;
+}
+
+.steam-AchievementsPageContainer .steam-PlaytimeItems span {
+  color: var(--tt-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.steam-AchievementsPageContainer .steam-SummaryHeading.steam-SummaryHeading {
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-glass-glint), var(--tt-glass);
+  backdrop-filter: var(--tt-material);
+}
+
+.steam-AchievementsPageContainer .steam-SummaryHeading .steam-UnlockedCount span {
+  font-weight: 600;
+}
+
+.steam-AchievementsPageContainer .steam-SummaryHeading .steam-UnlockedCount + span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tt-rare) 16%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.steam-AchievementsPageContainer .steam-SummaryHeading img {
+  border-radius: var(--tt-item-radius, 10px);
+}
+
+.steam-AchievementsPageContainer .steam-SummaryHeading span.steam-TextSize-3 {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.steam-AchievementsPageContainer :is(div:has(> .steam-Unlocked--Unlocked), .steam-GroupProgressBar.steam-GroupProgressBar) {
+  --progress-bar-size: 8px;
+  overflow: hidden;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  transform: skewX(var(--tt-slant));
+}
+
+.steam-AchievementsPageContainer .steam-GroupProgressBar::after,
+.steam-AchievementsPageContainer .steam-Unlocked--Unlocked.steam-Unlocked--Unlocked {
+  border-radius: 0;
+}
+
+.steam-AchievementsPageContainer .steam-FriendCompareBox.steam-FriendCompareBox {
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-AchievementsPageContainer .steam-FriendCompareBox span {
+  font-weight: 600;
+}
+
+/* Controls: the search leads, the filters follow, the switches stand in their own line. */
+:is(.steam-AchievementsPageContainer div):has(> div > .steam-ControlBox .steam-TextEntry) {
+  gap: 8px;
+}
+
+:is(.steam-AchievementsPageContainer div):has(> div > .steam-ControlBox .steam-TextEntry) > div {
+  gap: 8px;
+}
+
+:is(.steam-AchievementsPageContainer div):has(> .steam-ControlBox .steam-TextEntry).steam-m-0--MinWidth.steam-m-0--FlexGrow {
+  flex: 1 1 280px;
+  order: -1;
+}
+
+:is(.steam-AchievementsPageContainer div):has(> div > [role="switch"]).steam-m-0--MinWidth.steam-m-0--FlexGrow {
+  flex: 1 1 100%;
+  gap: 24px;
+  order: 1;
+  min-height: 32px;
+}
+
+.steam-AchievementsPageContainer .steam-ControlBox.steam-ControlBox {
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background: var(--tt-raised);
+  box-shadow: inset 0 0 0 1px var(--tt-line);
+}
+
+.steam-AchievementsPageContainer .steam-ControlBox.steam-ControlBox:not(:has(.steam-TextEntry)):hover {
+  background: var(--tt-hover);
+}
+
+.steam-AchievementsPageContainer .steam-ControlBox.steam-ControlBox:has(.steam-TextEntry:focus) {
+  box-shadow: inset 0 0 0 1px var(--accent, #c8f542);
+}
+
+.steam-AchievementsPageContainer .steam-ControlBox span {
+  font-weight: 600;
+}
+
+.steam-AchievementsPageContainer .steam-TextEntry:focus-visible {
+  outline: none;
+}
+
+.steam-AchievementsPageContainer .steam-TextEntry::placeholder {
+  color: var(--tt-text-muted);
+  font-style: normal;
+}
+
+.steam-AchievementsPageContainer .steam-Root--Size-2 .steam-Handle {
+  background: var(--tt-text-muted);
+}
+
+.steam-AchievementsPageContainer [aria-checked="true"] .steam-Handle {
+  background: var(--tt-ink);
+}
+
+/* Steam puts a list 2 px from its button, below or above it; a clear band at both ends keeps the card the float gap away on either side. */
+.steam-AchievementsPageContainer .steam-ListBox.steam-ListBox {
+  padding: 5px;
+  border: solid transparent;
+  border-width: calc(var(--tt-float-gap) - 2px) 0;
+  border-radius: var(--tt-card-radius) / calc(var(--tt-card-radius) + var(--tt-float-gap) - 2px);
+  background: var(--surface-strong, #09090a) padding-box;
+  box-shadow: inset 0 0 0 1px var(--tt-line), var(--tt-panel-depth);
+  filter: none;
+}
+
+.steam-AchievementsPageContainer .steam-ListBox [role="separator"] {
+  --separator-length: auto;
+  --separator-color: var(--tt-line);
+  margin: 4px 10px;
+}
+
+.steam-AchievementsPageContainer .steam-ListBoxOption.steam-ListBoxOption {
+  border-radius: var(--tt-item-radius, 10px);
+  color: var(--tt-text);
+}
+
+.steam-AchievementsPageContainer .steam-ListBoxOption.steam-ListBoxOption[data-focused="true"] {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-AchievementsPageContainer .steam-ListBoxOption.steam-ListBoxOption[data-selected="true"] {
+  background: var(--tt-tint-soft);
+}
+
+.steam-AchievementsPageContainer .steam-Root--Checkbox.steam-Root--Checkbox {
+  border-color: var(--tt-line);
+  border-radius: 4px;
+}
+
+/* Sets and rows. Steam measures every row for its virtual list, so the gap is padding inside the measured box. */
+.steam-AchievementsPageContainer .steam-BaseGroup.steam-BaseGroup {
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-raised);
+}
+
+.steam-AchievementsPageContainer .steam-BaseGroup.steam-BaseGroup:hover {
+  background: var(--tt-hover);
+  box-shadow: none;
+  filter: none;
+}
+
+.steam-AchievementsTable .steam-GroupAchievementRibbon.steam-GroupAchievementRibbon {
+  --ribbon-color: var(--tt-text-muted);
+}
+
+.steam-AchievementsTable .steam-GroupAchievementRibbon.steam-GroupAchievementRibbon.steam-Complete {
+  --gradient-from: var(--accent, #c8f542);
+  --gradient-to: var(--accent, #c8f542);
+  --ribbon-color: var(--accent, #c8f542);
+}
+
+.steam-AchievementsPageContainer .steam-BaseGroup > div {
+  padding: 8px 10px 8px 14px;
+}
+
+:is(.steam-AchievementsTable [data-index] > div):has(> .steam-AchievementRow) {
+  padding: 0 0 8px;
+}
+
+:is(.steam-AchievementsTable [data-index] > div):not(:has(> .steam-AchievementRow, > .steam-BaseGroup)) {
+  padding: 18px 2px 8px;
+}
+
+:is(.steam-AchievementsTable [data-index] > div):not(:has(> .steam-AchievementRow, > .steam-BaseGroup)) span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-AchievementsTable .steam-AchievementRow {
+  overflow: hidden;
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: inset 0 0 0 1px var(--tt-line);
+}
+
+.steam-AchievementsTable .steam-AchievementRow:hover {
+  background: var(--tt-raised);
+}
+
+.steam-AchievementsTable .steam-AchievementRow > div {
+  align-items: center;
+  min-height: 72px;
+  padding: 0 16px 0 0;
+}
+
+.steam-AchievementsTable .steam-AchievementRow > div > div:first-child {
+  gap: 14px;
+}
+
+.steam-AchievementsTable .steam-AchievementIconWrapper {
+  --icon-size: 72px;
+  mask: linear-gradient(90deg, #000 84%, transparent);
+}
+
+.steam-AchievementsTable .steam-AchievementRow h1 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.steam-AchievementsTable .steam-AchievementRow h1 ~ span,
+:is(.steam-AchievementsTable .steam-AchievementRow div):has(> h1) + span {
+  color: var(--tt-text-muted);
+  font-weight: 500;
+}
+
+.steam-AchievementsTable .steam-AchievementRow > div > div:last-child span {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.steam-AchievementsTable .steam-AchievementRow:has(.steam-RareAchievementIconGlowContainerRoot) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tt-rare) 16%, transparent), transparent 45%), var(--surface-card, #18181b);
+}
+
+.steam-AchievementsTable .steam-GlobalProgressSection {
+  --color-rare: var(--tt-rare);
+}
+
+.steam-AchievementsTable .steam-GlobalProgressSection .steam-GlobalProgressIcon {
+  font-size: 16px;
+}
+
+.steam-AchievementsTable .steam-AchievementRow > div > div:last-child span.steam-GlobalProgressText {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.steam-AchievementsTable .steam-RareAchievementIconGlowContainerRoot {
+  display: none;
+}
+
+.steam-AchievementsTable img.steam-IconGlow {
+  box-shadow: none;
+}
+
+.steam-Spotlights--RightColumn :is(.steam-IconRow, .steam-RightAchievementSection--Icon) img,
+.steam-ActivityFeedContainer .steam-AchievementHoverContainer img {
+  border-radius: var(--radius, 6px);
+}
+
+:is(.steam-Spotlights--RightColumn, .steam-ActivityFeedContainer) .steam-RareAchievementIconGlowContainerRoot {
+  display: none;
+}
+
+:is(.steam-Spotlights--RightColumn, .steam-ActivityFeedContainer) img.steam-IconGlow {
+  box-shadow: 0 0 0 2px var(--tt-rare);
+}
+
+.steam-CommunityContentContainer > .steam-HeaderStyles {
+  margin: 0;
+  padding-block: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.steam-CommunityContentContainer .steam-CommunityItem {
+  border-radius: var(--cover-radius, 8px);
+  background: var(--tt-raised);
+}
+
+.steam-CommunityContentContainer .steam-CommunityItem--PreviewContainer {
+  border-radius: var(--cover-radius, 8px) var(--cover-radius, 8px) 0 0;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-Event.Panel > .steam-RatingBar {
+  min-height: 28px;
+  margin: 4px 10px 0;
+  color: var(--tt-text-muted);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+  .steam-Event.Panel:is(:hover, :focus-within) > .steam-RatingBar {
+  visibility: visible;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+  .steam-Event.Panel:has(.steam-PartnerEventFeaturedHeader):not(:has(> .steam-PartnerEventFeaturedHeader)) {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup
+  .steam-Event.Panel > .Panel > .steam-Event:has(> .steam-PartnerEventFeaturedHeader) {
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-AppPartnerEventsBody .steam-EventDetailsPageContainer--InLibraryView {
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-panel-depth);
+  color: var(--tt-text);
+}
+
+.steam-AppPartnerEventsBody .steam-EventDetailsPageContainer--InLibraryView > .steam-EventBackgroundBlur {
+  display: none;
+}
+
+.steam-AppPartnerEventsBody .steam-LibraryEventTitleContainer {
+  border-radius: var(--tt-card-radius) var(--tt-card-radius) 0 0;
+  background: var(--tt-raised);
+}
+
+.steam-AppPartnerEventsBody .steam-LibraryEventTitleContainer h1 {
+  color: var(--tt-text);
+}
+
+:is(.steam-AppPartnerEventsBody .steam-EventDetailsPageContainer--InLibraryView > *):has(.steam-DiscussionButton) {
+  border-top: 1px solid var(--tt-line);
+  border-radius: 0 0 var(--tt-card-radius) var(--tt-card-radius);
+  background: var(--surface, #111113);
+}
+
+.steam-AppPartnerEventsBody .steam-DiscussionButton,
+.steam-AppPartnerEventsBody .steam-ControlSection :is(button, [role="button"]) {
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-AppPartnerEventsBody .steam-DiscussionButton:is(:hover, :focus-visible),
+.steam-AppPartnerEventsBody .steam-ControlSection :is(button, [role="button"]):is(:hover, :focus-visible) {
+  background: var(--tt-hover);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-DLCArt {
+  overflow: hidden;
+  border-radius: var(--cover-radius, 8px);
+}
+
+iframe.steam-StoreHover {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-panel-depth);
+  color-scheme: dark;
+}
+
+.steam-AppDetailsHover,
+[style*="--icon-size:"]:has(> [style*="--min-width: calc(4 * var(--icon-size))"]) {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-glass-glint), var(--tt-glass);
+  box-shadow: var(--tt-panel-depth, 0 18px 40px -18px rgba(0, 0, 0, 0.85));
+  backdrop-filter: var(--tt-material);
+  color: var(--tt-text);
+}
+
+.steam-AppDetailsHover > :first-child,
+[style*="--icon-size:"]:has(> [style*="--min-width: calc(4 * var(--icon-size))"]) > :first-child {
+  opacity: 0.16;
+}
+
+.steam-AppDetailsHover.steam-Container--Hover .steam-Container--Unlocked {
+  border-top: 1px solid var(--tt-line);
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+}
+
+[style*="--icon-size:"]:has(> [style*="--min-width: calc(4 * var(--icon-size))"]) > :last-child {
+  border-top: 1px solid var(--tt-line);
+  background: var(--tt-raised);
+}
+
+.steam-Spotlights--RightColumn [role="region"] :is(.steam-DLCArt, .steam-Container--Badge) img {
+  border-radius: var(--cover-radius, 8px);
+}
+
+
+@media (max-width: 1440px) {
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--Row:has(> .steam-PlayBarLabel--StatusAndStats) {
+    display: grid;
+    grid-template: "primary controls" 44px "stats stats" 44px / minmax(0, 1fr) auto;
+    height: auto;
+    padding-block: 16px;
+    gap: 6px;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--ActionSection {
+    grid-area: primary;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--RightControls {
+    grid-area: controls;
+    justify-self: end;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--StatusAndStats {
+    grid-area: stats;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--StatusAndStats > div {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--GameStatsSection {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 50px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tt-line-strong) transparent;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--GameStatsSection > * {
+    flex: 0 0 auto;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--GameStatsSection .steam-PlayBarLabel--GameStat {
+    display: flex;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--GameStatsSection .steam-PlayBarLabel--GameStatIcon {
+    display: grid;
+    place-items: center;
+  }
+}
+
+@media (max-width: 1099px) {
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup {
+    --tt-hero-edge: 12px;
+    --tt-lift: 26px;
+    --tt-bar-edge: calc(var(--tt-hero-edge) + 8px);
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule {
+    min-height: 214px;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--BoxSizerContainer {
+    inset: 24px 24px calc(var(--tt-lift) + 18px);
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-TopCapsule--BoxSizerContainer .steam-TopCapsule--BoxSizer {
+    width: min(54%, 248px) !important;
+  }
+
+  /* Steam's narrow page sets the top margin to 0 by a rule of two classes and a tag. */
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection.steam-LinksSection {
+    position: static;
+    margin: 10px var(--tt-hero-edge) 12px;
+    transform: none;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--Links {
+    justify-content: flex-start;
+  }
+
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection .steam-LinksSection--Link {
+    min-height: 30px;
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 820px) {
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--AppButtonsContainer {
+    gap: 4px;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--AppButtonsContainer :is(.Focusable, .steam-PlayBarLabel--FavoriteButton) {
+    width: 36px;
+    height: 36px;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayButtonContainer--ButtonChild {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 12px;
+  }
+}
+
+
+.steam-Spotlights--RightColumn .steam-AppDetailsSectionContainer:has(.steam-HighlightDiv)
+  [style*="--grid-columns:"] > [style*="--width: var(--icon-size)"]:not(:has(img, svg)) {
+  --color-text-body-title: var(--tt-text);
+  border-color: var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+}
+
+.steam-Spotlights--RightColumn .steam-AppDetailsSectionContainer:has(.steam-HighlightDiv)
+  [style*="--grid-columns:"] > [style*="--width: var(--icon-size)"]:not(:has(img, svg)):hover {
+  background: var(--tt-hover);
+}
+
+.steam-AppPartnerEventsBody .steam-EventDetailTitleContainer {
+  background: transparent;
+}
+
+.steam-AppPartnerEventsBody .steam-AppPartnerEventsPage--EventType {
+  color: var(--accent, #c8f542);
+}
+
+.steam-AppPartnerEventsBody .steam-ControlSection
+  :is(.steam-AppPartnerEventsPage--CloseButton, .steam-ScrollButton) {
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-glass);
+  color: var(--tt-text);
+  backdrop-filter: var(--tt-material);
+}
+
+.steam-AppPartnerEventsBody .steam-ControlSection
+  :is(.steam-AppPartnerEventsPage--CloseButton, .steam-ScrollButton):hover {
+  background: var(--tt-hover);
+}
+
+.steam-AppPartnerEventsBody .steam-ControlSection .steam-ScrollButton img {
+  border-radius: var(--radius, 6px);
+}
+
+
+.steam-ScreenshotsSection--Thumbnail {
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--cover-radius, 8px);
+}
+
+.steam-ScreenshotsSection--Thumbnail:is(:hover, :focus-visible) {
+  border-color: var(--tt-line-strong);
+}
+
+.steam-AppDetailsHover.steam-ClickableScreenshot--Hover {
+  padding: 8px 8px 10px;
+}
+
+.steam-AppDetailsHover .steam-ClickableScreenshot--Screenshot {
+  display: block;
+  max-width: min(100%, calc(100vw - 36px));
+  border-radius: var(--cover-radius, 8px);
+}
+
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection--MenuButton {
+  box-sizing: border-box;
+  flex: none;
+  align-self: flex-start;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-inline-end: 7px;
+  padding: 0;
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-glass);
+  color: var(--tt-text);
+  pointer-events: auto;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection--MenuButton:is(:hover, :focus-visible) {
+  background: var(--tt-hover);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection--MenuButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 1099px) {
+  .steam-LeftListMaxPercentage--AppDetailsTransitionGroup .steam-LinksSection--MenuButton {
+    width: 30px;
+    height: 30px;
+    margin-inline-end: 0;
+  }
+}
+
+@media (max-width: 1440px) {
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--GameStatsSection::-webkit-scrollbar {
+    height: 6px;
+    background: transparent;
+  }
+
+  .steam-PlayBarLabel--Container:has(~ .steam-LinksSection) .steam-PlayBarLabel--GameStatsSection::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--tt-line-strong);
+  }
+}

@@ -1,0 +1,1179 @@
+.steam-OuterFrame:has(> .steam-FocusNavigationRoot--TopBar .steam-SuperNav) {
+  --tt-edge: 12px;
+  --tt-bar: 56px;
+  --tt-dock: 56px;
+  --tt-dock-pad: 6px;
+  --tt-dock-bottom: calc(2 * var(--tt-edge) + 4px);
+  --tt-dock-row: calc(var(--tt-dock) - 2 * var(--tt-dock-pad));
+  --tt-nav-item: 132px;
+  --tt-downloads: 252px;
+  --tt-nav-w: calc(4 * var(--tt-nav-item) + 12px);
+  --tt-tools-w: calc(var(--tt-downloads) + 2 * var(--tt-dock-row) + 8px);
+  --tt-dock-w: calc(var(--tt-nav-w) + var(--tt-tools-w) + 13px + 2 * var(--tt-dock-pad));
+  --tt-dock-left: round(down, 50vw - var(--tt-dock-w) / 2, 1px);
+  --tt-tile-depth: 0 10px 22px -14px rgba(0, 0, 0, 0.7);
+  --tt-search: clamp(160px, round(down, 20vw, 1px), 360px);
+  --tt-side-w: var(--sidebar-width, 260px);
+  --tt-side-end: calc(var(--tt-edge) + var(--tt-side-w) - 8px);
+  --tt-main-start: calc(2 * var(--tt-edge) + var(--tt-side-w) + 1px);
+  --tt-nav-font: 14px;
+  display: grid;
+  grid-template: "title" var(--tt-bar) "content" minmax(0, 1fr) / minmax(0, 1fr);
+  background: var(--surface-strong, #09090a);
+}
+
+html[data-theme-density="compact"] .steam-OuterFrame {
+  --tt-nav-font: 13px;
+}
+
+html[data-theme-density="roomy"] .steam-OuterFrame {
+  --tt-nav-font: 15px;
+}
+
+/* Below this width the labels go and the search field gives way, so the four menus beside it stay whole. */
+@media (max-width: 1279px) {
+  .steam-OuterFrame:has(> .steam-FocusNavigationRoot--TopBar .steam-SuperNav) {
+    --tt-nav-item: var(--tt-dock-row);
+    --tt-downloads: 180px;
+    --tt-search: clamp(84px, min(round(down, 20vw, 1px), round(down, 94vw - var(--tt-side-w) - 561px, 1px)), 360px);
+  }
+}
+
+.steam-OuterFrame:has(> .steam-FocusNavigationRoot--TopBar .steam-SuperNav)::after {
+  content: "";
+  position: fixed;
+  left: var(--tt-dock-left);
+  bottom: var(--tt-dock-bottom);
+  z-index: 50;
+  box-sizing: border-box;
+  width: var(--tt-dock-w);
+  height: var(--tt-dock);
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-glass-glint), var(--tt-glass);
+  box-shadow: var(--tt-glass-shadow), var(--tt-panel-depth);
+  backdrop-filter: var(--tt-material);
+  pointer-events: none;
+}
+
+.steam-OuterFrame > .steam-FocusNavigationRoot--TopBar:has(.steam-SuperNav) {
+  display: contents;
+}
+
+.steam-OuterFrame > .steam-FocusNavigationRoot--TopBar .steam-FocusBar,
+.steam-OuterFrame .steam-LeftListMaxPercentage--LibraryWindowDivider {
+  display: none;
+}
+
+.steam-OuterFrame .steam-URLBarReplacement:empty {
+  min-height: 0;
+  height: 0;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBar {
+  grid-area: title;
+  box-sizing: border-box;
+  height: var(--tt-bar);
+  padding-inline-start: calc(var(--tt-side-end) + 16px);
+  align-items: center;
+  background: transparent;
+}
+
+.steam-OuterFrame > .steam-FocusNavigationRoot--TopBar:has(~ .steam-ContentFrame > .steam-LocalContentContainer > .steam-AppDetailsOverlayTransitionGroup--Container > .steam-LeftListMaxPercentage--LeftListSizableContainer > .steam-GameListHomeAndSearch--Container > .steam-ContainerHide--Container)
+  > .steam-FocusNavigationRoot--TitleBar {
+  padding-inline-start: calc(var(--tt-main-start) + var(--tt-search) + 16px);
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBar .steam-DragArea {
+  order: -1;
+  flex: 1 1 0;
+  min-width: 8px;
+  align-self: stretch;
+}
+
+/* A menu without room goes to a second row, which the fixed height hides, instead of ending in the middle of a word. */
+.steam-OuterFrame .steam-FocusNavigationRoot--RootMenuBar {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 36px;
+  margin: 0 6px 0 auto;
+  padding: 4px;
+  overflow: hidden;
+  align-content: flex-start;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-tile-depth);
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--RootMenuBar .steam-RootMenuButton {
+  height: 28px;
+  padding-inline: clamp(5px, 0.75vw, 12px);
+  align-items: center;
+  border-radius: calc(var(--tt-item-radius) - 4px);
+  font-size: 13px;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--RootMenuBar .steam-RootMenuButton:has(.steam-SteamButton) {
+  position: fixed;
+  top: 11px;
+  left: 22px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  height: 34px;
+  padding: 0 4px 0 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--tt-text);
+  font: 700 30px/1 var(--tt-display);
+  -webkit-app-region: no-drag;
+}
+
+.steam-OuterFrame .steam-RootMenuButton:has(.steam-SteamButton) > * {
+  display: none;
+}
+
+.steam-OuterFrame .steam-RootMenuButton:has(.steam-SteamButton)::before {
+  content: "";
+  width: 22px;
+  height: 30px;
+  background: var(--accent, #c8f542);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 64'%3E%3Cpath d='M18 6h13L20 44 6 54zM9 56l14-10h23l-3 10z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.steam-OuterFrame .steam-RootMenuButton:has(.steam-SteamButton)::after {
+  content: "YTE";
+}
+
+.steam-OuterFrame .steam-SuperNavBar {
+  position: fixed;
+  left: calc(var(--tt-dock-left) + var(--tt-dock-pad));
+  bottom: calc(var(--tt-dock-bottom) + var(--tt-dock-pad));
+  z-index: 51;
+  box-sizing: border-box;
+  width: var(--tt-nav-w);
+  height: var(--tt-dock-row);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.steam-OuterFrame .steam-SuperNav {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.steam-OuterFrame .steam-SuperNav > .steam-SuperNav--Arrow {
+  position: fixed;
+  top: 10px;
+  left: calc(var(--tt-side-end) - 78px);
+  z-index: 45;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 11px;
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-tile-depth);
+  color: var(--tt-text-muted);
+  fill: currentColor;
+  -webkit-app-region: no-drag;
+}
+
+.steam-OuterFrame .steam-SuperNav > .steam-SuperNav--Arrow:nth-child(2) {
+  left: calc(var(--tt-side-end) - 36px);
+}
+
+.steam-OuterFrame .steam-SuperNav > .steam-SuperNav--Arrow.steam-SuperNav--Disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--tt-line);
+  opacity: 0.5;
+}
+
+.steam-OuterFrame .steam-SuperNavMenu {
+  display: flex;
+  flex: 0 0 var(--tt-nav-item);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.steam-OuterFrame .steam-SuperNav .steam-SuperNavMenu > .steam-SuperNav--MenuButton {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border-radius: var(--tt-item-radius);
+  background: transparent;
+  color: var(--tt-text-muted);
+  font-size: var(--tt-nav-font, 14px);
+  font-weight: 500;
+  line-height: 1;
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-app-region: no-drag;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.steam-OuterFrame .steam-SuperNav .steam-SuperNavMenu > .steam-SuperNav--MenuButton::after {
+  display: none;
+}
+
+.steam-OuterFrame .steam-SuperNav .steam-SuperNavMenu.steam-SuperNav--Selected > .steam-SuperNav--MenuButton::after {
+  content: "";
+  position: absolute;
+  inset: 0 5px;
+  z-index: -1;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: calc(var(--tt-item-radius) - 4px);
+  background: var(--accent, #c8f542);
+  opacity: 1;
+  transform: skewX(var(--tt-slant));
+}
+
+.steam-OuterFrame .steam-SuperNavMenu > .steam-SuperNav--MenuButton::before {
+  content: "";
+  flex: 0 0 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--tt-nav-icon) center / contain no-repeat;
+}
+
+/* The label stays in the row at no width; with a gap it would push the icon out of the middle. */
+@media (max-width: 1279px) {
+  .steam-OuterFrame .steam-SuperNav .steam-SuperNavMenu > .steam-SuperNav--MenuButton {
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+}
+
+.steam-OuterFrame .steam-SuperNavMenu:nth-of-type(1) {
+  --tt-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 9v10h16V9M3 5h18l1 4c0 2-3 3-5 1-1 2-4 2-5 0-1 2-4 2-5 0-2 2-5 1-5-1zm6 14v-5h6v5'/%3E%3C/svg%3E");
+}
+
+.steam-OuterFrame .steam-SuperNavMenu:nth-of-type(2) {
+  --tt-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 4h4v16H3zm6 0h4v16H9zm6 1 4-1 4 15-4 1z'/%3E%3C/svg%3E");
+}
+
+.steam-OuterFrame .steam-SuperNavMenu:nth-of-type(3) {
+  --tt-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Cpath d='M3 20v-1a6 6 0 0 1 12 0v1m1-16a3 3 0 0 1 0 6m2 3a6 6 0 0 1 3 6v1'/%3E%3C/svg%3E");
+}
+
+.steam-OuterFrame .steam-SuperNavMenu:nth-of-type(4) {
+  --tt-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M5 21v-1a7 7 0 0 1 14 0v1'/%3E%3C/svg%3E");
+}
+
+.steam-OuterFrame .steam-SuperNav .steam-SuperNavMenu:hover > .steam-SuperNav--MenuButton,
+.steam-OuterFrame .steam-SuperNav .steam-SuperNavMenu > .steam-SuperNav--MenuButton:focus-visible {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-OuterFrame .steam-SuperNav .steam-SuperNavMenu.steam-SuperNav--Selected > .steam-SuperNav--MenuButton {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: var(--tt-ink);
+  font-weight: 600;
+}
+
+.steam-OuterFrame > .steam-ContentFrame {
+  grid-area: content;
+  min-height: 0;
+  margin: 0 var(--tt-edge) var(--tt-edge);
+  background: transparent;
+  box-shadow: none;
+}
+
+.steam-OuterFrame > .steam-ContentFrame .steam-FocusNavigationRoot--BrowserWrapper {
+  box-sizing: border-box;
+  min-height: 0;
+  margin-block-end: calc(var(--tt-dock-bottom) + var(--tt-dock) + 14px - var(--tt-edge));
+  overflow: hidden;
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+  box-shadow: var(--tt-panel-depth);
+}
+
+:is(.steam-OuterFrame > .steam-ContentFrame > .steam-FocusNavigationRoot--BrowserWrapper:has(> .steam-FocusNavigationRoot--URLBar) ~ div):has(> .steam-ScrollToTopButton) {
+  inset-inline-start: auto !important;
+  inset-inline-end: var(--tt-edge) !important;
+  bottom: calc(var(--tt-dock-bottom) + (var(--tt-dock) - 34px) / 2 - var(--tt-edge)) !important;
+}
+
+.steam-OuterFrame .steam-ScrollToTopButton > div {
+  min-width: 0;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .steam-OuterFrame > .steam-ContentFrame > .steam-FocusNavigationRoot--BrowserWrapper:has(> .steam-FocusNavigationRoot--URLBar) ~
+    div > .steam-ScrollToTopButton > div {
+    position: relative;
+    width: 32px;
+    padding-inline: 0;
+    font-size: 0;
+  }
+
+  .steam-OuterFrame > .steam-ContentFrame > .steam-FocusNavigationRoot--BrowserWrapper:has(> .steam-FocusNavigationRoot--URLBar) ~
+    div > .steam-ScrollToTopButton > div::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: translate(-50%, -30%) rotate(-45deg);
+  }
+}
+
+.steam-OuterFrame .steam-LeftListMaxPercentage--LeftListSizableContainer {
+  box-sizing: border-box;
+  width: var(--tt-side-w, 260px) !important;
+  min-width: 0;
+  max-width: none;
+  margin-inline-end: var(--tt-edge);
+  padding: 10px 8px 0;
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+  box-shadow: var(--tt-panel-depth);
+}
+
+.steam-OuterFrame .steam-LeftListMaxPercentage--MainPanel {
+  overflow: hidden;
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+  box-shadow: var(--tt-panel-depth);
+}
+
+.steam-OuterFrame .steam-LeftListMaxPercentage--AppDetailsTransitionGroup >
+  div > .steam-PlayBarLabel--Container + div > div {
+  box-sizing: border-box;
+  padding-block-end: calc(var(--tt-dock) + 2 * var(--tt-edge));
+  scroll-padding-block-end: calc(var(--tt-dock) + 2 * var(--tt-edge));
+}
+
+.steam-OuterFrame .steam-LeftListMaxPercentage--LeftListSizableContainer .steam-ContainerHide--Container {
+  position: fixed;
+  top: 10px;
+  left: var(--tt-main-start);
+  z-index: 40;
+  box-sizing: border-box;
+  gap: 6px;
+  width: var(--tt-search-open, var(--tt-search));
+  height: 36px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  -webkit-app-region: no-drag;
+}
+
+.steam-OuterFrame .steam-ContainerHide--SearchInput .DialogInput_Wrapper {
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-tile-depth);
+}
+
+.steam-OuterFrame .steam-ContainerHide--SearchInput .DialogInput {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: 33px 12px;
+  background-color: transparent;
+  background-position: 11px 50%;
+  background-size: 14px auto;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+  text-overflow: ellipsis;
+}
+
+.steam-OuterFrame .steam-ContainerHide--SearchInput .DialogInput::placeholder {
+  font-style: normal;
+}
+
+.steam-OuterFrame .steam-ContainerHide--SearchInput:focus-within .DialogInput_Wrapper {
+  box-shadow: inset 0 0 0 1px var(--accent, #c8f542), var(--tt-tile-depth);
+}
+
+.steam-OuterFrame .steam-ContainerHide--Container .steam-ContainerHide--AdvancedSearchContainer {
+  height: 36px;
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-tile-depth);
+  color: var(--tt-text-muted);
+}
+
+.steam-OuterFrame .steam-ContainerHide--Container .steam-ContainerHide--AdvancedSearchContainer:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-OuterFrame .steam-ContainerHide--Container .steam-ContainerHide--AdvancedSearchContainer .steam-AdvancedSearchButton {
+  width: 36px;
+  height: 36px;
+}
+
+.steam-OuterFrame .steam-ContainerHide--Container .steam-ContainerHide--AdvancedSearchContainer .steam-AdvancedSearchButton > div {
+  display: flex;
+}
+
+.steam-OuterFrame .steam-ContainerHide--Container .steam-ContainerHide--AdvancedSearchContainer .steam-AdvancedSearchButton svg {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.steam-OuterFrame .steam-ContainerHide--Container .steam-ContainerHide--AdvancedSearchContainer .steam-AdvancedSearchPane--AdvancedSearchPaneContainer::before {
+  display: none;
+}
+
+.steam-OuterFrame .steam-ContainerHide--Container .steam-ContainerHide--AdvancedSearchContainer .steam-AdvancedSearchPane {
+  top: calc(100% + 6px);
+  inset-inline-start: calc(36px - var(--tt-search-open, var(--tt-search)));
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-glass-glint), var(--tt-glass);
+  box-shadow: var(--tt-glass-shadow);
+  backdrop-filter: var(--tt-material);
+  color: var(--tt-text);
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Container {
+  padding: 20px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Header {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--FilterBucket .steam-PadForOSK--FilterBucketLabel {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Row .DialogToggle_Label {
+  color: var(--tt-text);
+}
+
+/* Steam's white for a filter label under the pointer comes from a rule of six classes. */
+.steam-AdvancedSearchPane .steam-PadForOSK--FilterArea .steam-PadForOSK--Checkbox.steam-PadForOSK--Checkbox.steam-PadForOSK--Checkbox.steam-PadForOSK--Checkbox:hover {
+  color: var(--tt-text);
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--CompatDropDown ._DialogInputContainer {
+  height: 28px;
+  border-radius: 8px;
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font-weight: 500;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--CompatDropDown ._DialogInputContainer:hover {
+  background: var(--tt-hover);
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--CompatDropDown ._DialogInputContainer .DialogDropDown_CurrentDisplay {
+  padding: 0 10px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--CompatDropDown ._DialogInputContainer .DialogDropDown_Arrow {
+  padding: 0;
+  margin-inline-end: 8px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--CompatDropDown ._DialogInputContainer .DialogDropDown_Arrow svg {
+  display: block;
+  padding: 0;
+  fill: var(--tt-text-muted);
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--FilterBucket .DialogInput_Wrapper {
+  border-radius: 8px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--FilterBucket .DialogInput_Wrapper .DialogTextInputBase {
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  line-height: 28px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Buttons {
+  gap: 6px;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Buttons button.DialogButton {
+  box-sizing: border-box;
+  flex: none;
+  width: fit-content;
+  height: 28px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Buttons .steam-PadForOSK--SaveButton.Disabled {
+  opacity: 0.45;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Buttons .steam-PadForOSK--SaveButton > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Buttons .steam-PadForOSK--SaveButton svg {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0;
+}
+
+.steam-AdvancedSearchPane .steam-PadForOSK--Buttons .steam-PadForOSK--SaveButton svg :is(polygon, polyline, path) {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.steam-OuterFrame > .steam-BottomBarContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  position: fixed;
+  left: calc(var(--tt-dock-left) + var(--tt-dock-pad) + var(--tt-nav-w) + 13px);
+  bottom: calc(var(--tt-dock-bottom) + var(--tt-dock-pad));
+  z-index: 51;
+  box-sizing: border-box;
+  width: var(--tt-tools-w);
+  height: var(--tt-dock-row);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.steam-OuterFrame > .steam-BottomBarContainer::before {
+  content: "";
+  position: absolute;
+  inset: 8px auto 8px -7px;
+  width: 1px;
+  background: var(--tt-line);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar {
+  display: grid;
+  grid-template: "downloads add friends" 100% / var(--tt-downloads) var(--tt-dock-row) var(--tt-dock-row);
+  gap: 4px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar >
+  :is(.steam-BottomBarContainer--AddGameButton, .steam-BottomBarContainer--DownloadStatus, .steam-FriendsButton) {
+  position: relative;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--tt-item-radius);
+  background: transparent;
+  box-shadow: none;
+  color: var(--tt-text-muted);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar > .steam-BottomBarContainer--DownloadStatus {
+  grid-area: downloads;
+  justify-content: flex-start;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar >
+  :is(.steam-BottomBarContainer--AddGameButton, .steam-FriendsButton) {
+  justify-content: center;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar > .steam-BottomBarContainer--AddGameButton {
+  grid-area: add;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar > .steam-FriendsButton {
+  grid-area: friends;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar >
+  :is(.steam-BottomBarContainer--AddGameButton, .steam-FriendsButton) .steam-BottomBarContainer--Text {
+  position: absolute;
+  bottom: calc(100% + var(--tt-dock-pad) + 10px);
+  left: 50%;
+  padding: 6px 10px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-tile-depth);
+  color: var(--tt-text);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  pointer-events: none;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar >
+  :is(.steam-BottomBarContainer--AddGameButton, .steam-FriendsButton):hover .steam-BottomBarContainer--Text {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar >
+  :is(.steam-BottomBarContainer--AddGameButton, .steam-BottomBarContainer--DownloadStatus, .steam-FriendsButton):hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar :is(
+  .steam-BottomBarContainer--DownloadStatus > div > div:first-child:has(> svg),
+  .steam-BottomBarContainer--AddGameButton > div:has(> svg),
+  .steam-FriendsButton > div:has(> svg)) {
+  display: flex;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  color: inherit;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar :is(
+  .steam-BottomBarContainer--DownloadStatus > div > div:first-child:has(> svg),
+  .steam-BottomBarContainer--AddGameButton > div:has(> svg),
+  .steam-FriendsButton > div:has(> svg)) > svg {
+  display: none;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar :is(
+  .steam-BottomBarContainer--DownloadStatus > div > div:first-child:has(> svg),
+  .steam-BottomBarContainer--AddGameButton > div:has(> svg),
+  .steam-FriendsButton > div:has(> svg))::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: var(--tt-dock-icon) center / contain no-repeat;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DownloadStatus {
+  --tt-dock-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m-4.5-4.5L12 15l4.5-4.5M4 15v4h16v-4'/%3E%3C/svg%3E");
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--AddGameButton {
+  --tt-dock-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+
+.steam-OuterFrame .steam-FriendsButton {
+  --tt-dock-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H10l-5 4v-4H4z'/%3E%3C/svg%3E");
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DownloadStatus > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+
+:is(.steam-OuterFrame .steam-BottomBarContainer--DownloadStatus > div > div):not(.steam-BottomBarContainer--DetailedDownloadProgress, :has(> svg)) {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--tt-text-muted);
+  font: 500 11.5px/1.22 var(--tt-body);
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar >
+  .steam-BottomBarContainer--DownloadStatus:has(.steam-BottomBarContainer--DetailedDownloadProgress) {
+  background: color-mix(in srgb, var(--surface-card, #18181b) 78%, var(--tt-raised));
+  box-shadow: inset 0 0 0 1px var(--tt-line);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar >
+  .steam-BottomBarContainer--DownloadStatus:has(.steam-BottomBarContainer--DetailedDownloadProgress):hover {
+  background: var(--tt-hover);
+  box-shadow: inset 0 0 0 1px var(--tt-line-strong);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DetailedDownloadProgress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DetailedDownloadProgress > div:first-child:not(.steam-BottomBarContainer--ProgressBarWrapper) {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: var(--radius, 6px);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DetailedDownloadProgress > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--IconBevel {
+  display: none;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--ProgressBarWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 4px;
+  min-width: 0;
+  width: auto;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--StatusLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--tt-text);
+  font: 600 11px/1.12 var(--tt-body);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--StatusLine > div:first-child {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--tt-text);
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--StatusLine > div:last-child {
+  flex: 0 0 auto;
+  min-width: 31px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--tt-tint-soft);
+  color: var(--accent, #c8f542);
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DownloadStatus .steam-BottomBarContainer--ProgressBar {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 4px;
+  min-height: 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tt-text) 14%, transparent);
+  pointer-events: none;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DownloadStatus .steam-BottomBarContainer--ProgressBar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent, #c8f542);
+  transform: scaleX(clamp(0, var(--percent, 0), 1));
+  transform-origin: left center;
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--DownloadStatus .steam-BottomBarContainer--ProgressBar::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steam-OuterFrame .steam-BottomBarContainer--DownloadStatus .steam-BottomBarContainer--ProgressBar::before {
+    transition: transform 160ms ease-out;
+  }
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls {
+  gap: 6px;
+  margin: 0 6px 0 0;
+  align-items: center;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls > * {
+  margin: 0;
+}
+
+.steam-OuterFrame .steam-TitleBarControls--Button {
+  box-sizing: border-box;
+  height: 36px;
+  min-width: 36px;
+  margin: 0;
+  padding: 0 10px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-tile-depth);
+  color: var(--tt-text-muted);
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls .steam-TitleBarControls--NotificationButtonContainer {
+  margin: 0;
+}
+
+.steam-OuterFrame .steam-TitleBarControls--Button:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-OuterFrame .steam-TitleBarControls--Button.steam-TitleBarControls--Active {
+  background: var(--tt-tint-mid);
+  color: var(--accent, #c8f542);
+}
+
+/* Steam recolours the bell and its box by rules of up to five classes. */
+.steam-OuterFrame .steam-TitleBarControls--Button.steam-TitleBarControls--Button.steam-TitleBarControls--NotificationsButton.steam-TitleBarControls--NotificationsButton:hover {
+  background: var(--tt-raised);
+}
+
+.steam-OuterFrame .steam-TitleBarControls--Button.steam-TitleBarControls--Button.steam-TitleBarControls--Button .steam-TitleBarControls--Icon.steam-TitleBarControls--Icon.steam-TitleBarControls--Icon {
+  color: inherit;
+}
+
+.steam-OuterFrame .steam-TitleBarControls--Button :is(.steam-TitleBarControls--Icon, .steam-TitleBarControls--Icon svg) {
+  width: 16px;
+  height: 16px;
+}
+
+.steam-OuterFrame .steam-TitleBarControls--GamepadUIToggle .steam-TitleBarControls--Icon {
+  position: static;
+  translate: 0 -1px;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls .steam-TitleBarControls--AccountMenu {
+  display: flex;
+  box-sizing: border-box;
+  height: 36px;
+  max-height: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px 0 5px;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-tile-depth);
+  color: var(--tt-text);
+  cursor: pointer;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls .steam-TitleBarControls--AccountMenu:hover,
+.steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls .steam-TitleBarControls--AccountMenu:focus-visible {
+  background: var(--tt-raised);
+}
+
+.steam-OuterFrame .steam-TitleBarControls--AccountMenu .avatarHolder {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  transform: none;
+}
+
+.steam-OuterFrame .steam-TitleBarControls--AccountMenu .avatarHolder img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--tt-line);
+  border-radius: calc(var(--tt-item-radius) - 4px);
+  object-fit: cover;
+}
+
+.steam-OuterFrame .steam-TitleBarControls--AccountMenu > div:not(.avatarHolder) {
+  max-width: min(12vw, 160px);
+  overflow: hidden;
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.steam-OuterFrame .steam-TitleBarControls--AccountMenu > svg {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  color: var(--tt-text-muted);
+}
+
+.steam-OuterFrame .steam-TitleBarControls--AccountMenu > svg path {
+  fill: currentColor;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--WindowControls {
+  align-self: center;
+  margin-inline-end: 6px;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--WindowControls > .TitleBar {
+  transform: translateY(-50%);
+}
+
+.steam-OuterFrame > .steam-BottomBarContainer > div:not(.steam-BottomBarContainer--BottomBar) {
+  flex: none;
+  width: 360px;
+  margin-inline-start: auto;
+}
+
+.steam-OuterFrame > .steam-BottomBarContainer > .steam-BottomBarContainer--BottomBar {
+  flex: 0 0 var(--tt-dock-row);
+}
+
+.steam-PatchNotesLink--Alert {
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-panel-depth);
+  color: var(--tt-text);
+}
+
+.steam-PatchNotesLink--Alert .steam-PatchNotesLink--ActionAlert {
+  background: transparent;
+}
+
+.steam-PatchNotesLink--Alert :is(.steam-PatchNotesLink--PrimaryMessage, .steam-PatchNotesLink--PrimaryMessage *) {
+  color: var(--tt-text);
+}
+
+.steam-PatchNotesLink--Alert .steam-PatchNotesLink--SecondaryMessage {
+  color: var(--tt-text-muted);
+}
+
+.steam-PatchNotesLink--Alert .steam-PatchNotesLink--AlertButton {
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-PatchNotesLink--Alert .steam-PatchNotesLink--AlertButton:first-child {
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--BrowserWrapper .steam-FocusNavigationRoot--URLBar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  min-height: 36px;
+  margin: 4px 8px 8px;
+  padding: 3px 12px 3px 4px;
+  border: 1px solid var(--tt-line);
+  border-radius: 999px;
+  background: var(--surface-card, #18181b);
+  -webkit-app-region: no-drag;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--URLBar .steam-URLBar--ReloadButton {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--URLBar .steam-URLBar--ReloadButton:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--URLBar .steam-URLBar--ReloadButton svg {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--URLBar > div:not(.steam-URLBar--ReloadButton) {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.steam-OuterFrame .steam-FocusNavigationRoot--URLBar > div:not(.steam-URLBar--ReloadButton) > div:last-child {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--tt-text);
+  font: 500 12px/1.4 var(--tt-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 1240px) {
+  .steam-OuterFrame:has(> .steam-ContentFrame > .steam-FocusNavigationRoot--BrowserWrapper > .steam-FocusNavigationRoot--URLBar) {
+    --tt-address-start: var(--tt-main-start);
+    --tt-address-width: clamp(240px, 25vw, 500px);
+  }
+
+  .steam-OuterFrame > .steam-FocusNavigationRoot--TopBar:has(~ .steam-ContentFrame > .steam-FocusNavigationRoot--BrowserWrapper > .steam-FocusNavigationRoot--URLBar)
+    > .steam-FocusNavigationRoot--TitleBar {
+    padding-inline-start: calc(var(--tt-address-start) + var(--tt-address-width) + 12px);
+  }
+
+  .steam-OuterFrame .steam-FocusNavigationRoot--BrowserWrapper .steam-FocusNavigationRoot--URLBar {
+    position: fixed;
+    inset: 10px auto auto var(--tt-address-start);
+    z-index: 46;
+    width: var(--tt-address-width);
+    margin: 0;
+  }
+}
+
+
+@media (max-width: 1279px) {
+  .steam-OuterFrame .steam-TitleBarControls--AccountMenu > div:not(.avatarHolder) {
+    display: none;
+  }
+
+  /* A search field squeezed towards its icon opens over its neighbours while it is in use. */
+  .steam-OuterFrame .steam-LeftListMaxPercentage--LeftListSizableContainer .steam-ContainerHide--Container:has(.steam-ContainerHide--SearchInput input:is(:focus, :not(:placeholder-shown))) {
+    --tt-search-open: max(var(--tt-search), 240px);
+    border-radius: var(--tt-item-radius);
+    background: var(--surface-strong, #09090a);
+    box-shadow: 0 0 0 6px var(--surface-strong, #09090a);
+  }
+}
+
+@media (max-width: 960px) {
+  .steam-OuterFrame:has(> .steam-FocusNavigationRoot--TopBar .steam-SuperNav) {
+    --tt-search: clamp(84px, min(round(down, 17vw, 1px), round(down, 94vw - 692px, 1px)), 150px);
+    --tt-side-w: min(var(--sidebar-width, 260px), clamp(156px, round(down, 25vw, 1px), 218px));
+  }
+
+  .steam-OuterFrame .steam-LeftListMaxPercentage--LeftListSizableContainer .steam-ContainerHide--Container:has(.steam-ContainerHide--SearchInput input:is(:focus, :not(:placeholder-shown))) {
+    --tt-search-open: max(var(--tt-search), min(240px, 100vw - 486px));
+  }
+
+  .steam-OuterFrame .steam-FocusNavigationRoot--TitleBar {
+    padding-inline-start: 182px;
+  }
+
+  .steam-OuterFrame > .steam-FocusNavigationRoot--TopBar:has(~ .steam-ContentFrame > .steam-LocalContentContainer > .steam-AppDetailsOverlayTransitionGroup--Container > .steam-LeftListMaxPercentage--LeftListSizableContainer > .steam-GameListHomeAndSearch--Container > .steam-ContainerHide--Container)
+    > .steam-FocusNavigationRoot--TitleBar {
+    padding-inline-start: calc(192px + var(--tt-search));
+  }
+
+  .steam-OuterFrame .steam-FocusNavigationRoot--RootMenuBar .steam-RootMenuButton:has(.steam-SteamButton) {
+    left: 18px;
+    font-size: 25px;
+  }
+
+  .steam-OuterFrame .steam-SuperNav > .steam-SuperNav--Arrow {
+    left: 94px;
+  }
+
+  .steam-OuterFrame .steam-SuperNav > .steam-SuperNav--Arrow:nth-child(2) {
+    left: 136px;
+  }
+
+  .steam-OuterFrame .steam-LeftListMaxPercentage--LeftListSizableContainer .steam-ContainerHide--Container {
+    left: 178px;
+  }
+
+  .steam-OuterFrame .steam-FocusNavigationRoot--RootMenuBar {
+    min-width: 0;
+    padding-inline: 0;
+  }
+
+  .steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls .steam-TitleBarControls--AccountMenu {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+}
+
+@media (max-width: 700px) {
+  .steam-OuterFrame:has(> .steam-FocusNavigationRoot--TopBar .steam-SuperNav) {
+    --tt-downloads: 82px;
+  }
+
+  .steam-OuterFrame .steam-FocusNavigationRoot--TitleBarControls .steam-TitleBarControls--Button {
+    min-width: 30px;
+    padding-inline: 6px;
+  }
+}

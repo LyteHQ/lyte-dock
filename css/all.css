@@ -1,0 +1,688 @@
+@import "fonts.css";
+
+:root {
+  --tt-window: "all";
+  --tt-line: rgba(255, 255, 255, 0.08);
+  --tt-line-strong: rgba(255, 255, 255, 0.2);
+  --tt-raised: var(--surface-raised, #222227);
+  --tt-hover: color-mix(in srgb, #ffffff 7%, var(--surface-raised, #222227));
+  --tt-tint-soft: color-mix(in srgb, var(--accent, #c8f542) 10%, transparent);
+  --tt-tint-mid: color-mix(in srgb, var(--accent, #c8f542) 18%, transparent);
+  --tt-text: var(--text, #ededee);
+  --tt-text-muted: var(--text-muted, #9b9ba2);
+  --tt-ink: var(--accent-ink, #0c0f02);
+  --tt-rare: #d5af44;
+  --tt-accent-hover: color-mix(in srgb, var(--accent, #c8f542) 92%, #fff);
+  --tt-body: Inter, system-ui, sans-serif;
+  --tt-display: "Inter Tight", Inter, system-ui, sans-serif;
+  --tt-card-radius: calc(var(--radius, 6px) + 8px);
+  --tt-item-radius: calc(var(--radius, 6px) + 4px);
+  --tt-slant: -11.3deg;
+  --tt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tt-glass: color-mix(in srgb, var(--surface-strong, #09090a) 66%, transparent);
+  --tt-glass-glint: linear-gradient(165deg, rgba(255, 255, 255, 0.085), transparent 65%);
+  --tt-material: blur(18px) saturate(150%);
+  --tt-glass-edge: rgba(255, 255, 255, 0.07);
+  --tt-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --tt-glass-shadow: var(--tt-glass-rim), 0 12px 32px -14px rgba(0, 0, 0, 0.8);
+  --tt-panel-depth: 0 18px 40px -18px rgba(0, 0, 0, 0.85), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --tt-float-gap: 6px;
+}
+
+html[data-theme-glass="off"] {
+  --tt-glass: var(--surface-strong, #09090a);
+  --tt-glass-glint: none;
+  --tt-material: none;
+}
+
+html[data-theme-glass="strong"] {
+  --tt-glass: color-mix(in srgb, var(--surface-strong, #09090a) 52%, transparent);
+  --tt-material: blur(26px) saturate(170%);
+}
+
+.LowPerfMode {
+  --tt-material: none;
+}
+
+html[data-theme-border-strength="none"] {
+  --tt-line: transparent;
+  --tt-line-strong: transparent;
+  --tt-glass-edge: transparent;
+}
+
+html[data-theme-border-strength="accent"] {
+  --tt-line: color-mix(in srgb, var(--accent, #c8f542) 22%, transparent);
+  --tt-line-strong: color-mix(in srgb, var(--accent, #c8f542) 48%, transparent);
+  --tt-glass-edge: var(--tt-line);
+}
+
+/* Steam's newer parts, in its own windows and in the web pages, take colours, corners and typeface from these scales. */
+html:root {
+  --font-family: var(--tt-body);
+  --radius-sm: var(--radius, 6px);
+  --radius-md: 8px;
+  --radius-lg: var(--tt-card-radius);
+  --control-radius: 8px;
+  --color-greyneutral-1: var(--surface-strong, #09090a);
+  --color-greyneutral-2: var(--surface, #111113);
+  --color-greyneutral-3: var(--surface, #111113);
+  --color-greyneutral-4: var(--surface-card, #18181b);
+  --color-greyneutral-5: var(--surface-card, #18181b);
+  --color-greyneutral-6: var(--tt-raised);
+  --color-greyneutral-7: var(--tt-raised);
+  --color-greyneutral-8: var(--tt-raised);
+  --color-greyneutral-9: var(--tt-hover);
+  --color-greyneutral-10: color-mix(in srgb, var(--tt-text) 22%, transparent);
+  --color-greyneutral-11: var(--tt-text-muted);
+  --color-greyneutral-12: var(--tt-text);
+  --color-blue-1: var(--surface-card, #18181b);
+  --color-blue-2: var(--surface-card, #18181b);
+  --color-blue-3: var(--surface-card, #18181b);
+  --color-blue-4: var(--tt-tint-soft);
+  --color-blue-5: var(--tt-tint-soft);
+  --color-blue-6: var(--tt-tint-mid);
+  --color-blue-7: var(--tt-tint-mid);
+  --color-blue-8: var(--accent, #c8f542);
+  --color-blue-9: var(--tt-accent-hover);
+  --color-blue-10: var(--tt-accent-hover);
+  --color-blue-11: var(--tt-text);
+  --color-blue-12: var(--tt-text);
+  --color-storegreen-4: var(--tt-tint-mid);
+  --color-storegreen-5: var(--accent, #c8f542);
+  --color-storegreen-6: var(--accent, #c8f542);
+  --color-storegreen-7: var(--accent, #c8f542);
+  --color-storegreen-8: var(--accent, #c8f542);
+  --color-storegreen-9: var(--tt-accent-hover);
+  --color-storegreen-10: var(--tt-accent-hover);
+  --color-text-light-title: var(--tt-text);
+  --color-text-light-subtitle: var(--tt-text);
+  --color-text-light-body: var(--tt-text-muted);
+  --color-text-light-description: var(--tt-text-muted);
+  --color-text-light-note: color-mix(in srgb, var(--tt-text-muted) 70%, transparent);
+  --color-accent-contrast: var(--tt-ink);
+}
+
+body {
+  font-family: var(--tt-body);
+  font-optical-sizing: auto;
+}
+
+button, input, select, textarea {
+  font-family: var(--tt-body);
+}
+
+h1, h2, h3 {
+  font-family: var(--tt-display);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Dialogs, in Steam's windows and in the web pages. */
+.ModalPosition_Content {
+  overflow: hidden;
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+}
+
+.ModalPosition_Content > div.ModalPosition_TopBar {
+  display: none;
+}
+
+.DialogContent,
+.DialogContentTransition {
+  background: var(--surface-card, #18181b);
+}
+
+.DialogContent .DialogHeader {
+  margin-bottom: 8px;
+  color: var(--tt-text);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.DialogContent .DialogBodyText {
+  color: var(--tt-text-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+.DialogContent .DialogLabel,
+.DialogContent .DialogLabelStrong {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.DialogContent .DialogFooter .DialogTwoColLayout.DialogTwoColLayout {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.DialogContent .DialogFooter .DialogTwoColLayout.DialogTwoColLayout > .DialogButton {
+  flex: none;
+  width: auto;
+  min-width: 120px;
+  height: 36px;
+  padding: 0 16px;
+  line-height: 36px;
+}
+
+.DialogContent .DialogTextInputBase {
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.DialogContent .DialogTextInputBase:focus {
+  box-shadow: inset 0 0 0 1px var(--accent, #c8f542);
+}
+
+.DialogContent input.DialogInput {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  font-size: 13px;
+  line-height: 36px;
+}
+
+:is(.DialogBody, [popover]) input[type="radio"] {
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--tt-raised);
+  box-shadow: inset 0 0 0 1px var(--tt-line-strong);
+}
+
+:is(.DialogBody, [popover]) input[type="radio"]:checked {
+  background: var(--tt-ink);
+  box-shadow: inset 0 0 0 4px var(--accent, #c8f542);
+}
+
+.ModalPosition_Content > div.ModalPosition_Dismiss {
+  inset: 12px 12px auto auto;
+}
+
+.ModalPosition_Dismiss .closeButton {
+  --dialog-dismiss-icon-stroke: var(--tt-text-muted);
+
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 7px;
+  border-radius: 8px;
+}
+
+.ModalPosition_Dismiss .closeButton:hover {
+  --dialog-dismiss-icon-stroke: var(--tt-text);
+
+  background: var(--tt-hover);
+}
+
+.ModalPosition_Dismiss .closeButton svg {
+  display: block;
+}
+
+/* Menus, dialogs and hints of the older web pages. */
+.popup_block_new.popup_block_new,
+.popup_block.popup_block {
+  border-radius: var(--tt-card-radius);
+  box-shadow: none;
+}
+
+:root .popup_block_new.popup_block_new .popup_body.popup_body,
+.popup_block > .shadow_content.shadow_content {
+  width: auto;
+  padding: 4px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+  box-shadow: var(--tt-panel-depth);
+}
+
+.popup_menu.popup_menu .popup_menu_item,
+.popup_block.popup_block .shadow_content .option {
+  height: auto;
+  padding: 0 10px;
+  border-radius: var(--tt-item-radius);
+  background: none;
+  color: var(--tt-text);
+  font: 500 13px/32px var(--tt-body);
+}
+
+.popup_menu.popup_menu .popup_menu_item:is(:hover, .focus),
+.popup_block.popup_block .shadow_content .option:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.popup_menu.popup_menu .hr {
+  margin: 4px 10px;
+  background: var(--tt-line);
+}
+
+.popup_menu.popup_menu > div:not([class]) {
+  padding: 0 10px;
+  color: var(--tt-text-muted);
+  font: 400 13px/26px var(--tt-body);
+}
+
+#NamePopupAliases > p {
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text);
+  font: 500 13px/32px var(--tt-body);
+}
+
+[popover].Panel {
+  --popover-background: var(--surface-strong, #09090a);
+  --popover-shadow: var(--tt-panel-depth);
+
+  margin-top: var(--tt-float-gap);
+  padding: 4px;
+  overflow: hidden auto;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+}
+
+[popover].Panel:empty {
+  visibility: hidden;
+}
+
+[popover].Panel > button,
+[popover].Panel > div:not([class*=" "]) > :is(a, span, button) {
+  padding: 0 10px;
+  border-radius: var(--tt-item-radius);
+  color: var(--tt-text);
+  font: 500 13px/32px var(--tt-body);
+}
+
+[popover].Panel > button:hover,
+[popover].Panel > div:not([class*=" "]) > :is(a, span, button):hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+/* The lists of the newer web pages' dropdowns; Steam's own windows have names for them (menus.css). */
+html.responsive .DialogMenuPosition {
+  overflow: visible;
+}
+
+html.responsive .DialogMenuPosition > ._DialogInputContainer._DialogInputContainer {
+  box-sizing: border-box;
+  max-height: calc(100% - 2 * var(--tt-float-gap));
+  margin: var(--tt-float-gap) 0;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+  box-shadow: var(--tt-panel-depth);
+}
+
+html.responsive .DialogMenuPosition > ._DialogInputContainer > * {
+  padding: 7px 10px;
+  border-radius: var(--tt-item-radius);
+  color: var(--tt-text);
+  font: 500 13px/18px var(--tt-body);
+}
+
+html.responsive .DialogMenuPosition > ._DialogInputContainer > :is(:hover, :focus) {
+  background: var(--tt-raised);
+}
+
+html.responsive .DialogMenuPosition > ._DialogInputContainer > [aria-selected="true"] {
+  background: var(--tt-tint-soft);
+}
+
+:is(.popup_block, .miniprofile_hover) .shadow_ul,
+:is(.popup_block, .miniprofile_hover) .shadow_top,
+:is(.popup_block, .miniprofile_hover) .shadow_ur,
+:is(.popup_block, .miniprofile_hover) .shadow_left,
+:is(.popup_block, .miniprofile_hover) .shadow_right,
+:is(.popup_block, .miniprofile_hover) .shadow_bl,
+:is(.popup_block, .miniprofile_hover) .shadow_bottom,
+:is(.popup_block, .miniprofile_hover) .shadow_br {
+  display: none;
+}
+
+/* The card beside a name on web pages: the friend's own background stays, as in the friends list. */
+.miniprofile_hover .miniprofile_hover_inner {
+  overflow: hidden;
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+  box-shadow: var(--tt-panel-depth);
+}
+
+.miniprofile_hover .playersection_avatar {
+  border: 0;
+  border-bottom: 2px solid;
+  border-radius: var(--radius, 6px);
+}
+
+.miniprofile_hover .playersection_avatar img {
+  border-radius: inherit;
+}
+
+.miniprofile_hover .playersection_avatar.border_color_online {
+  border-color: var(--online, #57b9e6);
+}
+
+.miniprofile_hover .playersection_avatar.border_color_in-game {
+  border-color: var(--accent, #c8f542);
+}
+
+.miniprofile_hover .playersection_avatar.border_color_offline {
+  border-color: transparent;
+}
+
+.miniprofile_hover .player_content .persona.persona {
+  color: var(--tt-text);
+  font: 700 18px/24px var(--tt-display);
+}
+
+.miniprofile_hover :is(.player_content > span:not(.persona), .secondaryname, .game_state, .rich_presence, .description .xp) {
+  color: var(--tt-text-muted);
+  font: 400 12px/16px var(--tt-body);
+}
+
+.miniprofile_hover .miniprofile_game_name.miniprofile_game_name {
+  color: var(--accent, #c8f542);
+  font: 600 13px/18px var(--tt-body);
+}
+
+.miniprofile_hover .game_logo {
+  border-radius: 4px;
+}
+
+.miniprofile_hover .description .name {
+  color: var(--tt-text);
+  font: 600 13px/18px var(--tt-body);
+}
+
+.cookiepreferences_popup .cookiepreferences_popup_content {
+  padding: 18px;
+  border: 1px solid var(--tt-line);
+  border-image: none;
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: var(--tt-panel-depth);
+}
+
+.cookiepreferences_popup .popupTextTitle {
+  color: var(--tt-text-muted);
+  font: 400 13px/19px var(--tt-body);
+}
+
+.cookiepreferences_popup .replyButton {
+  margin-bottom: 8px;
+  border-radius: var(--tt-item-radius);
+}
+
+.cookiepreferences_popup .replyButton > span {
+  border-radius: inherit;
+  font: 600 13px/36px var(--tt-body);
+}
+
+.cookiepreferences_popup .btn_grey_steamui > span {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.newmodal_background {
+  background: var(--surface-strong, #09090a);
+}
+
+.newmodal.newmodal {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+  color: var(--tt-text-muted);
+  font-family: var(--tt-body);
+}
+
+.newmodal > .modal_top_bar {
+  display: none;
+}
+
+.newmodal .newmodal_header .title_text {
+  padding: 18px 56px 0 20px;
+  color: var(--tt-text);
+  font: 700 18px/24px var(--tt-display);
+}
+
+.newmodal .newmodal_header .subtitle_text {
+  padding: 4px 56px 0 20px;
+  color: var(--tt-text-muted);
+  font: 400 13px/19px var(--tt-body);
+}
+
+.newmodal .newmodal_close.newmodal_close {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 8px;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  filter: grayscale(1);
+}
+
+.newmodal .newmodal_close.newmodal_close:hover {
+  background-color: var(--tt-hover);
+}
+
+.newmodal .newmodal_content.newmodal_content {
+  padding: 14px 20px 20px;
+}
+
+.newmodal .newmodal_content.newmodal_content,
+.newmodal .newmodal_content.newmodal_content p,
+.newmodal .newmodal_prompt_description {
+  color: var(--tt-text-muted);
+  font: 400 14px/21px var(--tt-body);
+}
+
+.newmodal .newmodal_buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.newmodal .newmodal_buttons.newmodal_buttons .btn_medium {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+}
+
+.newmodal .newmodal_buttons.newmodal_buttons .btn_medium > span {
+  padding: 0 16px;
+  border-radius: 10px;
+  font: 600 13px/36px var(--tt-body);
+}
+
+.newmodal .newmodal_buttons.newmodal_buttons .btn_green_steamui,
+.newmodal .newmodal_buttons.newmodal_buttons .btn_green_white_innerfade {
+  background: var(--accent, #c8f542);
+}
+
+.newmodal .newmodal_buttons.newmodal_buttons :is(.btn_green_steamui, .btn_green_white_innerfade) > span {
+  background: none;
+  color: var(--tt-ink);
+}
+
+.newmodal .newmodal_buttons.newmodal_buttons :is(.btn_grey_steamui, .btn_blue_steamui) > span {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.newmodal .newmodal_buttons.newmodal_buttons :is(.btn_grey_steamui, .btn_blue_steamui):not(.btn_disabled):not(:disabled):not(.btn_active):not(.active):hover > span {
+  background: var(--tt-hover);
+}
+
+.newmodal .gray_bevel.gray_bevel {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.newmodal .gray_bevel.gray_bevel :is(input[type="text"], textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font: 400 13px/34px var(--tt-body);
+}
+
+.newmodal .gray_bevel.gray_bevel input[type="text"] {
+  height: 36px;
+}
+
+.newmodal .gray_bevel.gray_bevel textarea {
+  padding: 10px 12px;
+  line-height: 19px;
+}
+
+.newmodal .gray_bevel.gray_bevel :is(input[type="text"], textarea):focus {
+  border-color: var(--accent, #c8f542);
+  outline: none;
+}
+
+.community_tooltip:is(.community_tooltip, .store_tooltip),
+.store_tooltip:is(.community_tooltip, .store_tooltip) {
+  border: 1px solid var(--tt-line);
+  border-radius: 8px;
+  background: var(--surface-strong, #09090a);
+  box-shadow: var(--tt-panel-depth);
+  color: var(--tt-text);
+  font: 500 12px/17px var(--tt-body);
+}
+
+.community_tooltip:not(.reaction_award_hover),
+.store_tooltip:not(.reaction_award_hover) {
+  padding: 7px 10px;
+}
+
+.emoticon_popup.emoticon_popup {
+  padding: 6px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+  box-shadow: var(--tt-panel-depth);
+}
+
+.emoticon_popup .emoticon_popup_content .emoticon_option {
+  border-radius: 8px;
+}
+
+.emoticon_popup .emoticon_popup_content .emoticon_option:hover {
+  background: var(--tt-raised);
+}
+
+::selection {
+  background: var(--accent, #c8f542);
+  color: var(--accent-ink, #0c0f02);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent, #c8f542);
+  outline-offset: 2px;
+}
+
+/* A row that scrolls fades out only on the side where more follows. */
+@property --tt-strip-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tt-strip-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes tt-strip {
+  0% {
+    --tt-strip-start: 0px;
+    --tt-strip-end: 56px;
+  }
+
+  6%,
+  94% {
+    --tt-strip-start: 56px;
+    --tt-strip-end: 56px;
+  }
+
+  100% {
+    --tt-strip-start: 56px;
+    --tt-strip-end: 0px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius, 6px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme-scrollbar="accent"] ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent, #c8f542) 45%, transparent);
+}
+
+html[data-theme-scrollbar="accent"] ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent, #c8f542) 72%, transparent);
+}
+
+html[data-theme-scrollbar="hidden"] ::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+html[data-theme-window-labels="true"]::after {
+  content: var(--tt-window);
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2147483647;
+  padding: 2px 8px;
+  border-radius: var(--radius, 6px);
+  background: var(--surface-card, #18181b);
+  border: 1px solid var(--tt-line-strong);
+  color: var(--tt-text);
+  font: 700 11px/16px sans-serif;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}

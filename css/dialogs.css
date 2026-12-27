@@ -1,0 +1,241 @@
+:root { --tt-window: "dialogs"; }
+
+body.ModalDialogBody {
+  background: var(--surface, #111113);
+  color: var(--tt-text);
+}
+
+.steam-DialogContent:has(.steam-DialogButtonRow),
+.steam-AppProperties {
+  background: var(--tt-glass-glint), var(--tt-glass);
+  backdrop-filter: var(--tt-material);
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  box-shadow: var(--tt-glass-shadow);
+}
+
+.steam-DialogButtonRow {
+  border-top: 1px solid var(--tt-line);
+  padding-top: 12px;
+}
+
+.steam-AppProperties .steam-ResponsivePageList--PagedSettingsDialog_PageListColumn {
+  flex: none;
+  width: 196px;
+}
+
+.steam-AppProperties .DialogBody {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+}
+
+.steam-AppProperties .DialogBody a {
+  color: var(--tt-text-muted);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.steam-AppProperties .DialogBody a:hover {
+  color: var(--tt-text);
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--Detail {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--SectionTopLine {
+  border-top-color: var(--tt-line);
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--SectionTopLine.steam-SecondaryText--NoPadding {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.steam-AppProperties .DialogBody :is(.steam-SecondaryText--BrowseDiskRow, .steam-SecondaryText--BetaAccessCodeRow) {
+  align-items: center;
+  margin-block-end: 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BlueHighlight {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-AppProperties.steam-AppProperties button.DialogButton.steam-SecondaryText--SettingsDialogButton {
+  margin: 0;
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-AppProperties.steam-AppProperties button.DialogButton.steam-SecondaryText--SettingsDialogButton:enabled:hover {
+  background: var(--tt-hover);
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetaAccessCodeRow button.steam-SecondaryText--CheckButton {
+  margin-inline-start: 6px;
+  padding: 8px 14px;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BuildInfo {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.steam-AppProperties .DialogBody > :is(.steam-SecondaryText--BetaLabel, .steam-SecondaryText--SteamInputStatus) {
+  margin: 12px 0 6px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--SteamInputStatusGrid {
+  grid-auto-rows: 24px;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-AppProperties .steam-AssetWrapper--ButtonWrapper {
+  gap: 6px;
+}
+
+.steam-AppProperties .steam-AssetWrapper--Artwork {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* The table scrolls: its gutter is kept so the header columns sit over the row columns. */
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetaHeaderRow {
+  margin: 12px 0 0;
+  padding: 6px 11px 6px 5px;
+  background: none;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetaHeaderRow .steam-SecondaryText--BetaName {
+  color: inherit;
+  font-size: inherit;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetasTable {
+  scrollbar-gutter: stable;
+  padding: 4px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetasTable .steam-SecondaryText--BetaRow.Panel {
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  background: transparent;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetasTable .steam-SecondaryText--BetaRow.Panel:hover {
+  background: var(--tt-hover);
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetasTable .steam-SecondaryText--BetaRow.Panel.steam-SecondaryText--Selected {
+  background: var(--tt-tint-soft);
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetasTable .steam-SecondaryText--BetaRow .steam-SecondaryText--BetaRadioButton.Panel,
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetaHeaderRow .steam-SecondaryText--BetaRadioButton {
+  width: 36px;
+  border-left: 0;
+}
+
+.steam-AppProperties .DialogBody .steam-SecondaryText--BetaName .steam-SecondaryText--NameText {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-AppProperties .DialogBody :is(.steam-SecondaryText--DescText, .steam-SecondaryText--BetaLastUpdated) {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The settings of "Was ist neu?" on the home page: Steam builds this window without the usual dialog content, so it gets the dialog look here. */
+.steam-Class-0x7hl6--WhatsNewSettingsContent {
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text-muted);
+}
+
+.steam-Class-0x7hl6--WhatsNewSettingsContent .DialogHeader {
+  color: var(--tt-text);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.steam-Class-0x7hl6--WhatsNewSettingsContent .DialogLabel.DialogLabel:not(.steam-Class-0x7hl6--DialogLabelSoft) {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.steam-Class-0x7hl6--WhatsNewSettingsContent .DialogLabel.steam-Class-0x7hl6--DialogLabelSoft,
+.steam-Class-0x7hl6--WhatsNewSettingsContent ._DialogInputContainer .steam-Class-0x7hl6--DialogLabelSoft {
+  color: var(--tt-text-muted);
+  font-weight: 400;
+}
+
+.steam-Class-0x7hl6--WhatsNewSettingsContent ._DialogInputContainer {
+  border-radius: var(--tt-item-radius, 10px);
+  background: var(--tt-raised);
+  box-shadow: none;
+  color: var(--tt-text);
+}
+
+.steam-Class-0x7hl6--WhatsNewSettingsContent :is(.DialogToggle_Label, .DialogToggle_Label span) {
+  color: var(--tt-text);
+}
+
+.steam-Class-0x7hl6--WhatsNewSettingsContent .DialogToggle_Description {
+  color: var(--tt-text-muted);
+}
+
+/* The two lists of chosen games are empty until a game is chosen in its menu: an empty place, dashed like the tile for a new category. */
+.steam-Class-0x7hl6--WhatsNewSettingsContent ._DialogInputContainer.steam-Class-0x7hl6--WhatsNewPriorityContainer {
+  border: 1px dashed color-mix(in srgb, var(--tt-text-muted) 45%, transparent);
+  background: transparent;
+}
+
+/* Steam's older switch: raised and muted when off, lime with a light knob when on; the knob is larger than the rail. */
+.steam-Off--Toggle .steam-Highlight--ToggleRail {
+  background-color: var(--tt-raised);
+  box-shadow: inset 0 0 0 1px var(--tt-line);
+}
+
+.steam-Off--Toggle .steam-Highlight--ToggleRail.steam-ToggleRail--Highlight {
+  background-color: var(--accent, #c8f542);
+  box-shadow: none;
+}
+
+.steam-Off--Toggle .steam-Highlight--ToggleSwitch.steam-Toggle--Off {
+  background-color: var(--tt-text-muted);
+}
+
+.steam-Off--Toggle:not(.steam-Off--Disabled):hover .steam-Highlight--ToggleSwitch.steam-Toggle--Off {
+  background-color: var(--tt-text);
+}
+
+.steam-Off--Toggle .steam-Highlight--ToggleSwitch.steam-Highlight--On {
+  background: var(--tt-text);
+}

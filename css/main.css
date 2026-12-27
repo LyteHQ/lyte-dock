@@ -1,0 +1,147 @@
+:root {
+  --tt-window: "main";
+  --tt-game-gutter: clamp(8px, 1.2vw, 18px);
+}
+
+.steam-OuterFrame {
+  background: var(--surface-strong, #09090a);
+}
+
+.steam-OuterFrame > .steam-FocusNavigationRoot--TopBar + div >
+  :is(.HighPerfMode, .LowPerfMode) > div:first-child:empty {
+  background: var(--surface-strong, #09090a);
+}
+
+.steam-FocusNavigationRoot--TopBar {
+  background: var(--surface-strong, #09090a);
+  border-bottom: 1px solid var(--tt-line);
+}
+
+.steam-FocusNavigationRoot--TitleBar,
+.steam-SuperNavBar {
+  background: transparent;
+}
+
+.steam-RootMenuButton,
+.steam-SteamButton {
+  border-radius: var(--radius, 6px);
+  color: var(--tt-text-muted);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.steam-RootMenuButton:hover,
+.steam-SteamButton:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+/*SHELL*/
+
+.steam-AnnouncementsButton,
+.steam-NotificationsButton,
+.steam-BranchBar--AccountMenu {
+  background: var(--surface-card, #18181b);
+  border-radius: var(--radius, 6px);
+  color: var(--tt-text-muted);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.steam-AnnouncementsButton:hover,
+.steam-NotificationsButton:hover,
+.steam-BranchBar--AccountMenu:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+.steam-BranchBar--Button.steam-BranchBar--Active {
+  background: var(--tt-tint-mid);
+  color: var(--tt-text);
+}
+
+.steam-SuperNav--MenuButton {
+  color: var(--tt-text-muted);
+}
+
+.steam-SuperNav .steam-SuperNavMenu.steam-SuperNav--Selected .steam-SuperNav--MenuButton {
+  color: var(--accent, #c8f542);
+}
+
+.steam-SuperNav .steam-SuperNavMenu.steam-SuperNav--Selected .steam-SuperNav--MenuButton::after {
+  background: var(--accent, #c8f542);
+}
+
+html[data-theme-density="compact"] .steam-SuperNav { font-size: 12px; }
+html[data-theme-density="regular"] .steam-SuperNav { font-size: 14px; }
+html[data-theme-density="roomy"] .steam-SuperNav { font-size: 16px; }
+
+.steam-LeftListMaxPercentage--LeftListSizableContainer {
+  min-width: var(--sidebar-width, 260px);
+  background: var(--surface-strong, #09090a);
+  border-right: 1px solid var(--tt-line);
+}
+
+.steam-GameListHomeAndSearch--Container,
+.steam-HomeBox,
+.steam-ViewFiltersBar--Bar {
+  background: transparent;
+}
+
+.steam-SearchFilterInput--Container {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background-color: var(--tt-raised);
+}
+
+.steam-SearchFilterInput--Container .steam-SearchFilterInput--SearchInput .DialogTextInputBase:hover {
+  background-color: var(--tt-hover);
+}
+
+.steam-SearchFilterInput--Container:focus-within {
+  border-color: var(--accent, #c8f542);
+}
+
+.steam-SectionHeader--LabelText {
+  color: var(--tt-text-muted);
+}
+
+.steam-HeaderPageControls--Name {
+  color: var(--tt-text);
+  --tt-family: var(--tt-display);
+  font-weight: 700;
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup,
+.steam-LibraryHome--Container {
+  background: var(--surface, #111113);
+}
+
+.steam-LeftListMaxPercentage--AppDetailsTransitionGroup > div > .steam-PlayBarLabel--Container + div > div {
+  background: var(--surface, #111113);
+}
+
+/*GAME*/
+
+:root .steam-AppGameInfoContainer {
+  background: var(--surface-card, #18181b);
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+}
+
+.steam-AppActionButton {
+  border-radius: var(--radius, 6px);
+}
+
+.steam-UpdateDownloadProgress {
+  accent-color: var(--accent, #c8f542);
+}
+
+.steam-HeaderDownloadContainer .steam-HeaderAppPortraitContainer
+  .steam-HeaderDownloadProgressBarBackground .steam-HeaderDownloadProgressBar {
+  background-color: var(--accent, #c8f542);
+}
+
+.steam-BottomBarContainer--BottomBar {
+  background-color: var(--surface-strong, #09090a);
+  border-top: 1px solid var(--tt-line);
+}
+

@@ -1,0 +1,1180 @@
+:root { --tt-window: "friends"; }
+
+html.friendsui-container,
+body.popup_chat_frame,
+.friendlist,
+.friendListHeaderContainer,
+.FriendsListContent,
+.friendlist .friendlistListContainer,
+.friendListFooter {
+  background: var(--surface-strong, #09090a) !important;
+  box-shadow: none !important;
+  color: var(--tt-text);
+}
+
+.multiChatDialog,
+.ChatTabs.titleBarContainer,
+.chatRoomGroupNavFooter {
+  background: var(--surface-strong, #09090a) !important;
+  box-shadow: none !important;
+  color: var(--tt-text);
+}
+
+.friendsui-container .title-area-highlight,
+.friendListHeaderContainer .currentUserContainer .statusHeaderGlow,
+.singleWindowFocusBar,
+.steam-narrowWidth--FriendListInsetShadowTop,
+.steam-narrowWidth--FriendListInsetShadowBottom,
+.chatWindow .chatHeaderGradient {
+  display: none !important;
+}
+
+.friendsui-container .TitleBar.title-area .title-bar-actions {
+  align-self: flex-start;
+  gap: 2px;
+  max-height: none;
+  margin: 6px 6px 0 0;
+}
+
+.friendsui-container .title-bar-actions .title-area-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.friendsui-container .title-bar-actions .title-area-icon:not(.closeButton):hover {
+  background: var(--tt-hover);
+}
+
+.friendsui-container .title-bar-actions .title-area-icon svg :is(rect, line, polyline) {
+  stroke: var(--tt-text-muted);
+}
+
+.friendsui-container .title-bar-actions .title-area-icon:hover svg :is(rect, line, polyline) {
+  stroke: var(--tt-text);
+}
+
+.friendListHeaderContainer .currentUserContainer {
+  padding: 0;
+  border: 0;
+}
+
+.currentUserContainer .AvatarAndUser {
+  align-items: center;
+  padding: 12px 6px 12px 12px;
+}
+
+.currentUserContainer .currentUserAvatar,
+.currentUserContainer .currentUserAvatar .avatarHolder.Medium,
+.currentUserContainer .currentUserAvatar .avatarFrame {
+  width: 40px;
+  height: 40px;
+}
+
+.currentUserContainer .labelHolder.labelHolder {
+  margin: 0 0 0 12px;
+}
+
+/* The name stops short of the window buttons that share its line. */
+.friendListHeaderContainer .currentUserContainer .steam-EllipsisName--statusAndName {
+  align-items: center;
+  height: 20px;
+  margin: 0 96px 0 0;
+}
+
+.friendListHeaderContainer .currentUserContainer .steam-EllipsisName--richPresenceContainer {
+  margin: 0;
+}
+
+.friendListHeaderContainer .currentUserContainer .steam-EllipsisName--playerName {
+  color: var(--tt-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.friendListHeaderContainer .currentUserContainer .labelHolder .ContextMenuButton {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 2px;
+  padding: 0;
+  border-radius: var(--radius, 6px);
+  opacity: 1;
+}
+
+.friendListHeaderContainer .currentUserContainer .labelHolder .ContextMenuButton:hover {
+  background: var(--tt-hover);
+}
+
+.friendListHeaderContainer .currentUserContainer .labelHolder .ContextMenuButton .SVGIcon_DownArrowContextMenu {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  fill: var(--tt-text-muted);
+}
+
+.friendListHeaderContainer .currentUserContainer .labelHolder .ContextMenuButton:hover .SVGIcon_DownArrowContextMenu {
+  fill: var(--tt-text);
+}
+
+.friendListHeaderContainer .currentUserContainer .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.friendListHeaderContainer .currentUserContainer .ingame .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel {
+  color: var(--accent, #c8f542);
+}
+
+.friendListHeaderContainer .quickAccessFriends:not(.emptyQuickAccess) {
+  box-sizing: border-box;
+  gap: 6px;
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  padding: 8px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+}
+
+.quickAccessFriends .dropTargetBox.dropTargetBox {
+  margin: 0;
+  border-color: color-mix(in srgb, var(--tt-text-muted) 60%, transparent);
+  border-radius: var(--tt-card-radius);
+}
+
+.quickAccessFriends .favoriteElement {
+  height: auto;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  transition: background-color 0.14s ease;
+}
+
+.quickAccessFriends .favoriteElement:hover {
+  background: var(--tt-raised);
+}
+
+.quickAccessFriends .friend.quickAccessFriend {
+  width: 48px;
+  margin: 0;
+}
+
+/* Avatars in this window sit on whole pixels: Steam's 86 % scaling is replaced by fixed sizes. */
+.quickAccessFriends .friend.quickAccessFriend .avatarHolder.avatarHolder {
+  position: relative;
+  margin: 4px 4px 2px;
+  transform: none;
+}
+
+.friend.quickAccessFriend .avatarHolder .avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.quickAccessFriends .friend.quickAccessFriend .playerNameQuickAccessContainer {
+  width: 48px;
+  line-height: 14px;
+}
+
+.quickAccessFriends .friend.quickAccessFriend .playerNameQuickAccessContainer .playerName {
+  width: 44px;
+  margin: 0 auto;
+  color: var(--tt-text);
+  font-size: 11px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  mask: none;
+}
+
+.quickAccessFriends .friend.quickAccessFriend.offline .playerNameQuickAccessContainer .playerName {
+  color: var(--tt-text-muted);
+}
+
+.socialTabContainer .friendTab.socialListTab {
+  height: 36px;
+  margin: 6px 6px 0;
+  padding: 0 0 0 1px;
+  background: none;
+  box-shadow: none;
+  color: var(--tt-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.socialTabContainer .friendTab .tabLabel,
+.FriendsListChatSection .chatSectionTitle .groupChatSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 16px;
+}
+
+.socialTabContainer .friendTab .tabLabel::before,
+.FriendsListChatSection .chatSectionTitle .groupChatSectionTitle::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--accent, #c8f542);
+  transform: skewX(var(--tt-slant));
+}
+
+.friendsTabButtonsContainer.friendsTabButtonsContainer {
+  align-items: center;
+  gap: 6px;
+  padding-inline: 12px 0;
+}
+
+.friendsTabButtonsContainer .TabSearchButton {
+  align-items: center;
+  height: 28px;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+}
+
+.friendsTabButtonsContainer :is(.searchIconButton, .addFriendButton),
+.FriendsListChatSection .chatSectionTitle :is(.ToggleGroupChatList, .createChatRoomButton) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 8px;
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text-muted);
+  transition: background-color 0.14s ease;
+}
+
+.friendsTabButtonsContainer :is(.searchIconButton, .addFriendButton):hover,
+.FriendsListChatSection .chatSectionTitle :is(.ToggleGroupChatList, .createChatRoomButton):hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.friendsTabButtonsContainer.friendsTabButtonsContainer .addFriendButton svg :is(.friendHead, .friendBody, .plusCircle) {
+  color: inherit;
+}
+
+.friendsTabButtonsContainer .searchIconButton.searchIconButton .ColorSelector {
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.FriendsListChatSection .ToggleGroupChatList {
+  --friends-togglechatlist-arrow-stroke: currentColor;
+}
+
+.friendsTabButtonsContainer.friendsTabButtonsContainer :is(.searchIconButton, .addFriendButton) svg {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* The plus beside the figure pulls this drawing 1 px out of the middle of its frame; the invite button's does the same the other way. */
+.friendsTabButtonsContainer.friendsTabButtonsContainer .addFriendButton svg {
+  translate: -1px 0;
+}
+
+/* Search open: the field takes the title's place and is as tall as the button beside it. */
+.socialTabContainer .friendTab.socialListTab.TabSearchActive {
+  padding-inline-start: 0;
+}
+
+.friendTab.TabSearchActive .tabLabel {
+  position: absolute;
+}
+
+.friendTab.TabSearchActive .friendsTabButtonsContainer.friendsTabButtonsContainer {
+  gap: 0;
+}
+
+.friendTab.TabSearchActive .friendsTabButtonsContainer .TabSearchButton {
+  margin-inline-end: 6px;
+}
+
+.friendsTabButtonsContainer .socialSearchContainer {
+  background: none;
+}
+
+.friendsTabButtonsContainer .socialInputContainer.SearchActive {
+  max-height: none;
+}
+
+.friendsTabButtonsContainer .socialInputContainer .inputContainer {
+  height: 28px;
+  margin: 0;
+  border-radius: 8px;
+}
+
+.friendsTabButtonsContainer .socialInputContainer .friendSearchInput[type="text"] {
+  --friend-search-placeholder-color: var(--tt-text-muted);
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding: 0 28px 0 30px;
+  border: 0;
+  outline: 0;
+  background-color: var(--surface-card, #18181b);
+  background-position: 8px center;
+  background-size: 14px 14px;
+  background-repeat: no-repeat;
+  color: var(--tt-text);
+  font-size: 13px;
+}
+
+.friendsTabButtonsContainer .socialInputContainer .friendSearchInput[type="text"]:focus {
+  box-shadow: inset 0 0 0 1px var(--accent, #c8f542);
+}
+
+.friendsTabButtonsContainer .socialInputContainer .friendSearchInput::placeholder {
+  font-style: normal;
+}
+
+.friendsTabButtonsContainer .socialInputContainer .friendSearchClear {
+  inset-inline-end: 0;
+  width: 28px;
+  height: 28px;
+}
+
+.friendsTabButtonsContainer .socialInputContainer .friendSearchClear .SVGIcon_X_Line {
+  width: 12px;
+  height: 12px;
+}
+
+/* Cards fade out at both ends of the list instead of being cut by the fixed parts around it. */
+.FriendsListContent .friendlistListContainer {
+  padding-block-start: 6px;
+  scrollbar-gutter: stable;
+  mask-image: linear-gradient(transparent, #000 6px, #000 calc(100% - 6px), transparent);
+}
+
+:root .FriendsListContent .friendlistListContainer .friendGroup.friendGroup {
+  --friends-group-expand-icon-stroke: var(--tt-text-muted);
+  margin: 0 0 6px 6px;
+  padding: 4px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+}
+
+.friendlistListContainer .friendGroup .groupName {
+  --tt-head: var(--surface, #111113);
+  position: relative;
+  box-sizing: border-box;
+  align-items: center;
+  height: 32px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.friendlistListContainer .friendGroup .groupName:hover {
+  --tt-head: var(--tt-raised);
+  background: var(--tt-head);
+}
+
+:root .FriendsListContent .friendlistListContainer .friendGroup:is(.onlineFriends, .offlineFriends, .OtherGamesGroup, .NonSteamGamesGroup) .groupName {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* The group name is bare text and cannot be cut: the count sits on top of the row's right end and a long name fades out under it. */
+.friendlistListContainer .friendGroup .groupName .groupCount.groupCount {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  background: var(--tt-head);
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.friendlistListContainer .friendGroup .groupName .groupCount::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 100%;
+  width: 16px;
+  background: linear-gradient(to right, transparent, var(--tt-head));
+}
+
+.friendlistListContainer .friendGroup .groupName .ExpandPlusMinus {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  opacity: 1;
+}
+
+.friendlistListContainer .friendGroup .groupName .ExpandPlusMinus svg {
+  display: block;
+  margin: 0;
+}
+
+.friendlistListContainer .friendGroup .groupName hr {
+  display: none;
+}
+
+.friendlistListContainer .gameGroup:not(.OtherGamesGroup):not(.NonSteamGamesGroup) .gameGroupContainer {
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 8px;
+}
+
+.friendlistListContainer .groupName .gameGroupContainer .groupIcon,
+.friendlistListContainer .friend .FriendInGameIcon img {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+/* The sort button sits between count and toggle, so the toggle keeps its column in every card. */
+.friendlistListContainer .groupHeaderContainer {
+  position: relative;
+}
+
+.friendlistListContainer .friendGroup.offlineFriends .groupName:not(.Collapsed) .groupCount {
+  padding-inline-end: 64px;
+}
+
+.friendlistListContainer .groupHeaderContainer .SortByRecent {
+  position: absolute;
+  top: 4px;
+  right: 32px;
+  margin: 0;
+  border-radius: var(--radius, 6px);
+}
+
+.friendlistListContainer .groupHeaderContainer .SortByRecent:hover {
+  background: var(--tt-raised);
+}
+
+.friendlistListContainer .groupHeaderContainer .SortByRecent .SVGIcon_SortBy {
+  stroke: var(--tt-text-muted);
+}
+
+.friendlistListContainer .groupHeaderContainer .SortByRecent:hover .SVGIcon_SortBy {
+  stroke: var(--tt-text);
+}
+
+.friendlistListContainer .friendGroup .friend {
+  box-sizing: border-box;
+  align-items: center;
+  height: 40px;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  color: var(--tt-text-muted);
+  transition: background-color 0.14s ease;
+}
+
+.friendlistListContainer .friendGroup.gameGroup:not(.OtherGamesGroup) .friend {
+  padding: 4px 8px 4px 36px;
+}
+
+.friendlistListContainer .friendGroup .friend:is(:hover, .Friend_ContextMenuActive),
+.ChatRoomList .ChatRoomListGroupItem:hover {
+  background: var(--tt-raised);
+}
+
+.friendlistListContainer .friend .FriendInGameIcon {
+  width: 20px;
+  height: 20px;
+  margin: 0 8px 0 0;
+  line-height: 0;
+}
+
+/* Party lines run down the game column, from one member's middle to the next. */
+.friendlistListContainer .friendGroup .friend .SteamPlayerGroupLines {
+  box-sizing: border-box;
+  align-self: flex-start;
+  width: 14px;
+  margin-inline: -18px 4px;
+  border-color: color-mix(in srgb, var(--tt-text-muted) 45%, transparent);
+}
+
+.friendlistListContainer .friendGroup .friend.firstInGroup .SteamPlayerGroupLines {
+  height: 20px;
+  margin-top: 16px;
+}
+
+.friendlistListContainer .friendGroup .friend.inGroup .SteamPlayerGroupLines {
+  height: 40px;
+  margin-top: -4px;
+}
+
+.friendlistListContainer .friendGroup .friend.lastInGroup .SteamPlayerGroupLines {
+  height: 21px;
+  margin-top: -4px;
+}
+
+/* "Plays with 3 others" under a party: count in the avatar column, text in the name column. */
+.friendlistListContainer .friendGroup.friendGroup .SteamPlayerGroupFooter.SteamPlayerGroupFooter {
+  box-sizing: border-box;
+  align-items: center;
+  height: 24px;
+  margin: 0;
+  padding: 0 8px 0 36px;
+}
+
+.friendlistListContainer .friendGroup .SteamPlayerGroupFooter .SteamPlayerGroupLines.SteamPlayerGroupLines {
+  box-sizing: border-box;
+  align-self: flex-start;
+  width: 14px;
+  height: 13px;
+  margin: 0 4px 0 -18px;
+  border-color: color-mix(in srgb, var(--tt-text-muted) 45%, transparent);
+}
+
+.friendlistListContainer .friendGroup .SteamPlayerGroupFooter .SteamPlayerGroupFooterCount {
+  justify-content: center;
+  width: 32px;
+  border: 0;
+  transform: none;
+}
+
+.friendlistListContainer .friendGroup .SteamPlayerGroupFooter .SteamPlayerGroupFooterCount .count {
+  margin: 0;
+  color: var(--accent, #c8f542);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.friendlistListContainer .friendGroup .SteamPlayerGroupFooter .SteamPlayerGroupFooterLabel {
+  margin-inline-start: 8px;
+  padding: 0;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.friendlistListContainer .friendGroup .friend > div:not([class]) {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.friendGroup .friend .avatarHolder.avatarHolder {
+  width: 32px;
+  height: 32px;
+  transform: none;
+}
+
+.friendlistListContainer .friendGroup .friend .labelHolder.labelHolder {
+  height: 32px;
+  margin: 0 0 0 8px;
+  padding: 0;
+}
+
+:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--statusAndName {
+  height: 16px;
+  margin: 0;
+}
+
+/* Steam means to fade a long name or second line out, but its mask is not valid and the text is cut through a letter. */
+:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--playerName {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+:is(.friendlistListContainer, .chatTabList) .friend.offline .steam-EllipsisName--playerName {
+  color: var(--tt-text-muted);
+}
+
+.friendlistListContainer .friendGroup .friend .ContextMenuButton .SVGIcon_DownArrowContextMenu,
+:is(.friendlistListContainer, .chatTabList) .friend .steam-narrowWidth--PersonaStatusIcon svg path {
+  fill: var(--tt-text-muted);
+}
+
+:is(.friendlist, .chatTabList) .steam-narrowWidth--SnoozeContainer.steam-narrowWidth--SnoozeContainer .steam-narrowWidth--SnoozeZ.steam-narrowWidth--SnoozeZ {
+  color: var(--tt-text-muted);
+  filter: none;
+}
+
+/* On a favourite the dashed line and the dimmed picture already say "away". */
+.quickAccessFriends .friend .SnoozeContainer.SnoozeContainer {
+  display: none;
+}
+
+.friendlistListContainer .friendGroup .friend .ContextMenuButton:hover .SVGIcon_DownArrowContextMenu {
+  fill: var(--tt-text);
+}
+
+/* Game and what the friend does in it share one line, so every row keeps two lines. */
+:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--richPresenceContainer {
+  flex-direction: row;
+  gap: 6px;
+  height: 16px;
+}
+
+:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  mask: none;
+}
+
+:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel {
+  flex: 0 1 auto;
+}
+
+:is(.friendlistListContainer, .chatTabList) .friend.ingame .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  color: var(--accent, #c8f542);
+}
+
+:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--gameName + .steam-EllipsisName--richPresenceLabel {
+  flex: 1 1 0;
+}
+
+:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--gameName + .steam-EllipsisName--richPresenceLabel::before {
+  content: "\00b7";
+  margin-inline-end: 6px;
+}
+
+.FriendsListChatSection .friendsListSectionTitle.chatSectionTitle {
+  box-sizing: border-box;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin: 0 6px;
+  padding: 0 0 0 1px;
+  background: none;
+  color: var(--tt-text);
+}
+
+.FriendsListChatSection .chatSectionTitle .voiceRoomDragBar {
+  align-items: center;
+  align-self: stretch;
+}
+
+.FriendsListChatSection .friendsListSectionTitle.chatSectionTitle .groupChatSectionTitle {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.FriendsListChatSection .chatSectionTitle .ToggleGroupChatList {
+  order: 1;
+}
+
+.FriendsListChatSection .chatSectionTitle .createChatRoomButton {
+  color: var(--tt-text-muted);
+}
+
+.FriendsListChatSection .chatSectionTitle .createChatRoomButton:hover {
+  color: var(--tt-text);
+}
+
+.FriendsListChatSection .chatSectionTitle .createChatRoomButton svg {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  fill: currentColor;
+}
+
+.FriendsListChatSection .chatSectionTitle .createChatRoomButton svg line {
+  stroke: var(--surface-card, #18181b);
+}
+
+.FriendsListChatSection .chatSectionTitle .ToggleGroupChatList svg {
+  width: 14px;
+  height: 14px;
+}
+
+.FriendsListChatSection .chatRoomListContainer {
+  margin: 0 6px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+}
+
+/* Folded, the list is 0 px high and only its two border lines would be left. */
+.FriendsListChatSection.Collapsed .chatRoomListContainer {
+  border: 0;
+}
+
+.FriendsListChatSection .chatRoomListContainer .ChatRoomList {
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+.ChatRoomList .ChatRoomListGroupItem {
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  transition: background-color 0.14s ease;
+}
+
+.ChatRoomList .ChatRoomListGroupItem_header {
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+}
+
+.FriendsListChatSection .chatRoomListContainer .ChatRoomGroupAvatar {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+}
+
+.FriendsListChatSection .chatRoomListContainer .ChatRoomGroupAvatar_initials {
+  background: none;
+  color: var(--tt-text-muted);
+  -webkit-text-fill-color: currentColor;
+}
+
+.FriendsListChatSection .ChatRoomGroupAvatar :is(.ChatRoomGroupAvatar_initials, .ChatRoomGroupAvatar_Avatar) {
+  width: 100%;
+  height: 100%;
+}
+
+.ChatRoomListGroupItem .groupNameStatusContainer {
+  padding-inline-start: 8px;
+}
+
+.ChatRoomListGroupItem .groupNameStatusContainer .chatRoomName {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.friendlist .friendListFooter {
+  min-height: 6px;
+}
+
+/* The corner still resizes the window; its dot pattern would sit on the card corner. */
+.friendsui-container .window_resize_grip {
+  opacity: 0;
+}
+
+/* Mini profile on hover: the friend's own background stays, frame and status colours follow the theme. */
+.HoverPositionPopup .miniProfileHoverInner {
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+}
+
+.steam-miniProfileContent .steam-miniProfilePlayer.steam-miniProfilePlayer .steam-personaNameLabel.steam-personaNameLabel.steam-personaNameLabel.steam-personaNameLabel {
+  color: var(--tt-text);
+  font-weight: 700;
+}
+
+.steam-miniProfileContent .steam-miniProfileGameContainer .steam-ingame.steam-ingame {
+  color: var(--accent, #c8f542);
+}
+
+.steam-miniProfileContent .steam-miniProfileGameContainer .steam-ingame :is(.steam-gameState, .steam-richPresence) {
+  color: var(--tt-text-muted);
+}
+
+.steam-miniProfileContent .steam-miniProfileBottom .steam-featuredTitle.steam-featuredTitle {
+  color: var(--tt-text);
+}
+
+.steam-miniProfileContent .steam-miniProfileBottom .steam-featuredSubTitle.steam-featuredSubTitle {
+  color: var(--tt-text-muted);
+}
+
+/* Lists of friends to pick from in the dialogs of this window (new chat, category). */
+.FriendPicker .FriendPicker_SuggestedFriend .friend {
+  box-sizing: border-box;
+  align-items: center;
+  height: 40px;
+  padding: 4px 8px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+}
+
+.FriendPicker .FriendPicker_SuggestedFriend:hover .friend {
+  background: var(--tt-raised);
+}
+
+.FriendPicker .FriendPicker_SuggestedFriend .friend .avatarHolder.avatarHolder {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  transform: none;
+}
+
+.FriendPicker .FriendPicker_SuggestedFriend .friend .labelHolder {
+  height: 32px;
+  margin-inline-start: 8px;
+}
+
+.FriendPicker .FriendPicker_SuggestedFriend .friend .steam-EllipsisName--playerName {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.FriendPicker .FriendPicker_SuggestedFriend .friend.offline .steam-EllipsisName--playerName {
+  color: var(--tt-text-muted);
+}
+
+.FriendPicker .FriendPicker_SuggestedFriend .friend .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  display: block;
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+.FriendPicker .DialogListBuilderInput .DialogListBuilderInput_Input.DialogInputPlaceholder {
+  color: var(--tt-text);
+  font-size: 13px;
+}
+
+.FriendPicker .DialogListBuilderInput .DialogListBuilderInput_Input.DialogInputPlaceholder::placeholder {
+  color: var(--tt-text-muted);
+  font-style: normal;
+}
+
+.FriendPicker .FriendPicker_ChosenFriend {
+  align-items: center;
+  border-radius: var(--radius, 6px);
+  background: var(--tt-tint-mid);
+  color: var(--tt-text);
+}
+
+/* Nickname and profile name dialog. */
+.DialogBody .friend:is(.editNickname, .changePersonaName) .avatarMedium {
+  border-radius: var(--radius, 6px);
+}
+
+.DialogBody .friend.editNickname .labelHolder .mediumName {
+  color: var(--tt-text);
+}
+
+.DialogBody .friend.editNickname .labelHolder .nickNamedAs,
+.DialogBody .friend.changePersonaName .labelHolder {
+  color: var(--tt-text-muted);
+}
+
+/* Steam sets these two fields in the 24 px of the name above them. */
+.DialogBody .friend:is(.editNickname, .changePersonaName) input.DialogInput.DialogTextInputBase {
+  padding: 0 12px;
+  color: var(--tt-text);
+  font-size: 13px;
+}
+
+.DialogBody .friend:is(.editNickname, .changePersonaName) input.DialogInput.DialogInput.DialogInputPlaceholder.DialogTextInputBase::placeholder {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-style: normal;
+}
+
+/* Chat window: tab strip on the frame, the conversation with its input row as one card below it. */
+.friendsui-container .ChatTabs.titleBarContainer {
+  padding: 6px 0 6px 6px;
+  border: 0;
+}
+
+.ChatTabs .chatTabSetContainer.inclient {
+  padding-inline-end: 100px;
+}
+
+.chatTabList .steam-ChatTab {
+  height: 36px;
+  padding: 0 8px 0 6px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  background: none;
+  box-shadow: none;
+  transition: background-color 0.14s ease;
+}
+
+.chatTabList .steam-ChatTab:hover {
+  background: var(--tt-raised);
+}
+
+.chatTabList .steam-ChatTab.steam-ChatTabTransitionGroup--Active {
+  background: var(--surface-card, #18181b);
+}
+
+.chatTabList .steam-ChatTab .friend {
+  align-items: center;
+}
+
+.chatTabList .steam-ChatTab .avatarHolder.avatarHolder {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  transform: none;
+}
+
+.chatTabList .steam-ChatTab .labelHolder.labelHolder {
+  height: 32px;
+  padding: 0;
+}
+
+.chatTabList .steam-ChatTab .steam-ChatTabTransitionGroup--CloseButton {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-start: 4px;
+  border-radius: var(--radius, 6px);
+}
+
+.chatTabList .steam-ChatTab .steam-ChatTabTransitionGroup--CloseButton:hover {
+  background: var(--tt-hover);
+}
+
+.chatTabList .steam-ChatTab .steam-ChatTabTransitionGroup--CloseButton svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.chatTabList .steam-ChatTab .steam-ChatTabTransitionGroup--CloseButton svg line {
+  stroke: var(--tt-text-muted);
+}
+
+.multiChatDialog .chatDialogs {
+  margin: 0 6px 6px;
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface, #111113);
+}
+
+.chatDialogs .chatWindow {
+  background: none;
+  color: var(--tt-text);
+}
+
+.chatDialogs .chatWindow .chatHeader {
+  min-height: 0;
+  background: none;
+}
+
+.chatWindow .chatHistory .msg.timeDivision {
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chatWindow .timeDivision :is(.preHorizDivider, .horizDivider) {
+  background-color: var(--tt-line);
+}
+
+.chatWindow .inviteAnotherFriendButton {
+  display: grid;
+  place-items: center;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: var(--surface-card, #18181b);
+  --friends-chat-button-icon-fill: var(--tt-text-muted);
+}
+
+.chatWindow .inviteAnotherFriendButton:hover {
+  background-color: var(--tt-raised);
+  --friends-chat-button-icon-fill: var(--tt-text);
+}
+
+.chatWindow .inviteAnotherFriendButton .SVGIcon_Button {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  translate: 1px 0;
+}
+
+.friendsui-container .chatDialogs .chatWindow .chatEntry {
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px;
+  border-top: 1px solid var(--tt-line);
+  background: none;
+}
+
+.chatDialogs .chatWindow .chatEntry > * {
+  margin: 0;
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatEntryControls {
+  align-items: flex-end;
+  padding: 0;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+  color: var(--tt-text);
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatTextarea {
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+  padding: 9px 4px 9px 12px;
+  color: var(--tt-text);
+  font-size: 13px;
+  line-height: 18px;
+  outline: 0;
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatEntryControls:focus-within {
+  box-shadow: inset 0 0 0 1px var(--accent, #c8f542);
+}
+
+/* All buttons of the input row: one size, one shape. */
+.chatWindow .chatEntry .steam-narrowWidth--chatSubmitButton,
+.chatWindow .chatEntry .ChatMessageEntryVoice.Inactive .VoiceToggle.Inactive {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  min-width: 36px;
+  max-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text-muted);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatSubmitButton:hover,
+.chatWindow .chatEntry .ChatMessageEntryVoice.Inactive .VoiceToggle.Inactive:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatEntryControls .steam-narrowWidth--chatSubmitButton {
+  width: 28px;
+  min-width: 28px;
+  max-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  max-height: 28px;
+  margin: 4px;
+  border-radius: 8px;
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatEntryControls .steam-narrowWidth--chatSubmitButton:hover {
+  background: var(--tt-accent-hover);
+  color: var(--tt-ink);
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatEntryControls .steam-narrowWidth--chatSubmitButton.steam-narrowWidth--disabled {
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatSubmitButton svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  fill: currentColor;
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatEntryActionsContainer {
+  max-height: none;
+}
+
+.chatWindow .chatEntry .steam-narrowWidth--chatEntryActionsGroup {
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.chatWindow .chatEntry .ChatMessageEntryVoice.Inactive {
+  flex: none;
+  min-width: 36px;
+  max-width: 36px;
+  margin: 0 0 0 6px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.chatWindow .chatEntry .ChatMessageEntryVoice.Inactive .VoiceToggleIconCtn {
+  position: static;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+
+.chatWindow .chatEntry .ChatMessageEntryVoice.Inactive .VoiceToggleIconCtn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.steam-FriendsListAnchored {
+  background: var(--surface-strong, #09090a);
+  border-top: 1px solid var(--tt-line);
+}
+
+.steam-FriendsListContainer {
+  background: var(--surface, #111113);
+}
+
+.FriendsListTabPanel {
+  background: var(--surface-card, #18181b);
+  border-top: 1px solid var(--tt-line);
+}
+
+.steam-ChatTabContent_ChatRoom {
+  background: var(--surface, #111113);
+}
+
+.steam-ChatTabContent_ChatRoomName {
+  color: var(--tt-text);
+}
+
+.steam-ChatEntry:hover {
+  background: var(--tt-tint-soft);
+  border-radius: var(--radius, 6px);
+}

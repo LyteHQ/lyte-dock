@@ -1,0 +1,498 @@
+/* A menu in a window of its own has nothing behind it to blur and is cut to its box. */
+:root:has(> body.ContextMenuPopupBody) {
+  --tt-window: "menus";
+  --tt-glass: var(--surface-strong, #09090a);
+  --tt-glass-shadow: var(--tt-glass-rim);
+}
+
+html.steam-ContextMenuPopup,
+html:root body.ContextMenuPopupBody {
+  background: transparent;
+}
+
+:root .steam-ContextMenu,
+:root body:not(.ContextMenuPopupBody) .steam-ContextMenuMouseOverlay--contextMenu,
+:root .ContextMenuPopupBody .steam-ContextMenuMouseOverlay--contextMenuContents,
+:root .steam-BasicContextMenuModal--contextMenuContents,
+:root .steam-DialogDropDownMenu._DialogInputContainer {
+  background: var(--tt-glass-glint), var(--tt-glass);
+  backdrop-filter: var(--tt-material);
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  box-shadow: var(--tt-glass-shadow);
+  color: var(--tt-text);
+}
+
+:root body:not(.ContextMenuPopupBody) .steam-ContextMenuMouseOverlay--contextMenu {
+  margin-block: var(--tt-float-gap);
+}
+
+:root body:not(.ContextMenuPopupBody) .steam-ContextMenuMouseOverlay--contextMenu ~ .steam-ContextMenuMouseOverlay--contextMenu {
+  margin: -5px calc(5px + var(--tt-float-gap));
+}
+
+/* The window takes its size from the outer box, so the gap to the button is a margin of the card inside it. */
+:root .ContextMenuPopupBody .steam-ContextMenuMouseOverlay--contextMenu {
+  padding: 0;
+  background: none;
+}
+
+/* Steam cuts the window's width down to whole pixels; 1 px of room on the right keeps the card's edge inside it. */
+:root .ContextMenuPopupBody .steam-ContextMenuMouseOverlay--contextMenuContents {
+  margin: var(--tt-float-gap) 1px var(--tt-float-gap) 0;
+  padding: 4px !important;
+}
+
+/* A submenu is the menu without a class of its own, as is a game group's menu, which starts with the game's picture. */
+:root .ContextMenuPopupBody .steam-ContextMenuMouseOverlay--contextMenuContents:not([class*=" "]):not(:has(> .contextMenuGameTitle:first-child)) {
+  margin: 0 calc(5px + var(--tt-float-gap));
+}
+
+/* Earlier names of a friend are plain lines; kept on one line the menu's window grows to fit them. */
+:root .steam-ContextMenuMouseOverlay--contextMenuContents > .recentName {
+  margin: 0;
+  padding: 7px 14px;
+  color: var(--tt-text);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+:root :is(.steam-MenuWrapper--MenuItem, .steam-ContextMenuMouseOverlay--contextMenuItem,
+  .steam-BasicContextMenuModal--contextMenuItem, .steam-DialogDropDownMenu_Item) {
+  border-radius: var(--radius, 6px);
+  color: var(--tt-text);
+}
+
+:root :is(.steam-MenuWrapper--MenuItem, .steam-ContextMenuMouseOverlay--contextMenuItem,
+  .steam-BasicContextMenuModal--contextMenuItem, .steam-DialogDropDownMenu_Item):hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+/* Menus of the friends list come without the desktop class and in sections: every row gets the same box. */
+:root .steam-ContextMenuMouseOverlay--contextMenuContents .contextMenuItem {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenuContents .contextMenuItem.disabled {
+  background: none;
+  color: var(--tt-text-muted);
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenuContents > :is(.steam-ContextMenuMouseOverlay--ContextMenuSeparator, .steam-MenuWrapper--Separator, .contextMenuItemHR) {
+  flex: none;
+  width: auto;
+  height: 1px;
+  margin: 4px 10px;
+  border: 0;
+  background: var(--tt-line);
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenuContents > .contextMenuSectionContent:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  margin: 4px 10px;
+  background: var(--tt-line);
+}
+
+:root .contextMenuItem:is(.Launch, .Play, .Stream, .Connect, .PlayMusic, .Install, .Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .PurchaseApp),
+:root .contextMenuItem:is(.Launch, .Play, .Stream, .Connect, .PlayMusic, .Install, .Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .PurchaseApp):is(:hover, :focus) {
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+  font-weight: 600;
+}
+
+:root .contextMenuItem:is(.Launch, .Play, .Stream, .Connect, .PlayMusic, .Install, .Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .PurchaseApp):is(:hover, :focus) {
+  background: var(--tt-accent-hover);
+}
+
+:root .contextMenuItem:is(.Launch, .Play, .Stream, .Connect, .PlayMusic, .Install, .Download, .Update, .PreLoad, .Resume, .Pause, .BorrowApp, .Stop, .Cancel, .PurchaseApp) svg {
+  fill: currentColor;
+}
+
+/* A friend's game in the friends list menus: its entries hang under the game's name, icons in one 20 px column. */
+:root .contextMenuGameOptions {
+  background-color: transparent;
+}
+
+:root .contextMenuItem.contextMenuGameOptions {
+  padding-inline-start: 42px;
+}
+
+:root .contextMenuItem.contextMenuPlayButton {
+  display: flex;
+  align-items: center;
+  padding-inline-start: 14px;
+}
+
+/* Steam draws a ring around the play triangle, as a border or as a circle depending on the icon: only the triangle stays. */
+:root .contextMenuItem.contextMenuPlayButton :is(.SVGIcon_Play, .SVGIcon_PlayInCircle) {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: -1px 8px -1px 0;
+  border: 0;
+  border-radius: 0;
+}
+
+:root .contextMenuItem.contextMenuPlayButton :is(.SVGIcon_Play, .SVGIcon_PlayInCircle) .playTriangle {
+  fill: var(--accent, #c8f542);
+}
+
+:root .contextMenuItem.contextMenuPlayButton .SVGIcon_Play .playTriangle {
+  transform: scale(0.6);
+}
+
+:root .contextMenuItem.contextMenuPlayButton .SVGIcon_PlayInCircle .playCircle {
+  display: none;
+}
+
+:root .contextMenuItem.contextMenuGameTitle {
+  padding: 0;
+  background: none;
+}
+
+:root .contextMenuItem.contextMenuGameTitle:not(:first-child) {
+  margin-top: 9px;
+}
+
+:root .contextMenuItem.contextMenuGameTitle:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  inset: -5px 10px auto;
+  height: 1px;
+  background: var(--tt-line);
+}
+
+:root .contextMenuGameTitle .contextMenuGameTitleBlurCropContainer {
+  mask: none;
+}
+
+/* The picture asks for 184 px and then follows the menu's width; its own 460 px would set it otherwise. */
+:root .contextMenuGameTitle .contextMenuGameHeader {
+  width: 184px;
+  min-width: 100%;
+  height: auto;
+  margin-block-end: 4px;
+  aspect-ratio: 460 / 215;
+  overflow: hidden;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+}
+
+:root .contextMenuGameTitle .contextMenuGameHeader img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root .contextMenuGameTitle .contextMenuGameItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  overflow: hidden;
+  color: var(--tt-text-muted);
+  font-weight: 600;
+  line-height: 20px;
+  text-overflow: ellipsis;
+}
+
+:root .contextMenuGameTitle .contextMenuGameIcon {
+  flex: none;
+  margin: 0;
+}
+
+:root .contextMenuGameTitle .contextMenuGameIcon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+:root .contextMenuGameTitle .contextMenuGameName {
+  color: inherit;
+}
+
+/* The chosen entry carries a check at its right end. */
+:root .contextMenuItem.menuChecked {
+  padding-inline-end: 40px;
+  color: var(--tt-text);
+}
+
+:root .contextMenuItem.menuChecked > .contextMenuCheckMark {
+  display: block;
+  top: 10px;
+  inset-inline: auto 17px;
+  width: 4px;
+  height: 9px;
+  border: solid var(--accent, #c8f542);
+  border-width: 0 2px 2px 0;
+  background: none;
+  transform: rotate(45deg);
+}
+
+:root .contextMenuItem.personaContextMenuItem {
+  display: block;
+}
+
+:root .contextMenuItem :is(.persona_menu_descriptor, .persona_menu_dnd_descriptor) {
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+:root .contextMenuItem .persona_menu_dnd_descriptor {
+  padding-inline-start: 24px;
+}
+
+:root .steam-AnnouncementWave--AccountMenuPopup :is(.steam-AnnouncementWave--AccountName, .steam-AnnouncementWave--WalletBalance),
+:root .steam-StatusEntry .steam-RootMenuButton--Icon {
+  color: var(--accent, #c8f542);
+}
+
+:root .steam-StatusEntry .steam-RootMenuButton--Icon svg {
+  display: block;
+  margin: 1px;
+}
+
+:root :is(.steam-ContextMenuMouseOverlay--active, .steam-BasicContextMenuModal--active,
+  .steam-BasicContextMenuModal--Selected, .steam-DialogDropDownMenu_Item[aria-selected="true"]) {
+  background: var(--tt-tint-soft);
+  color: var(--tt-text);
+}
+
+:root .steam-DialogDropDownMenu_Item:focus-visible {
+  outline: 2px solid var(--accent, #c8f542);
+  outline-offset: -2px;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu .DialogCheckbox_Container._DialogLayout {
+  align-items: flex-start;
+  padding: 7px 6px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  color: var(--tt-text);
+  line-height: 18px;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu .DialogCheckbox_Container._DialogLayout:hover {
+  background: var(--tt-hover);
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu .DialogCheckbox_Container._DialogLayout .DialogCheckbox {
+  flex: none;
+  margin-block: 1px;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu .DialogCheckbox_Container._DialogLayout .DialogCheckbox svg {
+  display: block;
+  margin: 1px;
+}
+
+/* The do-not-disturb box sits inside a menu row that already has the row box. */
+:root .steam-ContextMenuMouseOverlay--contextMenu .contextMenuItem .DialogCheckbox_Container._DialogLayout.DNDCheckBox {
+  align-items: center;
+  padding: 0;
+  background: none;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu .contextMenuItem .DNDCheckBox .DialogCheckbox {
+  margin: 1px 8px 1px 0;
+  transform: none;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu .DialogCheckbox_Container .DialogToggle_Label > span {
+  display: block;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu .DialogCheckbox_Container .DialogToggle_Label span > span {
+  display: inline;
+  padding-inline-start: 4px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  line-height: 1;
+}
+
+:root .steam-ContextMenuMouseOverlay--contextMenu > .steam-ViewFiltersBar--Rule {
+  height: 1px;
+  margin: 4px 10px;
+  background: var(--tt-line);
+}
+
+:root .DialogMenuPosition.steam-ContextMenuPosition {
+  overflow: visible;
+  transform: none;
+}
+
+:root .DialogMenuPosition.steam-PadForOSK--DropDownContainer {
+  min-width: 0;
+}
+
+:root .DialogMenuPosition > .steam-DialogDropDownMenu._DialogInputContainer {
+  box-sizing: border-box;
+  max-height: calc(100% - 2 * var(--tt-float-gap));
+  margin: var(--tt-float-gap) 0;
+  padding: 4px;
+  overflow-y: auto;
+  background: var(--tt-glass-glint), var(--tt-glass) !important;
+  box-shadow: var(--tt-glass-shadow) !important;
+}
+
+/* Wider than its button and at the right end of a shelf: the list grows to the left. */
+:root .DialogMenuPosition.steam-SortingDropDownContainer {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-inline-start: 0;
+}
+
+:root .steam-SortingDropDownContainer > .steam-DialogDropDownMenu._DialogInputContainer {
+  flex: none;
+  min-width: 100%;
+}
+
+:root .DialogMenuPosition.steam-CollectionDropDownContainer {
+  margin-inline-start: -15px;
+}
+
+:root .DialogMenuPosition.steam-ContextMenuPosition .steam-DialogDropDownMenu .steam-DialogDropDownMenu_Item {
+  margin: 0;
+  padding: 7px 10px;
+  overflow: hidden;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root .DialogMenuPosition .steam-DialogDropDownMenu_Item:is(:hover, :focus) {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+:root .DialogMenuPosition.steam-ContextMenuPosition .steam-DialogDropDownMenu .steam-DialogDropDownMenu_Item.steam-OptionsRule {
+  position: relative;
+  margin-top: 9px;
+  overflow: visible;
+  border-top: 0;
+}
+
+:root .DialogMenuPosition .steam-DialogDropDownMenu_Item.steam-OptionsRule::before {
+  content: "";
+  position: absolute;
+  inset: -5px 10px auto;
+  height: 1px;
+  background: var(--tt-line);
+}
+
+:root .DialogMenuPosition .steam-DialogDropDownMenu_Item svg {
+  flex: none;
+  width: 18px;
+  min-width: 0;
+  height: 18px;
+  margin: 0 8px 0 0;
+  padding: 0;
+}
+
+:is(.steam-ContextMenuHRSeparator, .steam-ContextMenuMouseOverlay--ContextMenuSeparator,
+  .steam-BasicContextMenuModal--ContextMenuSeparator, .steam-DialogDropDownMenu_Separator) {
+  background: var(--tt-line);
+  border-color: var(--tt-line);
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-AnnouncementWave--NotificationHeader {
+  align-items: center;
+  padding: 4px 4px 4px 10px;
+}
+
+:root .steam-AnnouncementWave--NotificationHeader .steam-AnnouncementWave--AllNotificationsTitle {
+  --tt-family: var(--tt-display);
+  line-height: 20px;
+}
+
+:root .steam-AnnouncementWave--NotificationHeader .steam-AnnouncementWave--AllNotificationsButton {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:root .steam-AnnouncementWave--NotificationHeader .steam-AnnouncementWave--AllNotificationsButton:hover {
+  background: var(--tt-hover);
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-AnnouncementWave--NotificationsMenuScrollable {
+  margin: 4px 0 0;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-AnnouncementWave--NotificationsMenuEntriesContainer {
+  gap: 4px;
+  margin: 0;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu :is(.steam-StandardTemplateDesktop, .steam-LoadingTemplate) {
+  box-sizing: border-box;
+  height: 64px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  background: transparent;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-StandardTemplateDesktop.steam-Unread {
+  background: var(--tt-raised);
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-StandardTemplateDesktop:hover {
+  background: var(--tt-hover);
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-StandardLogoDimensions > .Panel {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-StandardLogoDimensions img {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-AllNotificationsCommentPlus--WishlistBlurImage + img {
+  inset: 6px auto auto 6px !important;
+  border-radius: 4px;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-StandardTemplateContainer--Icon {
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 6px;
+  color: var(--tt-text-muted);
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu :is(.steam-StandardTemplateContainer--Title, .steam-DescriptionShort--TimestampDesktop) {
+  color: var(--tt-text-muted);
+  font-weight: 600;
+  line-height: 14px;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-StandardNotificationDescription {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+:root .steam-AnnouncementWave--NotificationsMenu .steam-StandardNotificationSubText {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  line-height: 14px;
+}

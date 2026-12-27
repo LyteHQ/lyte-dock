@@ -1,0 +1,33 @@
+:root { --tt-window: "notifications"; }
+
+.steam-DesktopToastContainer {
+  background: transparent;
+}
+
+.steam-DesktopToastPopup {
+  background: var(--tt-glass-glint), var(--tt-glass);
+  backdrop-filter: var(--tt-material);
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  box-shadow: var(--tt-glass-shadow);
+}
+
+.steam-DesktopToastPopup::before {
+  background: linear-gradient(120deg, var(--tt-tint-mid), transparent 75%);
+  border-radius: inherit;
+}
+
+.steam-DesktopToastPopup .steam-DesktopToastBackground,
+.steam-DesktopToastPopup:hover .steam-DesktopToastBackground {
+  color: var(--accent, #c8f542);
+}
+
+.steam-ShortTemplate--Title {
+  color: var(--tt-text);
+  --tt-family: var(--tt-display);
+  font-weight: 700;
+}
+
+.steam-ShortTemplate--StandardTemplateContainer .steam-ShortTemplate--Content > .steam-ShortTemplate--Header + div {
+  color: var(--tt-text-muted);
+}

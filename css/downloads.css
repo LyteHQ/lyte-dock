@@ -1,0 +1,656 @@
+.steam-DownloadsPage {
+  --tt-stage-side: max(24px, calc((100% - 1240px) / 2));
+  background: var(--surface, #111113);
+}
+
+.steam-DownloadsPage .steam-DownloadsPage--TopBar {
+  display: none;
+}
+
+.steam-DownloadsPage > .steam-DownloadsPage--TopSection {
+  height: auto;
+  padding: 24px var(--tt-stage-side) 0;
+}
+
+.steam-DownloadsPage--TopSection .steam-DownloadsPage--Section.steam-DownloadsPage--Active {
+  overflow: hidden;
+  height: 288px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+}
+
+.steam-DownloadsPage--TopSection .steam-DownloadsPage--Section.steam-DownloadsPage--Active.steam-DownloadsPage--Empty {
+  height: 96px;
+  background: var(--surface-card, #18181b);
+}
+
+.steam-DownloadsPage--TopSection .steam-DownloadsPage--SettingsButton {
+  top: 44px;
+  right: calc(var(--tt-stage-side) + 20px);
+}
+
+.steam-DownloadsPage--TopSection:has(> .steam-DownloadsPage--Empty) .steam-DownloadsPage--SettingsButton {
+  top: 54px;
+}
+
+.steam-DownloadsPage--SettingsButton .steam-GraphAndStats--Button.DialogButton:enabled {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+}
+
+.steam-DownloadsPage--SettingsButton .steam-GraphAndStats--Button.DialogButton svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.steam-DownloadsPage--SettingsButton .steam-GraphAndStats--Button.DialogButton:enabled:hover {
+  background: var(--tt-hover);
+}
+
+.steam-DownloadsPage--ActiveItemRightColumn .steam-GraphAndStats--DownloadGraphStats {
+  gap: 0;
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--SingleStat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-inline: 20px;
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--SingleStat + .steam-GraphAndStats--SingleStat {
+  border-inline-start: 1px solid var(--tt-line);
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--LegendRow {
+  height: 16px;
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--LegendRow .steam-GraphAndStats--LegendText {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--LegendRow .steam-GraphAndStats--Network svg {
+  color: var(--accent, #c8f542);
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--LegendRow .steam-GraphAndStats--Disk {
+  background-color: var(--tt-text-muted);
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--Stat {
+  padding: 0;
+}
+
+.steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--Stat .steam-GraphAndStats--Figure {
+  --tt-family: var(--tt-display);
+  color: var(--tt-text);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+}
+
+.steam-DownloadsPage--Active.steam-DownloadsPage--Empty .steam-DownloadsPage--EmptyTransfers .steam-DownloadsPage--DownloadGraph {
+  display: none;
+}
+
+.steam-DownloadsPage--Active.steam-DownloadsPage--Empty .steam-DownloadsPage--ActiveItemRightColumn {
+  flex: 1 1 100%;
+  justify-content: center;
+  padding: 0 76px 0 0;
+}
+
+.steam-DownloadsPage--Active.steam-DownloadsPage--Empty .steam-GraphAndStats--DownloadGraphStats .steam-GraphAndStats--SingleStat {
+  flex: 1 1 0;
+  padding-inline: 24px;
+}
+
+.steam-DownloadsPage--Active.steam-DownloadsPage--Empty .steam-GraphAndStats--Stat .steam-GraphAndStats--Figure {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.steam-DownloadsPage .steam-DownloadsPage--SectionItem.steam-DownloadsPage--Active {
+  border-radius: 0;
+  background: none;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--HoverRing {
+  display: none;
+}
+
+.steam-DownloadsPage--Active .steam-DownloadsPage--DownloadSectionActiveItem > .steam-DownloadsPage--DownloadGraph.steam-GraphAndStats {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo,
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo .steam-GraphAndStats--HeroContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo .steam-GraphAndStats--HeroContainer {
+  mask-image: linear-gradient(90deg, #000 25%, rgba(0, 0, 0, 0.35) 80%);
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo .steam-GraphAndStats--HeaderImage {
+  height: 100%;
+  padding: 0;
+  transform: none;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo .steam-GraphAndStats--HeroContainer .steam-GraphAndStats--HeaderImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo .steam-GraphAndStats--HeroContainer .steam-GraphAndStats--HeroGradient {
+  background: linear-gradient(180deg, transparent, var(--surface-strong, #09090a) 82%);
+  mix-blend-mode: normal;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo :is(.steam-GraphAndStats--Logo, .steam-GraphAndStats--LogoShadow) {
+  top: 24px;
+  left: 28px;
+  width: 260px;
+  height: 96px;
+  margin: 0;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo :is(.steam-GraphAndStats--Logo, .steam-GraphAndStats--LogoShadow) img {
+  object-position: 0 50%;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--HeroAndLogo .steam-GraphAndStats--NameContainer {
+  top: 28px;
+  bottom: auto;
+  left: 28px;
+}
+
+.steam-DownloadsPage--Active .steam-GraphAndStats--NameContainer .steam-DownloadsPage--Name {
+  --tt-family: var(--tt-display);
+  color: var(--tt-text);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--DownloadGraphWrapper {
+  position: absolute;
+  right: 0;
+  bottom: 96px;
+  left: 0;
+  height: 92px;
+  margin: 0;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--DownloadGraph {
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+  mix-blend-mode: normal;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--DownloadGraph .steam-GraphAndStats--DiskGraph {
+  height: 100%;
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--DownloadGraph :is(.steam-GraphAndStats--GraphBarWrapper, .steam-GraphAndStats--GraphBarDownload, .steam-GraphAndStats--GraphBarUpload) {
+  color: color-mix(in srgb, var(--accent, #c8f542) 60%, transparent);
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--DownloadGraph .steam-GraphAndStats--GraphBarWrapper:hover .steam-GraphAndStats--GraphBar {
+  color: var(--accent, #c8f542);
+}
+
+.steam-DownloadsPage--DownloadGraph .steam-GraphAndStats--DownloadGraph .steam-GraphAndStats--GraphLine {
+  stroke: var(--tt-text-muted);
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--DownloadGraph > .steam-DownloadsPage--ContentTypes {
+  top: 84px;
+  right: 20px;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--ContentTypes .steam-DownloadsPage--ContentType {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  background: var(--tt-glass);
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--ContentTypes .steam-DownloadsPage--ContentType.steam-DownloadsPage--Highlight {
+  color: var(--tt-text);
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--ContentTypes .steam-DownloadsPage--Icon {
+  height: 14px;
+  margin-inline-end: 6px;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem > .steam-DownloadsPage--ActiveItemRightColumn {
+  position: relative;
+  display: grid;
+  flex: 1 1 100%;
+  grid-template: "speed speed" auto "details details" 1fr "progress actions" auto / minmax(0, 1fr) auto;
+  gap: 0 28px;
+  padding: 16px 20px 20px 28px;
+  pointer-events: none;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--ActiveItemRightColumn > * > * {
+  pointer-events: auto;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-GraphAndStats--DownloadGraphStatsWrapper {
+  grid-area: speed;
+  justify-self: end;
+  width: auto;
+  margin-inline-end: 48px;
+  padding: 8px 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-glass);
+  backdrop-filter: var(--tt-material);
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--DetailsAndType {
+  grid-area: details;
+  align-self: end;
+  justify-self: end;
+  margin-block-end: 12px;
+}
+
+.steam-DownloadsPage--ActiveItemRightColumn .steam-DownloadsPage--SectionItemStatus {
+  grid-area: progress;
+  align-self: end;
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.steam-DownloadsPage--SectionItem.steam-DownloadsPage--Active .steam-DownloadsPage--ProgressBars {
+  flex-direction: row;
+  gap: 28px;
+}
+
+.steam-DownloadsPage--ProgressBars > .steam-DownloadsPage--ActiveItemProgressBar {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.steam-DownloadsPage--ActiveItemProgressBar .steam-DownloadsPage--Status {
+  height: 24px;
+}
+
+.steam-DownloadsPage--ActiveItemProgressBar .steam-DownloadsPage--Label {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-DownloadsPage--ActiveItemProgressBar .steam-DownloadsPage--ProgressDetails {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.steam-DownloadsPage--SectionItemStatus .steam-DownloadsPage--ProgressBar {
+  overflow: hidden;
+  height: 8px;
+  margin-block-start: 6px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: skewX(var(--tt-slant));
+}
+
+.steam-DownloadsPage--SectionItemStatus .steam-DownloadsPage--ProgressBar > div {
+  border-radius: 0;
+}
+
+.steam-DownloadsPage--SectionItemStatus .steam-DownloadsPage--ProgressBar.steam-DownloadsPage--ProgressBar > div {
+  background: var(--tt-text-muted);
+}
+
+.steam-DownloadsPage--SectionItemStatus .steam-DownloadsPage--ProgressBar.steam-DownloadsPage--Network > div {
+  background: var(--accent, #c8f542);
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--ActiveItemRightColumn > .steam-DownloadsPage--Bottom {
+  grid-area: actions;
+  align-self: end;
+  gap: 20px;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--Bottom .steam-DownloadsPage--DownloadTimeRemaining,
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--Bottom .steam-DownloadsPage--StartTime {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.steam-DownloadsPage--DownloadSectionActiveItem .steam-DownloadsPage--Bottom .steam-DownloadsPage--StartTime {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+.steam-DownloadsPage--Active .steam-DownloadsPage--SectionItemButtons .steam-DownloadsPage--ButtonWrapper {
+  width: 44px;
+  height: 44px;
+}
+
+.steam-DownloadsPage--Active .steam-DownloadsPage--SectionItemButtons .steam-DownloadsPage--Button.DialogButton.DialogButton:enabled {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+}
+
+.steam-DownloadsPage--Active .steam-DownloadsPage--SectionItemButtons .steam-DownloadsPage--Button.DialogButton.DialogButton:enabled:hover {
+  background: var(--tt-accent-hover);
+}
+
+.steam-DownloadsPage .steam-DownloadsPage--ItemLists {
+  box-sizing: border-box;
+  padding: 0 calc(var(--tt-stage-side) - 6px) 112px var(--tt-stage-side);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--Section {
+  margin-block-start: 32px;
+  padding: 0;
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionTitle {
+  padding: 0;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--TitleAndCount .steam-DownloadsPage--Title {
+  --tt-family: var(--tt-display);
+  color: var(--tt-text);
+  font-weight: 700;
+  word-spacing: 0.06em;
+}
+
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--Count {
+  margin-inline-start: 4px;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--AutoUpdateHours {
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--AutoUpdateHours .steam-DownloadsPage--UpdateHours,
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--AutoUpdateHours.steam-DownloadsPage--IsViewingLocalClient:hover,
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--AutoUpdateHours.steam-DownloadsPage--IsViewingLocalClient:hover .steam-DownloadsPage--UpdateHours {
+  color: var(--tt-text);
+}
+
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--RemoveAllButton.steam-DownloadsPage--RemoveAllButton.DialogButton:enabled {
+  width: auto;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--tt-line);
+  border-radius: 8px;
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.steam-DownloadsPage--SectionTitle .steam-DownloadsPage--RemoveAllButton.steam-DownloadsPage--RemoveAllButton.DialogButton:enabled:hover {
+  background: var(--tt-hover);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionList {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tt-card-radius);
+}
+
+.steam-DownloadsPage .steam-DownloadsPage--SectionList.steam-DownloadsPage--DropOption,
+.steam-DownloadsPage .steam-DownloadsPage--Active .steam-DownloadsPage--SectionList.steam-DownloadsPage--DropOption {
+  border: 0;
+  outline: 1px dashed var(--tt-line-strong);
+}
+
+.steam-DownloadsPage .steam-DownloadsPage--SectionList.steam-DownloadsPage--DropOption.steam-DownloadsPage--DragOver,
+.steam-DownloadsPage .steam-DownloadsPage--Active .steam-DownloadsPage--SectionList.steam-DownloadsPage--DropOption.steam-DownloadsPage--DragOver {
+  border: 0;
+  outline: 1px solid var(--accent, #c8f542);
+  background: var(--tt-tint-soft);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--EmptyTransfers {
+  height: 56px;
+  padding: 0 20px;
+  border: 1px dashed var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  box-sizing: border-box;
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--EmptyTransfers .steam-DownloadsPage--Text {
+  height: auto;
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItemWrapper {
+  margin: 0 0 8px;
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem {
+  height: 80px;
+  padding: 0 16px 0 0;
+  border-radius: var(--tt-card-radius);
+  overflow: hidden;
+  background: var(--surface-card, #18181b);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem:is(:hover, .steam-DownloadsPage--Dragging, :focus-within) {
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-raised);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--AppPortrait,
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--AppPortrait > div {
+  width: 172px;
+  height: 80px;
+  overflow: hidden;
+}
+
+.steam-DownloadsPage .steam-DownloadsPage--AppPortrait .steam-LibraryItemBox.steam-LibraryItemBox.steam-LibraryItemBox {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.steam-DownloadsPage--AppPortrait > div::after {
+  display: none;
+}
+
+.steam-DownloadsPage--AppPortrait .steam-LibraryItemBox .steam-LibraryItemBoxShine {
+  display: none;
+}
+
+.steam-DownloadsPage--AppPortrait .steam-LibraryItemBox .steam-PortraitImage--Container {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.steam-DownloadsPage--AppPortrait .steam-LibraryItemBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask: linear-gradient(90deg, #000 80%, transparent);
+  transition: transform 0.22s var(--tt-ease);
+}
+
+.steam-DownloadsPage--SectionItem:hover .steam-DownloadsPage--AppPortrait .steam-LibraryItemBox img {
+  transform: scale(1.04);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem .steam-DownloadsPage--Name {
+  color: var(--tt-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.steam-DownloadsPage--SectionItem .steam-DownloadsPage--DetailsAndType :is(.steam-DownloadsPage--ProgressDetails, .steam-DownloadsPage--PatchNotes, .steam-DownloadsPage--Throttle) {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+
+.steam-DownloadsPage--SectionItem .steam-DownloadsPage--DetailsAndType :is(.steam-DownloadsPage--PatchNotes, .steam-DownloadsPage--Throttle):hover {
+  color: var(--tt-text);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItemStatus {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem .steam-DownloadsPage--Button.steam-DownloadsPage--Button.DialogButton:enabled {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem .steam-DownloadsPage--Button.steam-DownloadsPage--Button.DialogButton:enabled:hover {
+  background: var(--tt-hover);
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem .steam-DownloadsPage--ButtonWrapper.steam-DownloadsPage--Right {
+  margin-inline-start: 4px;
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem .steam-DownloadsPage--Button.steam-DownloadsPage--RemoveFromQueue.DialogButton:enabled {
+  border-color: transparent;
+  background: none;
+  color: var(--tt-text-muted);
+  opacity: 1;
+}
+
+.steam-DownloadsPage--ItemLists .steam-DownloadsPage--SectionItem .steam-DownloadsPage--Button.steam-DownloadsPage--RemoveFromQueue.DialogButton:enabled:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+.steam-DownloadsPage--SectionItem .steam-DownloadsPage--Button.steam-DownloadsPage--Button.DialogButton svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.steam-DownloadsPage--SectionItem .steam-DownloadsPage--Button.steam-DownloadsPage--RemoveFromQueue.DialogButton svg {
+  width: 12px;
+  height: 12px;
+}
+
+.steam-DownloadsPage--SectionItem .steam-DownloadsPage--DragHandle {
+  color: var(--tt-text-muted);
+}
+
+.steam-DownloadsPage--SectionItem .steam-DownloadsPage--DragHandle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.steam-DownloadsPage--ItemLists .steam-PlayButtonContainer .steam-PlayButtonContainer--ButtonChild {
+  border-radius: var(--tt-item-radius);
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+}
+
+.steam-DownloadsPage--ItemLists .steam-PlayButtonContainer .steam-PlayButtonContainer--ButtonChild :is(div, span, svg) {
+  color: inherit;
+  fill: currentColor;
+}
+
+.steam-DownloadsPage > .steam-DownloadsPage--LocalNetworkTransferBar {
+  align-items: center;
+  margin: 8px var(--tt-stage-side) 0;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--tt-card-radius);
+  background: var(--tt-tint-mid);
+  color: var(--tt-text);
+}
+
+.steam-DownloadsPage--LocalNetworkTransferBar .steam-DownloadsPage--LocalNetworkTransferText {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.steam-DownloadsPage--LocalNetworkTransferBar .steam-DownloadsPage--LocalNetworkTransferStop {
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}

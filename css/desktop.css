@@ -1,0 +1,229 @@
+:root { --tt-window: "desktop"; }
+
+body.DesktopUI {
+  color: var(--tt-text);
+}
+
+/* Steam names its typeface in hundreds of rules, so the theme's sits above all of them; a heading asks for its own through the variable. */
+html:root:root:root:root body *:not(h1, h2, h3, pre, code) {
+  font-family: var(--tt-family, var(--tt-body));
+}
+
+html:root:root:root:root body * {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.steam-SectionHeader--LabelText,
+.steam-HeaderPageControls--Name,
+body :is(h1, h2, h3) {
+  word-spacing: 0.08em;
+}
+
+.steam-HeaderPageControls--Name,
+.steam-ResponsivePageList--PagedSettingsDialog_Title,
+.DialogHeader {
+  --tt-family: var(--tt-display);
+  font-weight: 700;
+}
+
+button.DialogButton,
+button.DialogButton:enabled,
+.steam-StandardControl--SettingsDialogButton {
+  background: var(--tt-raised);
+  border: 1px solid var(--tt-line);
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  box-shadow: none;
+  color: var(--tt-text);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+button.DialogButton:enabled:hover,
+.steam-StandardControl--SettingsDialogButton:hover {
+  background: var(--tt-hover);
+  border-color: var(--tt-line-strong);
+  color: var(--tt-text);
+}
+
+button.DialogButton:is(.Primary, .GreenPlay),
+button.DialogButton:is(.Primary, .GreenPlay):enabled {
+  background: var(--accent, #c8f542) !important;
+  border-color: transparent;
+  color: var(--tt-ink) !important;
+  font-weight: 600;
+}
+
+button.DialogButton:is(.Primary, .GreenPlay):enabled:hover {
+  background: var(--tt-accent-hover) !important;
+}
+
+button.DialogButton:is(.Primary, .GreenPlay):disabled {
+  opacity: 0.6;
+}
+
+button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPlay) {
+  background: var(--tt-raised);
+  color: var(--tt-text-muted);
+  opacity: 0.55;
+}
+
+/* Steam draws the close cross of a window in its blue grey. */
+.title-area-icon .SVGIcon_X_Line.SVGIcon_X_Line line {
+  stroke: var(--tt-text-muted);
+}
+
+.title-area-icon:hover .SVGIcon_X_Line.SVGIcon_X_Line line {
+  stroke: var(--tt-text);
+}
+
+/* Steam lifts the minimise line by 4 px, which leaves it 1 px below the middle of its button. */
+.DesktopUI .title-area-icon.minimizeButton svg,
+.friendsui-container .title-area-icon.minimizeButton svg {
+  transform: translateY(-5px);
+}
+
+/* Steam whitens a dropdown's text under the pointer in several places of its own. */
+:root button.DialogDropDown._DialogInputContainer:is(:hover, :focus) {
+  color: var(--tt-text);
+}
+
+.DialogCheckbox {
+  border-radius: 4px;
+  background-color: var(--tt-raised);
+  box-shadow: inset 0 0 0 1px var(--tt-line-strong);
+}
+
+.DialogCheckbox_Container:is(:hover, :focus) .DialogCheckbox:not(.Disabled) {
+  background-color: var(--tt-hover);
+}
+
+.DialogCheckbox.Active,
+.DialogCheckbox_Container:is(:hover, :focus) .DialogCheckbox.Active:not(.Disabled) {
+  background-color: var(--accent, #c8f542);
+  box-shadow: none;
+}
+
+.DialogCheckbox .SVGIcon_DialogCheck path {
+  stroke: var(--tt-ink);
+}
+
+.avatarHolder img.avatar {
+  border-color: var(--tt-line);
+  border-radius: var(--radius, 6px);
+}
+
+/* Doubled classes: per-list rules of Steam put a bar on the right. */
+:root .avatarHolder.avatarHolder {
+  padding: 0;
+}
+
+:root .avatarHolder.avatarHolder > .avatarStatus.avatarStatus {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: var(--radius, 6px);
+  clip-path: inset(calc(100% - 2px) 0 0);
+  pointer-events: none;
+}
+
+:root .online .avatarHolder.avatarHolder > .avatarStatus.avatarStatus,
+:root .avatarHolder.avatarHolder.online > .avatarStatus.avatarStatus {
+  background: var(--online, #57b9e6);
+}
+
+:root .ingame .avatarHolder.avatarHolder > .avatarStatus.avatarStatus,
+:root .avatarHolder.avatarHolder.ingame > .avatarStatus.avatarStatus {
+  background: var(--accent, #c8f542);
+}
+
+:root .awayOrSnooze .avatarHolder.avatarHolder > .avatarStatus.avatarStatus,
+:root .avatarHolder.avatarHolder.awayOrSnooze > .avatarStatus.avatarStatus {
+  opacity: 1;
+  mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 7px);
+}
+
+/* Steam's newer avatar component (lists of friends in the newer pages) puts presence in a bar at the right edge or a frame; it gets the same line. */
+:root .steam-AvatarHolder > .steam-AvatarHolder--Avatar.steam-AvatarHolder--Avatar {
+  border-color: var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: none;
+  box-shadow: none;
+}
+
+:root .steam-AvatarHolder > .steam-AvatarHolder--AvatarStatus.steam-AvatarHolder--AvatarStatus {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius, 6px);
+  clip-path: inset(calc(100% - 2px) 0 0);
+  pointer-events: none;
+}
+
+:root .steam-AvatarHolder.steam-AvatarHolder--Online > .steam-AvatarHolder--AvatarStatus.steam-AvatarHolder--AvatarStatus {
+  background: var(--online, #57b9e6);
+}
+
+:root .steam-AvatarHolder.steam-AvatarHolder--InGame > .steam-AvatarHolder--AvatarStatus.steam-AvatarHolder--AvatarStatus {
+  background: var(--accent, #c8f542);
+}
+
+.steam-BottomBarContainer--AddGameButton,
+.steam-FriendsButton,
+.steam-DownloadPauseButton {
+  border-radius: var(--radius, 6px);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.steam-BottomBarContainer--AddGameButton:hover,
+.steam-FriendsButton:hover,
+.steam-DownloadPauseButton:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+.steam-AddNonSteamGameDialog {
+  background: var(--tt-glass-glint), var(--tt-glass) !important;
+  backdrop-filter: var(--tt-material);
+  border: 1px solid var(--tt-glass-edge);
+  border-radius: var(--tt-card-radius);
+  box-shadow: var(--tt-glass-shadow);
+  color: var(--tt-text);
+}
+
+.steam-AddNonSteamGameDialog .DialogContent,
+.steam-AddNonSteamGameDialogContent {
+  background: transparent !important;
+}
+
+.steam-AddNonSteamGameDialog .DialogHeader {
+  border-bottom: 1px solid var(--tt-line);
+}
+
+.steam-AddNonSteamGameDialogContent .DialogTextInputBase,
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--Header {
+  background-color: var(--tt-raised);
+  color: var(--tt-text);
+  border-radius: var(--radius, 6px);
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameList {
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background-clip: padding-box;
+  clip-path: inset(0 round var(--tt-card-radius));
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:hover,
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:focus-within {
+  background-color: var(--tt-hover);
+}
+
+.steam-AddNonSteamGameDialogContent .steam-AddNonSteamGameDialog--GameRow:has(input:checked) {
+  background-color: var(--tt-tint-soft);
+}
