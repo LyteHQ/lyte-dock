@@ -519,6 +519,7 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
   display: block;
   padding: 0;
   fill: var(--tt-text-muted);
+  translate: 0 1px;
 }
 
 .steam-AdvancedSearchPane .steam-PadForOSK--FilterBucket .DialogInput_Wrapper {
@@ -567,6 +568,7 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
   width: 14px !important;
   height: 14px !important;
   margin: 0;
+  opacity: 1;
 }
 
 .steam-AdvancedSearchPane .steam-PadForOSK--Buttons .steam-PadForOSK--SaveButton svg :is(polygon, polyline, path) {
@@ -645,11 +647,12 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
   grid-area: friends;
 }
 
+/* Beside the dock: a store page lies over everything the main window draws above it. */
 .steam-OuterFrame .steam-BottomBarContainer--BottomBar >
   :is(.steam-BottomBarContainer--AddGameButton, .steam-FriendsButton) .steam-BottomBarContainer--Text {
   position: absolute;
-  bottom: calc(100% + var(--tt-dock-pad) + 10px);
-  left: 50%;
+  top: 50%;
+  left: calc(100% + var(--tt-dock-pad) + 8px);
   padding: 6px 10px;
   border: 1px solid var(--tt-line);
   border-radius: var(--radius, 6px);
@@ -659,7 +662,7 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
   font-size: 12px;
   white-space: nowrap;
   opacity: 0;
-  transform: translate(-50%, 4px);
+  transform: translate(-4px, -50%);
   transition: opacity 0.14s ease, transform 0.14s ease;
   pointer-events: none;
 }
@@ -667,7 +670,11 @@ html[data-theme-density="roomy"] .steam-OuterFrame {
 .steam-OuterFrame .steam-BottomBarContainer--BottomBar >
   :is(.steam-BottomBarContainer--AddGameButton, .steam-FriendsButton):hover .steam-BottomBarContainer--Text {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(0, -50%);
+}
+
+.steam-OuterFrame .steam-BottomBarContainer--BottomBar > .steam-BottomBarContainer--AddGameButton .steam-BottomBarContainer--Text {
+  left: calc(200% + 4px + var(--tt-dock-pad) + 8px);
 }
 
 .steam-OuterFrame .steam-BottomBarContainer--BottomBar >

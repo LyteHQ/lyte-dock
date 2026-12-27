@@ -402,13 +402,13 @@ body .btn_green_steamui:not(.btn_disabled):not(:disabled):not(.btn_active):not(.
   position: absolute;
   inset: 0;
   border-radius: var(--radius, 6px);
-  background: var(--online, #57b9e6);
+  background: var(--tt-online);
   clip-path: inset(calc(100% - 2px) 0 0);
   pointer-events: none;
 }
 
 :is(.playerAvatar, .player_avatar, .appHubIconHolder).in-game::after {
-  background: var(--accent, #c8f542);
+  background: var(--tt-ingame);
 }
 
 /* The newer avatars carry the status as a frame: only its lower edge stays, in Steam's colour of the status. */
@@ -472,6 +472,18 @@ section[style*="--store-menu"] > div:empty:first-child::after {
 .linkFriend_in-game,
 .linkFriend_online {
   color: var(--tt-text-muted);
+}
+
+.linkFriend_in-game.linkFriend_in-game,
+.profile_topfriends .friendBlock.in-game .friendSmallText,
+.friend_block_v2.in-game .friend_small_text,
+.friend_block_v2.in-game .friend_game_link {
+  color: var(--tt-ingame);
+}
+
+.linkFriend_online.linkFriend_online,
+.profile_topfriends .friendBlock.online .friendSmallText {
+  color: var(--tt-online);
 }
 
 /* Fields. */
@@ -682,11 +694,11 @@ body :is(input[type="text"], input[type="password"], input:not([type]), textarea
 }
 
 .profile_rightcol .profile_in_game.online .profile_in_game_header {
-  color: var(--online, #57b9e6);
+  color: var(--tt-online);
 }
 
 .profile_rightcol .profile_in_game.in-game .profile_in_game_header {
-  color: var(--accent, #c8f542);
+  color: var(--tt-ingame);
 }
 
 .profile_rightcol .profile_in_game_name {
@@ -1754,12 +1766,12 @@ div#headerSearch#headerSearch.friend_activity_header_search,
   position: absolute;
   inset: 0;
   border-radius: var(--radius, 6px);
-  background: var(--online, #57b9e6);
+  background: var(--tt-online);
   clip-path: inset(calc(100% - 2px) 0 0);
 }
 
 .blotter_rollup_avatar div[class*="playerAvatarSmall"].in-game::after {
-  background: var(--accent, #c8f542);
+  background: var(--tt-ingame);
 }
 
 @media (min-width: 1240px) {
@@ -2569,7 +2581,7 @@ html:root:root:root body #BG_bottom.maincontent {
 }
 
 .apphub_HeaderBottom .apphub_NumInApp {
-  color: var(--accent, #c8f542);
+  color: var(--tt-ingame);
 }
 
 .apphub_StoreInfoHeader.apphub_StoreInfoHeader {

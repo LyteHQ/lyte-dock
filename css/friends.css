@@ -130,7 +130,11 @@ body.popup_chat_frame,
 }
 
 .friendListHeaderContainer .currentUserContainer .ingame .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel {
-  color: var(--accent, #c8f542);
+  color: var(--tt-ingame);
+}
+
+.friendListHeaderContainer .currentUserContainer .online .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel {
+  color: var(--tt-online);
 }
 
 .friendListHeaderContainer .quickAccessFriends:not(.emptyQuickAccess) {
@@ -310,13 +314,13 @@ body.popup_chat_frame,
   max-height: none;
 }
 
-.friendsTabButtonsContainer .socialInputContainer .inputContainer {
+:is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .inputContainer {
   height: 28px;
   margin: 0;
   border-radius: 8px;
 }
 
-.friendsTabButtonsContainer .socialInputContainer .friendSearchInput[type="text"] {
+:is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .friendSearchInput[type="text"] {
   --friend-search-placeholder-color: var(--tt-text-muted);
   box-sizing: border-box;
   width: 100%;
@@ -332,21 +336,21 @@ body.popup_chat_frame,
   font-size: 13px;
 }
 
-.friendsTabButtonsContainer .socialInputContainer .friendSearchInput[type="text"]:focus {
+:is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .friendSearchInput[type="text"]:focus {
   box-shadow: inset 0 0 0 1px var(--accent, #c8f542);
 }
 
-.friendsTabButtonsContainer .socialInputContainer .friendSearchInput::placeholder {
+:is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .friendSearchInput::placeholder {
   font-style: normal;
 }
 
-.friendsTabButtonsContainer .socialInputContainer .friendSearchClear {
+:is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .friendSearchClear {
   inset-inline-end: 0;
   width: 28px;
   height: 28px;
 }
 
-.friendsTabButtonsContainer .socialInputContainer .friendSearchClear .SVGIcon_X_Line {
+:is(.friendsTabButtonsContainer, .MemberListOptionsContainer) .socialInputContainer .friendSearchClear .SVGIcon_X_Line {
   width: 12px;
   height: 12px;
 }
@@ -564,7 +568,7 @@ body.popup_chat_frame,
 
 .friendlistListContainer .friendGroup .SteamPlayerGroupFooter .SteamPlayerGroupFooterCount .count {
   margin: 0;
-  color: var(--accent, #c8f542);
+  color: var(--tt-ingame);
   font-size: 11px;
   font-weight: 700;
   line-height: 16px;
@@ -596,13 +600,13 @@ body.popup_chat_frame,
   padding: 0;
 }
 
-:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--statusAndName {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-EllipsisName--statusAndName {
   height: 16px;
   margin: 0;
 }
 
 /* Steam means to fade a long name or second line out, but its mask is not valid and the text is cut through a letter. */
-:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--playerName {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-EllipsisName--playerName {
   color: var(--tt-text);
   font-size: 13px;
   font-weight: 600;
@@ -610,16 +614,16 @@ body.popup_chat_frame,
   text-overflow: ellipsis;
 }
 
-:is(.friendlistListContainer, .chatTabList) .friend.offline .steam-EllipsisName--playerName {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend.offline .steam-EllipsisName--playerName {
   color: var(--tt-text-muted);
 }
 
-.friendlistListContainer .friendGroup .friend .ContextMenuButton .SVGIcon_DownArrowContextMenu,
-:is(.friendlistListContainer, .chatTabList) .friend .steam-narrowWidth--PersonaStatusIcon svg path {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .ContextMenuButton.ContextMenuButton .SVGIcon_DownArrowContextMenu,
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-narrowWidth--PersonaStatusIcon svg path {
   fill: var(--tt-text-muted);
 }
 
-:is(.friendlist, .chatTabList) .steam-narrowWidth--SnoozeContainer.steam-narrowWidth--SnoozeContainer .steam-narrowWidth--SnoozeZ.steam-narrowWidth--SnoozeZ {
+:is(.friendlist, .chatTabList, .groupMemberList) .steam-narrowWidth--SnoozeContainer.steam-narrowWidth--SnoozeContainer .steam-narrowWidth--SnoozeZ.steam-narrowWidth--SnoozeZ {
   color: var(--tt-text-muted);
   filter: none;
 }
@@ -629,18 +633,18 @@ body.popup_chat_frame,
   display: none;
 }
 
-.friendlistListContainer .friendGroup .friend .ContextMenuButton:hover .SVGIcon_DownArrowContextMenu {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .ContextMenuButton.ContextMenuButton:hover .SVGIcon_DownArrowContextMenu {
   fill: var(--tt-text);
 }
 
 /* Game and what the friend does in it share one line, so every row keeps two lines. */
-:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--richPresenceContainer {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-EllipsisName--richPresenceContainer {
   flex-direction: row;
   gap: 6px;
   height: 16px;
 }
 
-:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
   display: block;
   min-width: 0;
   margin: 0;
@@ -652,19 +656,23 @@ body.popup_chat_frame,
   mask: none;
 }
 
-:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel {
   flex: 0 1 auto;
 }
 
-:is(.friendlistListContainer, .chatTabList) .friend.ingame .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
-  color: var(--accent, #c8f542);
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend.ingame .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  color: var(--tt-ingame);
 }
 
-:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--gameName + .steam-EllipsisName--richPresenceLabel {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend.online .steam-EllipsisName--gameName.steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  color: var(--tt-online);
+}
+
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-EllipsisName--gameName + .steam-EllipsisName--richPresenceLabel {
   flex: 1 1 0;
 }
 
-:is(.friendlistListContainer, .chatTabList) .friend .steam-EllipsisName--gameName + .steam-EllipsisName--richPresenceLabel::before {
+:is(.friendlistListContainer, .chatTabList, .groupMemberList) .friend .steam-EllipsisName--gameName + .steam-EllipsisName--richPresenceLabel::before {
   content: "\00b7";
   margin-inline-end: 6px;
 }
@@ -800,7 +808,7 @@ body.popup_chat_frame,
 }
 
 .steam-miniProfileContent .steam-miniProfileGameContainer .steam-ingame.steam-ingame {
-  color: var(--accent, #c8f542);
+  color: var(--tt-ingame);
 }
 
 .steam-miniProfileContent .steam-miniProfileGameContainer .steam-ingame :is(.steam-gameState, .steam-richPresence) {
@@ -947,6 +955,11 @@ body.popup_chat_frame,
   padding: 0;
 }
 
+/* A friend who is offline has no second line here. */
+.chatTabList .steam-ChatTab .labelHolder > :only-child {
+  height: 32px;
+}
+
 .chatTabList .steam-ChatTab .steam-ChatTabTransitionGroup--CloseButton {
   display: grid;
   place-items: center;
@@ -989,12 +1002,15 @@ body.popup_chat_frame,
 }
 
 .chatWindow .chatHistory .msg.timeDivision {
+  margin: 14px 0 8px;
+  padding: 0;
   color: var(--tt-text-muted);
   font-size: 11px;
   font-weight: 600;
 }
 
-.chatWindow .timeDivision :is(.preHorizDivider, .horizDivider) {
+.chatWindow .chatHistory .timeDivision :is(.preHorizDivider, .horizDivider) {
+  flex: 1;
   background-color: var(--tt-line);
 }
 
@@ -1116,6 +1132,14 @@ body.popup_chat_frame,
   fill: currentColor;
 }
 
+.chatWindow .chatEntry .steam-NewEmoticonIndicator {
+  background: none;
+}
+
+.chatWindow .chatEntry .steam-NewEmoticonIndicator > * {
+  background: var(--accent, #c8f542);
+}
+
 .chatWindow .chatEntry .steam-narrowWidth--chatEntryActionsContainer {
   max-height: none;
 }
@@ -1152,6 +1176,1026 @@ body.popup_chat_frame,
   margin: 0;
 }
 
+/* Messages: the sender's picture stands in a column of its own, name and texts beside it share one edge. */
+.chatWindow .chatHistory {
+  margin: 0 6px;
+  padding: 6px 6px 12px;
+}
+
+.chatWindow .ChatRoomSpeaker.ChatRoomSpeaker {
+  z-index: 1;
+  height: 20px;
+  margin-top: 12px;
+}
+
+.chatWindow .ChatRoomSpeaker .speaker {
+  align-items: baseline;
+  gap: 8px;
+  height: 20px;
+  margin: 0;
+  padding: 0 0 0 40px;
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .ChatRoomSpeaker .speaker .speakerHoverArea {
+  align-items: center;
+  height: 20px;
+}
+
+.chatWindow .ChatRoomSpeaker .speakerHoverArea > div:not([class]) {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 0;
+}
+
+.chatWindow .ChatRoomSpeaker .speaker .speakerAvatar.speakerAvatar {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  transform: none;
+}
+
+.chatWindow .ChatRoomSpeaker .speaker .speakerStatus {
+  display: none;
+}
+
+.chatWindow .ChatRoomSpeaker .speaker .speakerName.speakerName,
+.chatWindow .ChatMsgSlashEmote .speaker .speakerName.speakerName {
+  margin: 0;
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.chatWindow .speaker .speakerName .playerNickname {
+  color: var(--tt-text-muted);
+  font-weight: 400;
+}
+
+.chatWindow .speaker .speakerTimeStamp {
+  align-self: auto;
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chatWindow .ChatRoomSpeaker .speaker .rankIcon {
+  position: static;
+  order: 1;
+  margin-inline-start: 6px;
+}
+
+.chatWindow .ChatRoomSpeaker .speaker .rankIcon > * {
+  position: static;
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.chatWindow .ChatRoomSpeaker .speaker .rankIcon .SVGIcon_Crown {
+  background: none;
+  fill: var(--tt-rare);
+  stroke: none;
+}
+
+.chatWindow .chatHistory .msg:not(.timeDivision, .ChatMsgSlashEmote, .ChatMessageInvite) {
+  margin: 0 0 0 36px;
+  padding: 1px 4px;
+  border-radius: var(--radius, 6px);
+}
+
+.chatWindow .chatHistory .ChatMessageBlock > .msg:last-child {
+  min-height: 18px;
+}
+
+.chatWindow .chatHistory .msg .msgText.msgText {
+  margin: 0;
+  color: var(--tt-text);
+}
+
+.chatWindow .chatHistory .steam-MsgWithAddons:hover {
+  background: var(--tt-raised);
+}
+
+.chatWindow .chatHistory .msg .FriendChatTimeStamp.FriendChatTimeStamp {
+  top: 3px;
+  inset-inline-start: -36px;
+  width: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tt-text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* The first message lies beside the picture and has its time beside the name. */
+.chatWindow .chatHistory .ChatSpeaker + .msg .FriendChatTimeStamp {
+  display: none;
+}
+
+.chatWindow .chatHistory .msg.serverMsg .msgText.msgText {
+  color: var(--tt-text-muted);
+  text-align: start;
+}
+
+.chatWindow .chatHistory .msg.timeDivision.new_messages {
+  color: var(--accent, #c8f542);
+}
+
+.chatWindow .chatHistory .msg.ChatMsgSlashEmote {
+  margin: 0;
+  padding: 4px 0;
+}
+
+.chatWindow .chatHistory .msg.ChatMsgSlashEmote .speaker {
+  margin: 0;
+  background: none;
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .chatHistory .msg.ChatMsgSlashEmote .msgText.msgText {
+  color: var(--tt-text-muted);
+}
+
+/* What can be done with a message, over its corner. */
+.chatWindow .steam-MsgWithAddons .steam-Addons {
+  top: -28px;
+  gap: 2px;
+  margin: 0 6px 0 0;
+  padding: 2px;
+  border: 1px solid var(--tt-line);
+  border-radius: 8px;
+  background: var(--surface-strong, #09090a);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 40%);
+}
+
+.chatWindow .steam-MsgWithAddons .steam-Addons > * {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .steam-MsgWithAddons .steam-Addons > :not(:first-child) {
+  margin: 0;
+}
+
+.chatWindow .steam-MsgWithAddons .steam-Addons > *:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+  fill: currentColor;
+}
+
+.chatWindow .steam-Addons > * svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chatWindow .steam-MessageReaction {
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin: 4px 4px 2px 0;
+  padding: 0 6px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: var(--surface-card, #18181b);
+}
+
+.chatWindow .steam-MessageReaction:hover {
+  background: var(--tt-hover);
+}
+
+.chatWindow .steam-MessageReactions--ReactionCount {
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chatWindow .steam-OpenPickerButton {
+  align-self: center;
+  color: var(--tt-text-muted);
+  stroke: var(--tt-text-muted);
+}
+
+/* Links and mentions. */
+.chatWindow .chatHistory .msg .msgText a:not(.chatImageURL) {
+  color: var(--tt-text);
+}
+
+.chatWindow .chatHistory .msg .msgText > a {
+  border-bottom: 1px solid var(--tt-text-muted);
+}
+
+.chatWindow .chatHistory .msg .msgText > a:hover {
+  border-bottom-color: var(--tt-text);
+}
+
+.chatWindow .chatHistory span.mention {
+  padding: 1px 6px;
+  border: 0;
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.chatWindow .chatHistory span.mention.me {
+  background: var(--tt-tint-mid);
+  color: var(--accent, #c8f542);
+}
+
+.chatWindow .chatHistory .MentionAtSymbol.MentionAtSymbol {
+  color: inherit;
+}
+
+/* What a link brings along: page, video, shared item, invitation. */
+.chatWindow .chatHistory .msg :is(.ChatMessageOpenGraph, .SteamPublishedFile, .BBCodeYouTubeComponent:not(.Minimized), .BBCodeOEmbedComponent:not(.Minimized)),
+.chatWindow .chatHistory .ChatMessageInvite.ChatMessageInvite {
+  box-sizing: border-box;
+  margin: 6px 0;
+  padding: 10px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+  color: var(--tt-text-muted);
+  font-family: inherit;
+}
+
+.chatWindow .chatHistory .OpenGraphImgBackground {
+  display: none;
+}
+
+.chatWindow .chatHistory :is(.OpenGraphImgContainer, .ChatLargeImageContainer) {
+  border: 0;
+  border-radius: 8px;
+  background: var(--tt-raised);
+}
+
+.chatWindow .chatHistory .OpenGraphContent .OpenGraphImgContainer {
+  margin: 0 12px 0 0;
+}
+
+.chatWindow .chatHistory .ChatMessageOpenGraph_Body {
+  padding: 0;
+}
+
+.chatWindow .chatHistory .ChatMessageOpenGraph .OpenGraphFooter {
+  margin-top: 8px;
+  transform: none;
+}
+
+.chatWindow .chatHistory .msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title,
+.chatWindow .chatHistory .BBCodeTitle {
+  color: var(--tt-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chatWindow .chatHistory .msg .ChatMessageOpenGraph_Title.ChatMessageOpenGraph_Title:hover {
+  text-decoration: underline;
+}
+
+.chatWindow .chatHistory .msg .ChatMessageOpenGraph_Description,
+.chatWindow .chatHistory .BBCodeDetails {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  text-shadow: none;
+}
+
+.chatWindow .chatHistory .msg .OpenGraphMessageURL {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chatWindow .chatHistory .msg .OpenGraphFooter :is(.OpenGraphMessageURL, .OpenGraphMessageURL_full) {
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .chatHistory .OpenGraphURLButton .SVGIcon_CopyToClipboard {
+  stroke: var(--tt-text-muted);
+}
+
+.chatWindow .chatHistory .OpenGraphURLButton:hover .SVGIcon_CopyToClipboard {
+  stroke: var(--tt-text);
+}
+
+.chatWindow .chatHistory .chatImageContainer .chatImageFull {
+  border-radius: 8px;
+}
+
+.chatWindow .chatHistory .chatImageContainer .LoadingImage {
+  border: 1px dashed var(--tt-line);
+  border-radius: 8px;
+  background: none;
+  box-shadow: none;
+  color: var(--tt-text-muted);
+  text-transform: none;
+}
+
+.chatWindow .msgText .spoilerMsgText {
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: var(--surface-card, #18181b);
+}
+
+.chatWindow .ScrollToBottomButton > span {
+  padding: 6px 12px;
+  border: 1px solid var(--tt-line);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--tt-raised);
+  box-shadow: none;
+  color: var(--tt-text);
+}
+
+.chatWindow .ScrollToBottomButton.UnreadMessages > span {
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+  font-weight: 600;
+}
+
+.chatWindow .LoadingOlderMessages {
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Names offered after an "@". */
+.chatWindow .mentionDialog {
+  inset-inline: 6px;
+  padding: 4px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-strong, #09090a);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+}
+
+.chatWindow .mentionDialog .mentionSearchText {
+  margin: 0;
+  padding: 7px 10px;
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .mentionDialog .suggestOption.suggestOption {
+  position: relative;
+  margin: 0;
+  padding: 0 10px 0 36px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 32px;
+}
+
+.chatWindow .mentionDialog .suggestOption.suggestOption:not(:has(.mentionAvatar)) {
+  padding-inline-start: 10px;
+}
+
+.chatWindow .mentionDialog .suggestOption.suggestOption.selected {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.chatWindow .mentionDialog .suggestOption .mentionAvatar.mentionAvatar {
+  top: 6px;
+  inset-inline-start: 8px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 5px;
+}
+
+.chatWindow .mentionDialog .suggestOption .nickname,
+.chatWindow .mentionDialog .SlashCommandSuggestion_SlashCommandDescription {
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .mentionDialog .SlashCommandSuggestion {
+  margin: 0;
+}
+
+.chatWindow .mentionDialog .SlashCommandSuggestion_SlashCommand,
+.chatWindow .mentionDialog .mentionSearchMatch {
+  color: var(--tt-text);
+  font-weight: 600;
+}
+
+/* Invitations into a game, a trade or a group. Steam writes a side margin into the style attribute. */
+.chatWindow .chatHistory .ChatMessageInvite.ChatMessageInvite {
+  margin-inline: 40px 10px !important;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite.ChatMessageInvite :is(.leftInviteContainer, .rightInviteContainer) {
+  padding: 0;
+  overflow: visible;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite.ChatMessageInvite .leftInviteContainer {
+  margin-inline-end: 14px;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite .productImage {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite .productImage.productImageBlur {
+  display: none;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite .centerBlock {
+  margin-bottom: 10px;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite .productName {
+  color: var(--tt-text);
+  font-family: var(--tt-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 22px;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite.ChatMessageInvite .invitedTimeLabel {
+  position: static;
+  order: 1;
+  text-align: start;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite.ChatMessageInvite .invitedTimeLabel,
+.chatWindow .chatHistory .ChatMessageInvite .groupAlreadyJoined {
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  text-transform: none;
+}
+
+.chatWindow .chatHistory .ChatMessageInvite .playingWithLine {
+  border-color: color-mix(in srgb, var(--tt-text-muted) 45%, transparent);
+}
+
+.chatWindow .chatHistory .ChatMessageInvite .playingWithExtraCount {
+  color: var(--tt-text-muted);
+}
+
+.chatWindow .chatHistory .ChatMessageInvite .acceptButtonsGroup {
+  gap: 6px;
+}
+
+.chatWindow .chatHistory .TradeOfferInvite .leftInviteContainer .SVGIcon_Trade {
+  background: var(--tt-raised);
+  box-shadow: none;
+}
+
+/* Group chat: channels and members stand on the frame, the conversation with its input row is the one card between them. */
+.multiChatDialog .chatDialogs:has(> .namedGroup[data-activechat="true"]) {
+  border: 0;
+  background: none;
+}
+
+.MultiUserChat .chatRoomGroupHeader {
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 6px 6px;
+  border: 0;
+}
+
+.namedGroup .chatRoomGroupHeader {
+  display: grid;
+  grid-template: "avatar name buttons" 20px "avatar stats buttons" 16px / auto minmax(0, 1fr) auto;
+  gap: 0 10px;
+  padding: 8px 0 8px 6px;
+}
+
+.namedGroup .chatRoomGroupControls {
+  display: contents;
+}
+
+.namedGroup .chatRoomGroupHeader .ChatRoomGroupAvatar {
+  grid-area: avatar;
+}
+
+.chatRoomGroupHeader .ChatRoomGroupAvatar {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: 8px;
+  background: var(--tt-raised);
+  box-shadow: none;
+}
+
+.steam-ChatTab .ChatRoomGroupAvatar {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--radius, 6px);
+  background: var(--tt-raised);
+}
+
+:is(.chatRoomGroupHeader, .steam-ChatTab) .ChatRoomGroupAvatar :is(.ChatRoomGroupAvatar_initials, .ChatRoomGroupAvatar_Avatar) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: none;
+  color: var(--tt-text-muted);
+  font-weight: 600;
+  line-height: 1;
+  -webkit-text-fill-color: currentColor;
+}
+
+.chatRoomGroupHeader .ChatRoomGroupAvatar_initials {
+  font-size: 14px;
+}
+
+.steam-ChatTab .ChatRoomGroupAvatar_initials.ChatRoomGroupAvatar_initials {
+  font-size: 10px;
+}
+
+.chatRoomGroupHeader .chatRoomGroupHeaderNameandTag {
+  flex-flow: row;
+  grid-area: name;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chatRoomGroupHeader .chatRoomGroupHeaderName {
+  flex: 0 1 auto;
+  margin: 0;
+  color: var(--tt-text);
+  font-family: var(--tt-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 20px;
+}
+
+.chatRoomGroupHeader .chatRoomGroupHeaderTagline {
+  flex: 1 1 0;
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.namedGroup .chatRoomGroupHeader .chatRoomGroupStats {
+  flex-direction: row;
+  grid-area: stats;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.chatRoomGroupHeader .statMemberStat {
+  align-items: center;
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 16px;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.chatRoomGroupHeader .statMembersTotal .statCircle {
+  display: none;
+}
+
+/* The line of the avatars, as a key to the two numbers. */
+.chatRoomGroupHeader .statCircle {
+  width: 10px;
+  height: 2px;
+  margin-inline-end: 6px;
+  border-radius: 0;
+}
+
+.chatRoomGroupHeader .statMembersOnline .statCircle {
+  background: var(--tt-online);
+}
+
+.chatRoomGroupHeader .statMembersInGame .statCircle {
+  background: var(--tt-ingame);
+}
+
+.chatRoomGroupHeader .chatRoomOptions {
+  grid-area: buttons;
+  gap: 6px;
+  margin: 0;
+}
+
+.chatRoomGroupHeader .chatRoomButton.chatRoomButton {
+  --friends-chat-button-icon-fill: var(--tt-text-muted);
+  --friends-chat-button-icon-stroke: var(--tt-text-muted);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 8px;
+  background: var(--surface-card, #18181b);
+  transition: background-color 0.14s ease;
+}
+
+.chatRoomGroupHeader .chatRoomButton.chatRoomButton:hover:not(.Disabled) {
+  --friends-chat-button-icon-fill: var(--tt-text);
+  --friends-chat-button-icon-stroke: var(--tt-text);
+  background: var(--tt-raised);
+}
+
+.chatRoomGroupHeader .chatRoomButton.chatRoomButton .SVGIcon_Button {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* The bubble is drawn up and to the left in its frame. */
+.chatRoomGroupHeader .chatRoomButton.chatRoomButton .SVGIcon_ChatSettings {
+  translate: 1px 1px;
+}
+
+/* Channels. */
+.chatRoomGroupNavColumn.chatRoomGroupNavColumn {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup {
+  margin-bottom: 12px;
+}
+
+.chatRoomGroupNavColumn .ChannelTypeTitle {
+  align-items: center;
+  height: 28px;
+  margin-bottom: 2px;
+  padding: 0 6px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.chatRoomGroupNavColumn .ChannelTypeTitle .ChannelTypeLabel {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatRoomGroupNavColumn .ChannelTypeTitle .ChannelTypeLabel:hover:not(.NoPermission) {
+  color: var(--tt-text);
+}
+
+.chatRoomGroupNavColumn .ChatRoomAddRoomBtn.ChatRoomAddRoomBtn {
+  color: var(--tt-text-muted);
+}
+
+.chatRoomGroupNavColumn .ChatRoomAddRoomBtn.ChatRoomAddRoomBtn:hover:not(.NoPermission) {
+  color: var(--tt-text);
+}
+
+.chatRoomGroupNavColumn .ChatRoomAddRoomBtn.ChatRoomAddRoomBtn .SVGIcon_PlusCircle.SVGIcon_PlusCircle {
+  fill: none;
+  stroke: currentColor;
+  filter: none;
+}
+
+.chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand {
+  display: grid;
+  place-items: center;
+  inset-inline-end: 6px;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand:hover {
+  background: var(--tt-raised);
+}
+
+.chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand svg {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand .SVGIcon_Pin :is(.head, .point) {
+  fill: var(--tt-text-muted);
+}
+
+.chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand .SVGIcon_Pin .ground {
+  fill: var(--tt-text-muted);
+  stroke: var(--tt-text-muted);
+}
+
+.chatRoomGroupNavColumn .chatRoomGroupNavCollapseExpand .SVGIcon_Pin.SVGIcon_Pin:hover {
+  filter: none;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel {
+  align-items: center;
+  height: 32px;
+  margin: 0 6px 2px 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  color: var(--tt-text-muted);
+  transition: background-color 0.14s ease;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel:hover {
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel.ActiveTextChannel {
+  background: var(--tt-tint-soft);
+  color: var(--tt-text);
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannelIcon {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* The lines fill less than half of the drawing. */
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannelIcon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelIcon .SVGIcon_TextRoom.SVGIcon_TextRoom {
+  color: inherit;
+  fill: none;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelIcon .TextLines.TextLines {
+  stroke: currentColor;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel .chatRoomTextChannelName {
+  margin: 0;
+  padding: 0 0 0 8px;
+  color: inherit;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.chatRoomGroupNavColumn .chatRoomTextChannelUnreadNumber {
+  width: auto;
+  min-width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: var(--accent, #c8f542);
+  color: var(--tt-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.chatRoomGroupNavCollapsed.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel {
+  padding: 0 12px;
+}
+
+.chatRoomGroupNavCollapsed.chatRoomGroupNavColumn .ChannelTypeTitle .ChatRoomAddRoomBtn {
+  display: grid;
+  align-items: center;
+  height: 28px;
+}
+
+.chatRoomGroupNavCollapsed.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannelName {
+  top: 0;
+  inset-inline-start: 46px;
+}
+
+.chatRoomGroupNavCollapsed.chatRoomGroupNavColumn .chatRoomTextChannelsGroup .chatRoomTextChannel:hover .chatRoomTextChannelName {
+  bottom: auto;
+  padding: 0 12px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  background: var(--tt-raised);
+  line-height: 32px;
+}
+
+/* Conversation. */
+.namedGroup .ChatRoomGroupDialog_history {
+  border: 1px solid var(--tt-line);
+  border-bottom: 0;
+  border-radius: var(--tt-card-radius) var(--tt-card-radius) 0 0;
+  background: var(--surface, #111113);
+}
+
+.friendsui-container .chatDialogs .chatWindow.namedGroup .chatEntry {
+  margin-inline-end: 226px;
+  border: 1px solid var(--tt-line);
+  border-radius: 0 0 var(--tt-card-radius) var(--tt-card-radius);
+  background: var(--surface, #111113);
+  transition: margin 0.32s ease-in-out;
+}
+
+.friendsui-container .chatDialogs .chatWindow.namedGroup :has(.MemberListViewCompact) > .chatEntry {
+  margin-inline-end: 52px;
+}
+
+/* Members. */
+.MemberListColumn {
+  margin-inline-start: 6px;
+}
+
+.MemberListColumn .chatRoomMembers {
+  border: 0;
+}
+
+.MemberListColumn .MemberListOptionsContainer {
+  align-items: flex-start;
+  gap: 6px;
+  height: 34px;
+}
+
+.MemberListColumn .MemberListOptionsContainer .MemberListOption {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 8px;
+  opacity: 1;
+  transition: background-color 0.14s ease;
+}
+
+.MemberListViewCompact.MemberListColumn .MemberListOptionsContainer {
+  justify-content: flex-start;
+}
+
+.MemberListViewCompact.MemberListColumn .MemberListOptionsContainer .MemberListOption {
+  margin-inline-start: 6px;
+}
+
+.MemberListColumn .MemberListOptionsContainer .MemberListOption:hover {
+  background: var(--tt-raised);
+}
+
+.MemberListColumn .MemberListOptionsContainer .SVGIcon_DoubleArrow {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.MemberListColumn .MemberListOptionsContainer .SVGIcon_DoubleArrow :is(path, polyline, line) {
+  stroke: var(--tt-text-muted);
+}
+
+.MemberListColumn .MemberListOptionsContainer .MemberListOption:hover .SVGIcon_DoubleArrow :is(path, polyline, line) {
+  stroke: var(--tt-text);
+}
+
+.MemberListColumn:not(.MemberListViewCompact) .MemberListOptionsContainer .socialInputContainer {
+  flex: 1 1 0;
+  width: auto;
+  max-height: none;
+  margin: 0;
+}
+
+.MemberListColumn .chatRoomMembers .friendGroup .groupName {
+  box-sizing: border-box;
+  align-items: center;
+  margin: 0;
+  padding: 0 8px 0 6px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.MemberListColumn:not(.MemberListViewCompact) .chatRoomMembers .groupName :is(.groupIcon, .ExpandPlusMinus) {
+  display: none;
+}
+
+.MemberListColumn:not(.MemberListViewCompact) .chatRoomMembers .groupName .groupLabelsContainer {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.MemberListColumn .chatRoomMembers .friendGroup .groupName .groupCount {
+  margin: 0;
+  color: var(--tt-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chatRoomMembers.groupMemberList .friendGroup .friend {
+  position: relative;
+  box-sizing: border-box;
+  align-items: center;
+  height: 36px;
+  margin: 0;
+  padding: 0 8px 0 6px;
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  color: var(--tt-text-muted);
+  transition: background-color 0.14s ease;
+}
+
+.chatRoomMembers.groupMemberList .friendGroup .friend:is(:hover, .Friend_ContextMenuActive) {
+  background: var(--tt-raised);
+}
+
+.groupMemberList .friendGroup .friend .avatarHolder.avatarHolder,
+.groupMemberList .friendGroup .friend .avatarHolder.avatarHolder img.avatar {
+  width: 28px;
+  height: 28px;
+}
+
+.groupMemberList .friendGroup .friend .labelHolder.labelHolder {
+  height: 32px;
+  margin: 0 0 0 8px;
+  padding: 0;
+}
+
+.groupMemberList .friend .labelHolder.labelHolder .steam-EllipsisName--richPresenceContainer .steam-EllipsisName--richPresenceLabel.steam-EllipsisName--richPresenceLabel {
+  margin: 0;
+  font-size: 11px;
+}
+
+/* Crown and friend mark stand at the end of the name's line, not on the picture's corners. */
+.MemberListColumn .friend :is(.rankIcon, .chatMemberFriendIcon) {
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 8px;
+}
+
+.MemberListColumn .friend .rankIcon:has(+ .chatMemberFriendIcon) {
+  inset-inline-end: 26px;
+}
+
+.MemberListColumn .friend .rankIcon > *,
+.MemberListColumn .friend .chatMemberFriendIcon > svg {
+  position: static;
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.MemberListColumn .friend .rankIcon.rankIcon .SVGIcon_Crown {
+  margin: 0;
+  background: none;
+  fill: var(--tt-rare);
+  stroke: none;
+}
+
+.MemberListColumn .friend .chatMemberFriendIcon svg .Outline {
+  display: none;
+}
+
+.MemberListColumn .friend .chatMemberFriendIcon svg :is(circle, path) {
+  fill: var(--tt-text-muted);
+}
+
+.MemberListColumn .friend :is(.rankIcon, .chatMemberFriendIcon) ~ .labelHolder .steam-EllipsisName--statusAndName {
+  margin-inline-end: 18px;
+}
+
+.MemberListColumn .friend .rankIcon + .chatMemberFriendIcon ~ .labelHolder .steam-EllipsisName--statusAndName {
+  margin-inline-end: 36px;
+}
+
 .steam-FriendsListAnchored {
   background: var(--surface-strong, #09090a);
   border-top: 1px solid var(--tt-line);
@@ -1166,12 +2210,10 @@ body.popup_chat_frame,
   border-top: 1px solid var(--tt-line);
 }
 
-.steam-ChatTabContent_ChatRoom {
-  background: var(--surface, #111113);
-}
-
-.steam-ChatTabContent_ChatRoomName {
+.steam-ChatTabContent_ChatRoomName.steam-ChatTabContent_ChatRoomName {
   color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .steam-ChatEntry:hover {

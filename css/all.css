@@ -12,6 +12,9 @@
   --tt-text-muted: var(--text-muted, #9b9ba2);
   --tt-ink: var(--accent-ink, #0c0f02);
   --tt-rare: #d5af44;
+  /* A dark pick is lightened until it can be read on the surfaces. */
+  --tt-ingame: oklch(from var(--ingame, #c8f542) max(l, 0.6) c h);
+  --tt-online: oklch(from var(--online, #57b9e6) max(l, 0.6) c h);
   --tt-accent-hover: color-mix(in srgb, var(--accent, #c8f542) 92%, #fff);
   --tt-body: Inter, system-ui, sans-serif;
   --tt-display: "Inter Tight", Inter, system-ui, sans-serif;
@@ -374,11 +377,11 @@ html.responsive .DialogMenuPosition > ._DialogInputContainer > [aria-selected="t
 }
 
 .miniprofile_hover .playersection_avatar.border_color_online {
-  border-color: var(--online, #57b9e6);
+  border-color: var(--tt-online);
 }
 
 .miniprofile_hover .playersection_avatar.border_color_in-game {
-  border-color: var(--accent, #c8f542);
+  border-color: var(--tt-ingame);
 }
 
 .miniprofile_hover .playersection_avatar.border_color_offline {
@@ -396,7 +399,7 @@ html.responsive .DialogMenuPosition > ._DialogInputContainer > [aria-selected="t
 }
 
 .miniprofile_hover .miniprofile_game_name.miniprofile_game_name {
-  color: var(--accent, #c8f542);
+  color: var(--tt-ingame);
   font: 600 13px/18px var(--tt-body);
 }
 

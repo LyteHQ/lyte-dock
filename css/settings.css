@@ -629,22 +629,6 @@ section[id^="lyte-settings-"] h2.lyte-section-title::before {
   background: var(--tt-ink);
 }
 
-.steam-ResponsivePageList--PagedSettingsDialog .DialogDropDown._DialogInputContainer {
-  border: 1px solid var(--tt-line);
-  border-radius: calc(var(--tt-card-radius) - 4px);
-  background: var(--tt-raised);
-  color: var(--tt-text);
-}
-
-.steam-ResponsivePageList--PagedSettingsDialog .DialogDropDown._DialogInputContainer:hover {
-  background: var(--tt-hover);
-}
-
-.steam-ResponsivePageList--PagedSettingsDialog .DialogDropDown :is(svg, polygon, path) {
-  color: var(--tt-text-muted);
-  fill: currentColor;
-}
-
 .steam-ResponsivePageList--PagedSettingsDialog .DialogHeader {
   color: var(--tt-text);
 }

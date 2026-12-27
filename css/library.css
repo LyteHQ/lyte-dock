@@ -386,7 +386,7 @@ html[data-theme-scrollbar="accent"] .steam-AppDetailsOverlayTransitionGroup--Con
 }
 
 .steam-GameListEntryContainer--Container.steam-GameListEntryContainer--Running {
-  color: var(--ingame, #7fce5b);
+  color: var(--tt-ingame);
 }
 
 .steam-GameListEntryContainer--Container:is(.steam-GameListEntryContainer--Updating, .steam-GameListEntryContainer--Synchronizing, .steam-GameListEntryContainer--CloudError, .steam-GameListEntryContainer--CloudOutOfDate) {
@@ -1017,7 +1017,7 @@ html[data-theme-shelf-style="cards"] .steam-ShowcaseOuter {
   height: 9px;
   margin-inline: 2px 1px;
   border-radius: 1px;
-  background-color: var(--accent, #c8f542);
+  background-color: var(--tt-ingame);
   transform: skewX(var(--tt-slant));
 }
 

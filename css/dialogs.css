@@ -239,3 +239,464 @@ body.ModalDialogBody {
 .steam-Off--Toggle .steam-Highlight--ToggleSwitch.steam-Highlight--On {
   background: var(--tt-text);
 }
+
+/* Settings of a group chat: pages at the left like the settings window, one column of cards beside them. */
+.steam-NavTitle--Container {
+  width: 100%;
+  background: var(--surface, #111113);
+}
+
+.steam-NavTitle--Container > .steam-Container--Nav {
+  flex: none;
+  box-sizing: border-box;
+  width: 212px;
+  max-width: none;
+  padding: 24px 8px 12px;
+  border-inline-end: 1px solid var(--tt-line);
+  background: var(--surface-strong, #09090a);
+}
+
+.steam-Container--Nav > .steam-NavTitle {
+  margin: 0 0 10px;
+  padding-inline: 16px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.steam-Container--Nav > .steam-NavItems {
+  gap: 2px;
+}
+
+.steam-Container--Nav > .steam-NavItems > .steam-NavItem,
+.steam-Container--Nav > .steam-LeaveButton {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: var(--tt-item-radius);
+  font-size: 13px;
+  line-height: 36px;
+  white-space: nowrap;
+}
+
+.steam-Container--Nav > .steam-NavItems > .steam-NavItem {
+  color: var(--tt-text-muted);
+}
+
+.steam-Container--Nav > .steam-NavItems > .steam-NavItem:hover {
+  background: var(--tt-hover);
+  color: var(--tt-text);
+}
+
+.steam-Container--Nav > .steam-NavItems > .steam-NavItem.steam-Nav--Active {
+  background: none;
+  color: var(--tt-ink);
+  font-weight: 600;
+}
+
+.steam-NavItem.steam-Nav--Active::before {
+  content: "";
+  position: absolute;
+  inset: 0 4px;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--accent, #c8f542);
+  transform: skewX(var(--tt-slant));
+}
+
+.steam-Container--Nav > .steam-LeaveButton {
+  padding-inline: 8px 16px;
+}
+
+.steam-Container--Nav > .steam-LeaveButton:hover {
+  background: var(--tt-raised);
+}
+
+.steam-Container--Nav > .steam-LeaveButton svg {
+  width: 28px;
+  height: 28px;
+  margin: 0 2px 0 0;
+}
+
+.steam-NavTitle--Container > .steam-NavTitle--Content {
+  min-width: 0;
+  background: none;
+}
+
+.steam-NavTitle--Content > .steam-DialogContent.steam-DialogContent {
+  margin: 0;
+  padding: 24px 24px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.steam-NavTitle--Content .steam-DialogTitle--DialogTitle {
+  --tt-family: var(--tt-display);
+  margin: 0 40px 16px 0;
+  color: var(--tt-text);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.steam-NavTitle--Content .DialogBody {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+}
+
+.steam-NavTitle--Content .DialogLabel {
+  margin: 0 0 6px;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.steam-NavTitle--Content input.DialogInput.DialogInput {
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--tt-item-radius);
+  background: var(--tt-raised);
+  box-shadow: none;
+  color: var(--tt-text);
+  font-size: 13px;
+}
+
+.steam-NavTitle--Content input.DialogInput.DialogInput:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 1px var(--accent, #c8f542);
+}
+
+.steam-NavTitle--Content .DialogHBar {
+  margin: 0 0 6px;
+  background: var(--tt-line);
+}
+
+/* Page "General": the group's picture has the shape of every other picture. */
+.steam-General .steam-AvatarAndUser {
+  flex: none;
+  width: 160px;
+  padding: 0;
+  border-radius: 0;
+}
+
+.steam-General .steam-AvatarAndUser .steam-General--Avatar {
+  z-index: auto;
+  box-sizing: border-box;
+  width: 160px;
+  height: 160px;
+  margin: 0 0 6px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+  box-shadow: none;
+}
+
+.steam-General .steam-AvatarAndUser .steam-General--Avatar:hover {
+  border-color: var(--tt-line-strong);
+  filter: none;
+  transform: none;
+}
+
+.steam-General .steam-AvatarAndUser .DialogButton {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+}
+
+.steam-General .steam-AvatarAndUser .steam-NoIconLabel {
+  pointer-events: none;
+  color: var(--tt-text-muted);
+}
+
+.steam-General .friend.groupOwnerFriend {
+  padding: 8px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-General .friend.groupOwnerFriend .steam-playerName {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steam-General .friend.groupOwnerFriend .steam-richPresenceLabel {
+  color: var(--tt-text-muted);
+  font-size: 12px;
+}
+
+/* Page "Channels". */
+.steam-NavTitle--Content .steam-ChannelsButtons {
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.steam-NavTitle--Content .steam-ChannelsButtons .DialogButton {
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.steam-NavTitle--Content .steam-ChannelsButtons .DialogButton svg {
+  margin: 0;
+}
+
+.steam-NavTitle--Content .DialogInnerBody {
+  padding: 0;
+  overflow-y: auto;
+}
+
+/* Rows of a page: a channel, a role, somebody invited or banned, a link. */
+.steam-NavTitle--Content .ChatGroupSettingsChannels_Row ._DialogRow._DialogRow {
+  align-items: center;
+  height: 40px;
+  margin: 0 0 6px;
+  padding: 0 14px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius);
+  background: var(--surface-card, #18181b);
+  color: var(--tt-text-muted);
+}
+
+.steam-NavTitle--Content ._DialogRow ._DialogRowLabel {
+  align-items: center;
+  gap: 8px;
+  color: var(--tt-text);
+  font-size: 13px;
+}
+
+.steam-NavTitle--Content ._DialogRow ._DialogRowLabel .HomeChannel {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.steam-NavTitle--Content ._DialogRow ._DialogRowSecondaryLabel {
+  font-size: 12px;
+  text-align: end;
+}
+
+.steam-NavTitle--Content :is(.InvitedUsersTable, .BannedUsersTable, .InviteLinksTable) th {
+  padding-inline: 10px;
+  color: var(--tt-text-muted);
+  font-weight: 600;
+}
+
+.steam-NavTitle--Content :is(.InvitedUsersTable, .BannedUsersTable) tr.hoverRow.hoverRow,
+.steam-NavTitle--Content .InviteLinksTable tbody tr {
+  background: none;
+}
+
+.steam-NavTitle--Content :is(.InvitedUsersTable, .BannedUsersTable, .InviteLinksTable) tbody td {
+  height: 48px;
+  padding: 0 10px;
+  border-block: 1px solid var(--tt-line);
+  background: var(--surface-card, #18181b);
+  font-size: 12px;
+}
+
+.steam-NavTitle--Content .DialogSpanningTable tbody td:first-child {
+  border-inline-start: 1px solid var(--tt-line);
+  border-radius: var(--tt-item-radius) 0 0 var(--tt-item-radius);
+}
+
+.steam-NavTitle--Content .DialogSpanningTable tbody td:last-child {
+  border-inline-end: 1px solid var(--tt-line);
+  border-radius: 0 var(--tt-item-radius) var(--tt-item-radius) 0;
+}
+
+.steam-NavTitle--Content .DialogSpanningTable .friend .steam-playerName {
+  color: var(--tt-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steam-NavTitle--Content .DialogSpanningTable .DialogButton.DialogButton {
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 26px;
+}
+
+/* Page "Permissions". */
+.steam-NavTitle--Content .steam-DirectMessageToggle {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--tt-line);
+  border-radius: var(--tt-card-radius);
+  background: var(--surface-card, #18181b);
+}
+
+.steam-NavTitle--Content .steam-DirectMessageToggle .steam-GamepadDialogContent--FieldLabel {
+  color: var(--tt-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.steam-NavTitle--Content .steam-Notification {
+  gap: 6px;
+  height: auto;
+  margin-bottom: 6px;
+  color: var(--tt-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.steam-NavTitle--Content .steam-Notification .SVGIcon_Lock .topLock {
+  fill: var(--tt-text-muted);
+}
+
+.steam-NavTitle--Content .steam-Notification .SVGIcon_Lock .baseLock {
+  stroke: var(--tt-text-muted);
+}
+
+.steam-NavTitle--Content .roleList {
+  gap: 0;
+  margin: 0;
+}
+
+.steam-NavTitle--Content .steam-PermissionsDescription {
+  color: var(--tt-text-muted);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.steam-NavTitle--Content .steam-PermissionsDescription a {
+  border: 0;
+  color: var(--tt-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.steam-NavTitle--Content .steam-RoleNameHeader {
+  align-items: center;
+  min-height: 0;
+  margin: 16px 0 6px;
+}
+
+.steam-NavTitle--Content .steam-RoleNameHeader .DialogLabel {
+  margin: 0;
+}
+
+.steam-NavTitle--Content .steam-RoleNameHeader .meKey {
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+}
+
+.steam-NavTitle--Content button.roleButton.roleButton.roleButton {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  margin: 0 0 6px;
+  padding: 0 14px;
+  background: var(--surface-card, #18181b);
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.steam-NavTitle--Content button.roleButton.roleButton.roleButton:enabled:hover {
+  background: var(--tt-raised);
+}
+
+.steam-NavTitle--Content .roleButton.roleButton.roleButton svg {
+  flex: none;
+  margin: 0 8px 0 0;
+}
+
+.steam-NavTitle--Content .roleButton.roleButton .roleSubtitle {
+  float: none;
+  margin-inline-start: auto;
+  color: var(--tt-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.steam-NavTitle--Content :is(.roleButton.owner .SVGIcon_Crown, button.roleButton.roleButton.currentUserRole .SVGIcon_DialogCheck, .meKey .SVGIcon_DialogCheck) {
+  opacity: 1;
+}
+
+.steam-NavTitle--Content :is(.roleButton.currentUserRole, .meKey) .SVGIcon_DialogCheck path {
+  stroke: var(--accent, #c8f542);
+}
+
+.steam-NavTitle--Content .roleButton .SVGIcon_Crown {
+  fill: var(--tt-rare);
+}
+
+.steam-NavTitle--Content .createNewRoleButton.createNewRoleButton {
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 0;
+  height: 36px;
+  margin: 6px 0 0 auto;
+  padding: 0 16px;
+}
+
+.steam-NavTitle--Content .createNewRoleButton.createNewRoleButton svg {
+  display: none;
+}
+
+/* Page "Invite link". */
+.steam-NavTitle--Content .inviteLinkContainer .DialogInputLabelGroup {
+  margin: 0;
+}
+
+.steam-NavTitle--Content .inviteLinkContainer .DialogInput_Wrapper._DialogLayout {
+  gap: 6px;
+  padding: 0;
+  background: none;
+}
+
+.steam-NavTitle--Content .inviteLinkContainer .DialogButton.DialogInput_CopyAction {
+  box-sizing: border-box;
+  height: 36px;
+  margin: 0;
+}
+
+.steam-NavTitle--Content .copiedAnimation {
+  color: var(--accent, #c8f542);
+  font-size: 12px;
+}
+
+.steam-NavTitle--Content .expireLinkInContainer {
+  gap: 10px;
+}
+
+.steam-NavTitle--Content .expireLinkInContainer .DialogLabel {
+  margin: 0;
+}
+
+.steam-NavTitle--Content .expireLinkInContainer .DialogDropDown._DialogInputContainer {
+  height: 36px;
+  margin: 0;
+  padding-inline-start: 12px;
+  text-align: start;
+}
+
+.steam-NavTitle--Content .expireLinkInContainer .DialogDropDown._DialogInputContainer .DialogDropDown_Arrow {
+  top: 10px;
+}
+
+.steam-NavTitle--Content .OrSeparator {
+  margin: 16px 0;
+}

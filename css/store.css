@@ -1514,7 +1514,7 @@ div.avatar_block_status_in-game.avatar_block_status_in-game::after {
   position: absolute;
   inset: 0;
   border-radius: var(--radius, 6px);
-  background: var(--online, #57b9e6);
+  background: var(--tt-online);
   clip-path: inset(calc(100% - 2px) 0 0);
   pointer-events: none;
 }
@@ -1522,7 +1522,7 @@ div.avatar_block_status_in-game.avatar_block_status_in-game::after {
 .friend_block_holder.friend_status_in-game .friend_block_avatar::after,
 div.playerAvatar.in-game::after,
 div.avatar_block_status_in-game.avatar_block_status_in-game::after {
-  background: var(--accent, #c8f542);
+  background: var(--tt-ingame);
 }
 
 /* The reasons beside the purchase rows ("Ist dieses Spiel relevant für Sie?"): Steam's blue links and dividers. */

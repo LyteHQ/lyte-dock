@@ -131,15 +131,15 @@
       "id": "ingame",
       "type": "color",
       "label": "In-game status",
-      "description": "Running games and friends currently in a game.",
+      "description": "Running games and friends in a game. Dark colors are lightened so they stay readable.",
       "group": "Colors",
-      "default": "#7fce5b"
+      "default": "#c8f542"
     },
     {
       "id": "online",
       "type": "color",
       "label": "Online status",
-      "description": "Friends currently online.",
+      "description": "Friends who are online. Dark colors are lightened so they stay readable.",
       "group": "Colors",
       "default": "#57b9e6"
     },

@@ -36,7 +36,7 @@ Profiles, badges, activity, hubs, guides, discussions, workshop and market get t
 
 ## Friends and chat
 
-Friends are grouped by the game they play, each group on its own card. Every avatar carries its status as a thin line along the bottom edge: lime in a game, blue online, dashed away.
+Friends are grouped by the game they play, each group on its own card. Every avatar carries its status as a thin line along the bottom edge: lime in a game, blue online, dashed away. You can pick both colors in the options.
 
 ## Make it yours
 
@@ -55,7 +55,7 @@ Select **Options** on the theme in **Steam Settings -> LYTE -> Themes**. Pick an
 | Control color | `#222227` |
 | Primary text | `#ededee` |
 | Muted text | `#9b9ba2` |
-| In-game status | `#7fce5b` |
+| In-game status | `#c8f542` |
 | Online status | `#57b9e6` |
 | Corner radius | 6 px |
 | Cover radius | 8 px |

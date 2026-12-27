@@ -83,8 +83,29 @@ button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPl
 }
 
 /* Steam whitens a dropdown's text under the pointer in several places of its own. */
+:root button.DialogDropDown._DialogInputContainer {
+  border: 1px solid var(--tt-line);
+  border-radius: calc(var(--tt-card-radius) - 4px);
+  background: var(--tt-raised);
+  color: var(--tt-text);
+}
+
 :root button.DialogDropDown._DialogInputContainer:is(:hover, :focus) {
   color: var(--tt-text);
+}
+
+:root button.DialogDropDown._DialogInputContainer:hover {
+  background: var(--tt-hover);
+}
+
+.DialogDropDown._DialogInputContainer :is(svg, polygon, path) {
+  color: var(--tt-text-muted);
+  fill: currentColor;
+}
+
+:root :is(input, textarea)::placeholder {
+  color: var(--tt-text-muted);
+  font-style: normal;
 }
 
 .DialogCheckbox {
@@ -131,12 +152,12 @@ button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPl
 
 :root .online .avatarHolder.avatarHolder > .avatarStatus.avatarStatus,
 :root .avatarHolder.avatarHolder.online > .avatarStatus.avatarStatus {
-  background: var(--online, #57b9e6);
+  background: var(--tt-online);
 }
 
 :root .ingame .avatarHolder.avatarHolder > .avatarStatus.avatarStatus,
 :root .avatarHolder.avatarHolder.ingame > .avatarStatus.avatarStatus {
-  background: var(--accent, #c8f542);
+  background: var(--tt-ingame);
 }
 
 :root .awayOrSnooze .avatarHolder.avatarHolder > .avatarStatus.avatarStatus,
@@ -164,11 +185,11 @@ button.DialogButton.DialogButton:is(:disabled, .Disabled):not(.Primary, .GreenPl
 }
 
 :root .steam-AvatarHolder.steam-AvatarHolder--Online > .steam-AvatarHolder--AvatarStatus.steam-AvatarHolder--AvatarStatus {
-  background: var(--online, #57b9e6);
+  background: var(--tt-online);
 }
 
 :root .steam-AvatarHolder.steam-AvatarHolder--InGame > .steam-AvatarHolder--AvatarStatus.steam-AvatarHolder--AvatarStatus {
-  background: var(--accent, #c8f542);
+  background: var(--tt-ingame);
 }
 
 .steam-BottomBarContainer--AddGameButton,
